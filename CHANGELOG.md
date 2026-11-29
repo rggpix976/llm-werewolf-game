@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 — Werewolves are never attack targets (bug fix)
+
+- Playtest 30 ended when the last werewolf bit himself: his own fake seer claim was the game's first public seer claim, and the claimed-seer branch of the attack rule took its target straight from the claim record without the candidate filter the other branches use. Attack candidates are now the living non-werewolves on every path: the claimed-seer branch only counts while the claimant is inside that set, the lowest-suspicion fallback already used it, and the D-022 knight-attack decision no longer offers a knight claimant who is a werewolf (previously a partner who fake-claimed knight could be chosen — a spec the 2026-11-29 decision explicitly replaced, accepting that target selection now quietly avoids wolves the acting wolf cannot identify).
+- Added `tests/werewolfAttackTargets.test.mjs` (5 tests): the acting wolf's own fake seer claim, the partner's seer claim, the partner as the lowest-suspicion fallback, and a partner-only knight claim (no decision offered) all resolve to a villager target, while a villager seer claimant is still attacked as before. One existing D-022 test updated to the new spec.
+- Validation: npm test 1045/1045 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-11-28 — Rival-claimant results carry no weight; earlier results cancelled on rivalry (D-038)
 
 - Playtest 28 showed a fabricated black aimed at a fellow seer claimant deciding an execution, although such a result only restates the rivalry (a rival claimant is already known to be a werewolf or the madman). A seer result whose target already holds a same-role public claim now never moves suspicion; the rivalry stays priced by the uniform claimant/rival charges.

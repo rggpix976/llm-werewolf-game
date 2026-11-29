@@ -106,7 +106,7 @@ test("the acting wolf is never offered himself as a knight target", async () => 
   assert.equal(game.getPlayer("npc9").alive, false);
 });
 
-test("two knight claimants produce two attack candidates and either can be chosen", async () => {
+test("a partner wolf's knight claim is not offered as an attack candidate", async () => {
   const captured = [];
   const game = village9(attackStub("attack_knight_npc2", captured));
   setupNight(game);
@@ -114,10 +114,14 @@ test("two knight claimants produce two attack candidates and either can be chose
   addClaim(game, game.getPlayer("npc2"), "knight");
   await game.runNight();
   const request = captured.find((entry) => entry.decisionPoint === "night_attack_target");
-  assert.deepEqual(request.candidates.map(({ id }) => id), ["attack_knight_npc5", "attack_knight_npc2", "attack_as_usual"]);
-  // The wolves do not know each other, so the partner who fake-claimed can be bitten.
-  assert.equal(game.getPlayer("npc2").alive, false);
+  // Werewolves are never attack targets (decided 2026-11-29): the
+  // partner who fake-claimed knight is excluded, so the stub's choice
+  // is invalid and the attack falls back to the usual targeting.
+  assert.deepEqual(request.candidates.map(({ id }) => id), ["attack_knight_npc5", "attack_as_usual"]);
+  assert.equal(decisions(game)[0].detail.choiceId, "attack_as_usual");
+  assert.equal(game.getPlayer("npc2").alive, true);
   assert.equal(game.getPlayer("npc5").alive, true);
+  assert.equal(game.getPlayer("npc9").alive, false);
 });
 
 test("attacking the knight instead of the claimed seer leaves the seer alive", async () => {
