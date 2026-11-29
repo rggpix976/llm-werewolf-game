@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Rival-claimant results carry no weight; earlier results cancelled on rivalry (D-038)
+
+- Playtest 28 showed a fabricated black aimed at a fellow seer claimant deciding an execution, although such a result only restates the rivalry (a rival claimant is already known to be a werewolf or the madman). A seer result whose target already holds a same-role public claim now never moves suspicion; the rivalry stays priced by the uniform claimant/rival charges.
+- Applied seer-result shifts are recorded in a new `state.claimResultEffects` ledger with exact per-observer deltas. When a claim puts its actor into a rivalry, the rivals' earlier results on the actor — published while the actor was an unclaimed gray — are cancelled exactly (developer event `claim_result_reversed`). The trigger is the public claim itself, not a hidden truth; no other claim effect is ever reversed, and resolved votes/waves stand. The ledger stays out of the public snapshot.
+- Added `tests/claimRivalryReversal.test.mjs` (5 tests): rival-aimed results add nothing beyond the rival charge and never enter the ledger; black and white results on a gray are cancelled when the target counter-claims (both trust tiers converge to the bare claimant charge); reversal fires once while later gray results still land; the ledger is snapshot-excluded. Two existing assertions in `tests/rescueClaim.test.mjs` updated to the intended new arithmetic, with the decomposition spelled out in comments.
+- Validation: npm test 1040/1040 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-11-25 — Per-observer seer-result trust (D-037)
 
 - Playtest 27 showed the convergence limit of uniform claim effects: one genuine black result moved every observer by the same +4, the target's scores lined up at 6–8 village-wide, and the vote piled up 7-to-1. Each roster member now carries `claimTrust` (trusting / standard / skeptical, 4/4/4), and a published seer result shifts an observer's suspicion by 6 / 4 / 2 (halved to 3 / 2 / 1 when contested). Only the result shifts scale — the claimant bonus/charge, rival charges and contradiction charges stay uniform, and NPCs without roster data stay "standard" (previous behaviour).

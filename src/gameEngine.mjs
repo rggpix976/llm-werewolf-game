@@ -139,6 +139,7 @@ export class WerewolfGame {
       deadPlayers: [],
       publicInfo: [],
       claimContradictions: {},
+      claimResultEffects: [],
       voteHistory: [],
       playerVoteTargetId: null,
       voteResolutionPending: false,
@@ -1788,6 +1789,11 @@ export class WerewolfGame {
       npc.suspicionScores[targetId] = (npc.suspicionScores[targetId] ?? 0) + delta;
     };
 
+    // D-038 ledger: every applied seer-result shift is recorded with its
+    // exact per-observer deltas, so a later rivalry can cancel it exactly.
+    this.state.claimResultEffects ??= [];
+    const appliedResults = new Map();
+
     for (const npc of this.getAlivePlayers()) {
       if (npc.id === claim.actorId) {
         continue;
@@ -1803,12 +1809,27 @@ export class WerewolfGame {
         if (targetId === npc.id) {
           continue;
         }
+        // D-038: a result aimed at a rival claimant of the same role
+        // restates the rivalry itself and carries no new information,
+        // so it never moves suspicion (the +2 rival charges above are
+        // how the rivalry is priced).
+        if (rivalSeerClaimantIds.includes(targetId)) {
+          continue;
+        }
         // D-037: the result's weight depends on the observer's trust
         // in seer results; every other claim effect stays uniform.
         const strength = claimResultStrengthFor(npc, contested);
         const delta = result === "werewolf" ? strength : -strength;
         applyDelta(npc, targetId, delta);
+        const key = `${targetId}|${result}`;
+        const entry = appliedResults.get(key) ?? { targetId, result, deltas: {} };
+        entry.deltas[npc.id] = delta;
+        appliedResults.set(key, entry);
       }
+    }
+
+    for (const { targetId, result, deltas } of appliedResults.values()) {
+      this.state.claimResultEffects.push({ actorId: claim.actorId, role: claim.role, targetId, result, deltas, reversed: false });
     }
 
     this.addDeveloperLog("claim_suspicion_applied", {
@@ -1819,6 +1840,33 @@ export class WerewolfGame {
       resultStrength,
       trustStrengths: claimResultStrengthTable(contested)
     });
+
+    // D-038: when this claim puts its actor into a rivalry, results the
+    // rivals published on the actor back when the actor was still an
+    // unclaimed gray are re-read as rivalry statements and cancelled.
+    // The trigger is a public event (the actor's own claim), never a
+    // hidden truth; votes and waves already resolved keep their outcome.
+    if (contested) {
+      for (const entry of this.state.claimResultEffects) {
+        if (entry.reversed || entry.role !== claim.role || entry.targetId !== claim.actorId || !rivalSeerClaimantIds.includes(entry.actorId)) {
+          continue;
+        }
+        entry.reversed = true;
+        for (const [observerId, delta] of Object.entries(entry.deltas)) {
+          const observer = this.state.players.find((player) => player.id === observerId);
+          if (observer) {
+            observer.suspicionScores[entry.targetId] = (observer.suspicionScores[entry.targetId] ?? 0) - delta;
+          }
+        }
+        this.addDeveloperLog("claim_result_reversed", {
+          actorId: entry.actorId,
+          targetId: entry.targetId,
+          result: entry.result,
+          reversedBy: claim.actorId,
+          deltas: entry.deltas
+        });
+      }
+    }
 
     this.applyClaimContradictions(claim);
   }

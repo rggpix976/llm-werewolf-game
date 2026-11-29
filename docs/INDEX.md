@@ -32,7 +32,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Yakuza cast selection and voice/address materials (Slice 1) | merged | 2026-11-25 | PR #106; DECISIONS.md D-034; DEVELOPMENT_STATUS.md |
 | Claim announcements in per-character set phrases | merged | 2026-11-25 | DECISIONS.md D-035; DEVELOPMENT_STATUS.md |
 | Ask-path claim announcements delivered verbatim (D-036) | merged | 2026-11-25 | DECISIONS.md D-036; DEVELOPMENT_STATUS.md |
-| Per-observer seer-result trust (claim trust) | in review | 2026-11-25 | DECISIONS.md D-037; DEVELOPMENT_STATUS.md |
+| Per-observer seer-result trust (claim trust) | merged | 2026-11-25 | DECISIONS.md D-037; DEVELOPMENT_STATUS.md |
+| Rival-claimant results carry no weight; earlier results cancelled on rivalry | in review | 2026-11-28 | DECISIONS.md D-038; DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").

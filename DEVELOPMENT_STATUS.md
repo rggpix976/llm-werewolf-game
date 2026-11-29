@@ -1,5 +1,9 @@
 # Development Status
 
+## Rival-claimant results and the claim-result ledger (2026-11-28)
+
+D-038 is in review. A seer result aimed at a rival claimant of the same role no longer moves suspicion — it only restates a rivalry the +2 charges already price — and results published on a player while they were still an unclaimed gray are cancelled exactly, from a new `claimResultEffects` ledger, at the moment that player's own claim forms the rivalry. The cancellation trigger is a public event, not a hidden truth, and no other claim effect is ever reversed.
+
 ## Per-observer seer-result trust — claim trust (2026-11-25)
 
 D-037 is in review. Seer results were the last uniform input to suspicion: one black result moved every observer by +4, so score tables converged and votes piled onto a single target. Roster members now carry `claimTrust` (trusting / standard / skeptical), and `applyClaimToSuspicion` weights each published seer result per observer (6/4/2, halved when contested). Claimant, rival and contradiction effects stay uniform; speech is untouched — the trait lives in the scores until real play shows whether it needs to surface in words.
