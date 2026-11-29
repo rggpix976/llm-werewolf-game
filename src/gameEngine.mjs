@@ -2150,7 +2150,7 @@ export class WerewolfGame {
     }
     const claimants = claimantIds
       .map((id) => this.getPlayer(id))
-      .filter((player) => player?.alive && player.id !== werewolf.id);
+      .filter((player) => player?.alive && player.id !== werewolf.id && player.role !== ROLES.WEREWOLF);
     if (!claimants.length) return null;
     const candidates = [
       ...claimants.map((player) => ({ id: `attack_knight_${player.id}`, description: `騎士COしている${player.name}を襲撃する` })),
@@ -2181,7 +2181,9 @@ export class WerewolfGame {
     }
 
     const werewolf = werewolves[0];
-    const candidates = this.getAlivePlayers().filter((player) => player.id !== werewolf.id);
+    // Werewolves are never attack targets on any path: not the acting
+    // wolf himself and not his partner.
+    const candidates = this.getAlivePlayers().filter((player) => player.role !== ROLES.WEREWOLF);
     if (!candidates.length) {
       this.addDeveloperLog("werewolf_attack", {
         skipped: true,
@@ -2191,7 +2193,10 @@ export class WerewolfGame {
     }
 
     const publicSeerClaim = this.state.publicInfo.find((info) => info.type === "public_claim" && info.claim?.role === ROLES.SEER);
-    const claimedSeer = publicSeerClaim ? this.getPlayer(publicSeerClaim.actorId) : null;
+    // The claimed-seer branch must stay inside the candidate set: when
+    // the first public seer claim belongs to a werewolf (his own fake
+    // claim, playtest 30), it is not a target and the fallback applies.
+    const claimedSeer = publicSeerClaim ? candidates.find((player) => player.id === publicSeerClaim.actorId) ?? null : null;
     const decidedTarget = decidedTargetId ? candidates.find((player) => player.id === decidedTargetId) : null;
     const target = decidedTarget ?? (claimedSeer?.alive
       ? claimedSeer

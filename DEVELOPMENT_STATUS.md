@@ -1,5 +1,9 @@
 # Development Status
 
+## Werewolf attack targets exclude werewolves (2026-11-29)
+
+Bug fix, in review. Playtest 30's last werewolf bit himself through the claimed-seer branch, which bypassed the attack candidate filter. Candidates are now the living non-werewolves on all three targeting paths (claimed seer, lowest suspicion, D-022 knight decision).
+
 ## Rival-claimant results and the claim-result ledger (2026-11-28)
 
 D-038 is in review. A seer result aimed at a rival claimant of the same role no longer moves suspicion — it only restates a rivalry the +2 charges already price — and results published on a player while they were still an unclaimed gray are cancelled exactly, from a new `claimResultEffects` ledger, at the moment that player's own claim forms the rivalry. The cancellation trigger is a public event, not a hidden truth, and no other claim effect is ever reversed.
