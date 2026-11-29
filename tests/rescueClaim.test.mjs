@@ -95,7 +95,17 @@ test("seer rescue claim with a result triggers the madman counter-claim decision
     true
   );
   // Both engine-owned fake claims make this a three-way contested claim.
-  assert.ok(observer.suspicionScores.npc3 > (before.npc3 ?? 0));
+  // D-038: the werewolf's day-start black on the seer (+4 for this
+  // standard observer, recorded in the ledger before forceVote reset
+  // the score map) is cancelled when her rescue claim creates the
+  // rivalry, so her net movement across the vote is +2 (her contested
+  // claimant charge) + 2 (rival charge from the madman's claim) - 4
+  // (the reversal) = 0 against the forceVote baseline.
+  assert.equal(
+    game.state.developerLog.some((entry) => entry.kind === "claim_result_reversed" && entry.detail?.actorId === "npc1" && entry.detail?.targetId === "npc3"),
+    true
+  );
+  assert.equal(observer.suspicionScores.npc3, before.npc3 ?? 0);
   assert.ok(observer.suspicionScores.npc6 > (before.npc6 ?? 0));
   // The re-vote still completes after both provider decisions.
   assert.equal(typeof game.state.voteHistory.at(-1).executedId, "string");
@@ -240,9 +250,12 @@ test("a proactive seer claim shifts other NPCs' suspicion toward the published r
   // only the madman's white result on npc1 cancels part of the pressure.
   assert.equal(claimsBy(game, "npc6").length, 1);
   assert.equal(claimsBy(game, "npc1").length, 1);
-  // D-037: the observer (npc9) is skeptical, so the genuine black lands
-  // at +2, the madman's contested white at -1, and the wolf's contested
-  // black on the seer at +1; the claimant/rival charges stay uniform.
-  assert.equal(observer.suspicionScores.npc1, beforeWolf + 2 + 2 + 2 - 1);
-  assert.equal(observer.suspicionScores.npc3, beforeSeer - 3 + 2 + 2 + 1);
+  // D-037/D-038: the observer (npc9) is skeptical, so the genuine black
+  // lands at +2 — and is then cancelled (-2) when the wolf's counter
+  // claim turns its target into a rival claimant. The wolf's return
+  // black on the seer and the madman's white on the wolf are both
+  // aimed at rival claimants, so they count 0; only the uniform
+  // claimant/rival charges (+2 each) remain.
+  assert.equal(observer.suspicionScores.npc1, beforeWolf + 2 - 2 + 2 + 2);
+  assert.equal(observer.suspicionScores.npc3, beforeSeer - 3 + 2 + 2 + 0);
 });
