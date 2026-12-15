@@ -32,7 +32,7 @@ test("broadcast acceptance flips a tied top and persists across working-copy dis
   assert.equal(score(game), 3);
   assert.equal(score(game, "npc4"), 5);
   assert.equal(game.chooseVote(game.getPlayer("npc1")).targetId, "npc2");
-  assert.match(result.responses[0].text, /冴島大河が白いというのは確かにそう思います。今日は真島吾朗に投票したいです。/);
+  assert.match(result.responses[0].text, /冴島が白いというのは確かにそう思います。今日は真島の兄さんに投票したいです。/); // D-039
   assert.equal(result.responses[0].declaredVoteTargetId, null);
   assert.equal(game.state.lastPersuasion.results.npc1.accepted, true);
   assert.equal(playerRequests(captured).length, 8);
@@ -42,7 +42,7 @@ test("rejection keeps scores and produces the holdout acknowledgment", async () 
   const { game } = setup();
   const { result } = await ask(game, undefined, "npc1");
   assert.equal(score(game), 5);
-  assert.match(result.text, /それでも私は冴島大河が気になります。今日は冴島大河に投票したいです。/);
+  assert.match(result.text, /それでも私は冴島が気になります。今日は冴島に投票したいです。/); // D-039
 });
 
 test("accepted white deep top produces softened holdout", async () => {
@@ -50,7 +50,7 @@ test("accepted white deep top produces softened holdout", async () => {
   game.getPlayer("npc1").suspicionScores.npc3 = 10;
   const { result } = await ask(game, undefined, "npc1");
   assert.equal(score(game), 8);
-  assert.match(result.text, /白いという話は分かりましたが、それでも私は冴島大河/);
+  assert.match(result.text, /白いという話は分かりましたが、それでも私は冴島/); // D-039
 });
 
 test("accepted black shifts by two and agrees with the top target", async () => {
@@ -59,7 +59,7 @@ test("accepted black shifts by two and agrees with the top target", async () => 
   // Existing question pressure adds one for 黒 before persuasion adds two.
   assert.equal(score(game), 8);
   assert.equal(game.state.developerLog.find((e) => e.kind === "persuasion_applied").detail.shift, 2);
-  assert.match(result.text, /冴島大河は確かに怪しいです。今日は冴島大河に投票したいです。/);
+  assert.match(result.text, /冴島は確かに怪しいです。今日は冴島に投票したいです。/); // D-039
 });
 
 for (const input of ["冴島大河は白いけど黒い", "冴島大河のことを教えて", "冴島大河と真島吾朗は確白"]) {

@@ -99,6 +99,56 @@ export function addressFormsFor(speaker, players) {
     .map((player) => [player.id, addressFormFor(speaker, player)]));
 }
 
+const ADDRESS_HONORIFICS = ["さん", "ちゃん", "くん", "君", "様"];
+
+// D-039: address forms are canon, but the provider only receives them as
+// an instruction and sometimes drifts (playtest 32: 真島 called 足立
+// 「足立ちゃん」, 冴島 used 「真島さん」 and 「兄弟」 in one line). Provider
+// speech is therefore normalized deterministically after generation:
+// any known variant of another player's name (full name, call name,
+// alias, or another speaker's exception form, with or without an
+// honorific) is rewritten to this speaker's canonical address form.
+// Engine-composed claim announcements never pass through here, so their
+// full-name result lines stay verbatim.
+export function normalizeAddressForms(speaker, players, text) {
+  if (!speaker || typeof text !== "string" || !text) return text;
+  const speakerMember = castMemberById(speaker.id);
+  if (!speakerMember) return text;
+  const replacements = new Map();
+  for (const target of players ?? []) {
+    if (target.id === speaker.id) continue;
+    const member = castMemberById(target.id);
+    if (!member) continue;
+    const canonical = addressFormFor(speakerMember, member);
+    const bases = new Set([member.name, member.callName, ...(member.aliases ?? [])]);
+    for (const other of CAST_ROSTER) {
+      const form = other.addressExceptions?.[target.id];
+      // 「兄弟」 is also a common noun; only 真島/冴島 use it as an address
+      // form (where it is canonical and skipped below), so never rewrite
+      // another speaker's generic 「兄弟」 into a name.
+      if (form && form !== "兄弟") bases.add(form);
+    }
+    for (const base of bases) {
+      // The canonical form itself stays in the map: an exact match is
+      // kept by the replace callback, while honorific variants of it
+      // (足立ちゃん for canonical 足立) still rewrite to the canonical.
+      if (replacements.has(base)) continue;
+      replacements.set(base, canonical);
+    }
+  }
+  if (!replacements.size) return text;
+  const variants = [...replacements.keys()].sort((a, b) => b.length - a.length);
+  const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `(${variants.map(escape).join("|")})(${ADDRESS_HONORIFICS.join("|")})?(?![一-龯ァ-ヶー])`,
+    "g"
+  );
+  return text.replace(pattern, (match, base) => {
+    const canonical = replacements.get(base);
+    return match === canonical ? match : canonical;
+  });
+}
+
 export function selectCast({ scenario, castIds, pinnedIds, rng = Math.random } = {}) {
   const size = scenario === "village9" ? 9 : 5;
   const ids = castIds !== undefined ? castIds : pinnedIds;

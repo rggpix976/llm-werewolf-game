@@ -62,7 +62,7 @@ test("board reply names the assessed black claimant and declares the same vote",
   const { game } = setup();
   const { result } = await ask(game);
   assert.equal(result.declaredVoteTargetId, "npc2");
-  assert.match(result.text, /真島吾朗は結果を出し終えている。真でも村は保てるので、先に真島吾朗に投票したいです。/);
+  assert.match(result.text, /真島の兄さんは結果を出し終えている。真でも村は保てるので、先に真島の兄さんに投票したいです。/); // D-039: 桐生's address form
   const npc = game.getPlayer("npc1");
   assert.match(buildNpcResponseRequest(npc, game.state, "グレーから詰めよう").request.responsePlan.baseText, /グレーから詰める方針/);
   await ask(game, "npc1", "真島吾朗は確白");

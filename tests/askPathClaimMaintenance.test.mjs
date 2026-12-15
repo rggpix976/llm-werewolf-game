@@ -79,7 +79,7 @@ test("a fake knight with nothing fresh restates the published history and regist
   const response = await game.dispatchPlayerAction({ type: "ask_npc", target: "npc1", input: "騎士さん、護衛履歴を全部教えて" });
   assert.doesNotMatch(response.result.text, DEFLECTION);
   assert.match(response.result.text, /俺が騎士だ。護衛の記録を出す/);
-  assert.match(response.result.text, /冴島大河/);
+  assert.match(response.result.text, /冴島を護衛しました/); // D-039: restated in the speaker's address form
   assert.equal(wolf.publicClaims.length, 1);
 });
 
@@ -92,7 +92,7 @@ test("a genuine knight asked with a role keyword and nothing fresh restates inst
 
   const response = await game.dispatchPlayerAction({ type: "ask_npc", target: "npc5", input: "騎士さん、護衛履歴を全部教えて" });
   assert.doesNotMatch(response.result.text, DEFLECTION);
-  assert.match(response.result.text, /向田紗栄子/);
+  assert.match(response.result.text, /サッちゃん/); // D-039: speaker's address form
   assert.equal(knight.publicClaims.length, 1);
 });
 
@@ -123,7 +123,7 @@ test("a fake seer with nothing new to engage restates its published results", as
   const response = await game.dispatchPlayerAction({ type: "ask_npc", target: "npc6", input: "占い師さん、占い結果を全部教えて" });
   assert.doesNotMatch(response.result.text, DEFLECTION);
   assert.match(response.result.text, /俺が占い師だよ。結果を言うよ/);
-  assert.match(response.result.text, /向田紗栄子/);
+  assert.match(response.result.text, /サッちゃん/); // D-039: speaker's address form
   assert.equal(madman.publicClaims.length, 1);
 });
 
@@ -154,7 +154,7 @@ test("a genuine medium asked again with a role keyword restates the published re
 
   const response = await game.dispatchPlayerAction({ type: "ask_npc", target: "npc4", input: "霊媒師さん、結果を全部教えて" });
   assert.doesNotMatch(response.result.text, DEFLECTION);
-  assert.match(response.result.text, /足立宏一は人狼ではありませんでした/);
+  assert.match(response.result.text, /足立は人狼ではありませんでした/); // D-039
   assert.equal(medium.publicClaims.length, 1);
 });
 
