@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { WerewolfGame } from "../src/gameEngine.mjs";
 import { buildNpcResponseRequest } from "../src/responseGenerator.mjs";
 import { chooseTopSuspect, strategyLeanFor, strategyProposalFor } from "../src/personalityStrategy.mjs";
+import { addressFormFor } from "../src/cast.mjs";
 
 function setup(lean = "gray", coScore = 8, grayScore = 4, scenario = "village9") {
   const game = WerewolfGame.create({ seed: 9, scenario, shuffleRoles: false });
@@ -108,7 +109,8 @@ test("ordinary and strategy answers share the adjusted vote target", async () =>
     const response = await game.dispatchPlayerAction({ type: "ask_npc", target: npc.id, input });
     const vote = game.chooseVote(npc);
     assert.equal(vote.targetId, "npc3");
-    assert.ok(response.result.text.includes(vote.targetName));
+    // D-039: the answer names the target in the speaker's address form.
+    assert.ok(response.result.text.includes(addressFormFor(npc, game.getPlayer(vote.targetId))));
     assert.equal(request(game, npc, input).context.topSuspect.id, vote.targetId);
   }
 });
@@ -149,7 +151,7 @@ test("ask_all uses strategy replies too", async () => {
   for (const npc of game.getAlivePlayers()) {
     const line = game.state.playerLog.find((entry) => entry.message.startsWith(`${npc.name}: `));
     assert.match(line.message, /方針には/);
-    assert.ok(line.message.includes(game.chooseVote(npc).targetName));
+    assert.ok(line.message.includes(addressFormFor(npc, game.getPlayer(game.chooseVote(npc).targetId)))); // D-039
   }
 });
 

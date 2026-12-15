@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Address forms enforced by deterministic rewrite (D-039)
+
+- Provider-composed NPC speech is normalized after generation: known name variants (full name, call name, alias, another speaker's exception form, optional honorific) rewrite to the speaker's canonical address form from the D-034 table. Playtest 32 drift （足立ちゃん from 真島, 真島さん/兄弟 in one 冴島 line, 春日さん from 難波) can no longer reach the player. Engine claim announcements stay verbatim (D-036); restatements, strategy replies, persuasion acknowledgments and pseudo template speech normalize with everything else.
+- Added `tests/addressFormNormalization.test.mjs` (5 tests: playtest-32 examples, canon preservation, nickname non-leakage, generic-word safety, ask-path integration). Fifteen existing assertions that pinned full names in template speech now pin the canonical address forms.
+- Validation: npm test 1050/1050 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-11-29 — Werewolves are never attack targets (bug fix)
 
 - Playtest 30 ended when the last werewolf bit himself: his own fake seer claim was the game's first public seer claim, and the claimed-seer branch of the attack rule took its target straight from the claim record without the candidate filter the other branches use. Attack candidates are now the living non-werewolves on every path: the claimed-seer branch only counts while the claimant is inside that set, the lowest-suspicion fallback already used it, and the D-022 knight-attack decision no longer offers a knight claimant who is a werewolf (previously a partner who fake-claimed knight could be chosen — a spec the 2026-11-29 decision explicitly replaced, accepting that target selection now quietly avoids wolves the acting wolf cannot identify).

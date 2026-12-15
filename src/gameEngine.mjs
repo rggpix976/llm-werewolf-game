@@ -1,4 +1,4 @@
-import { selectCast } from "./cast.mjs";
+import { normalizeAddressForms, selectCast } from "./cast.mjs";
 import { chooseTopSuspect, claimResultStrengthFor, claimResultStrengthTable, SWAY_MARGIN } from "./personalityStrategy.mjs";
 import { assertionFor, persuasionShiftFor } from "./persuasion.mjs";
 import { buildBoardAssessmentDecisionRequest, buildPersuasionDecisionRequest } from "./responseGenerator.mjs";
@@ -918,7 +918,12 @@ export class WerewolfGame {
 
     const result = {
       responded: true,
-      text: providerResult.text,
+      // D-039: provider-composed speech is normalized to the speaker's
+      // canonical address forms; engine claim announcements (D-036)
+      // stay verbatim, full-name result lines included.
+      text: prepared.publicClaim
+        ? providerResult.text
+        : normalizeAddressForms(npc, this.state.players, providerResult.text),
       evidenceUsed: prepared.evidenceUsed,
       promptPreview: prepared.promptPreview,
       publicClaim: prepared.publicClaim,

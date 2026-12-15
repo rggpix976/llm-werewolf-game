@@ -1,5 +1,9 @@
 # Development Status
 
+## Address-form normalization (D-039, 2026-12-15)
+
+In review. Provider speech is rewritten to the speaker's canonical address forms after generation; claim announcements stay verbatim. See DECISIONS.md D-039.
+
 ## Werewolf attack targets exclude werewolves (2026-11-29)
 
 Bug fix, in review. Playtest 30's last werewolf bit himself through the claimed-seer branch, which bypassed the attack candidate filter. Candidates are now the living non-werewolves on all three targeting paths (claimed seer, lowest suspicion, D-022 knight decision).
