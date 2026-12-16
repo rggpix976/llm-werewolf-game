@@ -1794,7 +1794,13 @@ export class WerewolfGame {
       )]
       : [];
     const contested = rivalSeerClaimantIds.length > 0;
-    const claimantDelta = contested ? 2 : -3;
+    // D-040: the later a claim arrives, the more it is doubted. The first
+    // claimant keeps the -3 bonus; each later claimant is charged +2 per
+    // claimant already public, and existing claimants are never charged
+    // again when a new rival appears. (The previous scheme charged every
+    // existing rival +2 on each new claim, which made the second claimant
+    // the most suspected of three regardless of content — playtest 34.)
+    const claimantDelta = contested ? 2 * rivalSeerClaimantIds.length : -3;
     const resultStrength = contested ? 2 : 4;
 
     const applyDelta = (npc, targetId, delta) => {
@@ -1811,19 +1817,13 @@ export class WerewolfGame {
         continue;
       }
       applyDelta(npc, claim.actorId, claimantDelta);
-      for (const rivalId of rivalSeerClaimantIds) {
-        if (rivalId === npc.id) {
-          continue;
-        }
-        applyDelta(npc, rivalId, 2);
-      }
       for (const { targetId, result } of claim.role === ROLES.SEER ? (claim.results ?? []) : []) {
         if (targetId === npc.id) {
           continue;
         }
         // D-038: a result aimed at a rival claimant of the same role
         // restates the rivalry itself and carries no new information,
-        // so it never moves suspicion (the +2 rival charges above are
+        // so it never moves suspicion (the claimant charge above is
         // how the rivalry is priced).
         if (rivalSeerClaimantIds.includes(targetId)) {
           continue;

@@ -29,15 +29,16 @@ function score(game, observerId, targetId) {
   return game.getPlayer(observerId).suspicionScores[targetId] ?? 0;
 }
 
-test("rivalry: a result aimed at a rival claimant adds nothing beyond the rival charge", () => {
+test("rivalry: a result aimed at a rival claimant adds nothing at all", () => {
   const game = village9();
   registerClaim(game, game.getPlayer("npc3"), "seer", [{ targetId: "npc7", result: "werewolf" }]);
   const before = { npc5: score(game, "npc5", "npc3"), npc4: score(game, "npc4", "npc3"), npc9: score(game, "npc9", "npc3") };
   registerClaim(game, game.getPlayer("npc6"), "seer", [{ targetId: "npc3", result: "werewolf" }]);
-  // Only the +2 rival charge lands, at every trust tier.
-  assert.equal(score(game, "npc5", "npc3") - before.npc5, 2);
-  assert.equal(score(game, "npc4", "npc3") - before.npc4, 2);
-  assert.equal(score(game, "npc9", "npc3") - before.npc9, 2);
+  // D-040: existing claimants are not re-charged when a rival appears,
+  // and the rival-aimed result itself is rivalry noise (D-038).
+  assert.equal(score(game, "npc5", "npc3") - before.npc5, 0);
+  assert.equal(score(game, "npc4", "npc3") - before.npc4, 0);
+  assert.equal(score(game, "npc9", "npc3") - before.npc9, 0);
   // Nothing was applied, so nothing enters the ledger for that result.
   assert.equal(game.state.claimResultEffects.filter((entry) => entry.actorId === "npc6").length, 0);
 });
@@ -52,9 +53,10 @@ test("rivalry: a black published on a gray is cancelled when the target counter-
   // Both tiers converge: the black is gone, only the +2 claimant charge remains.
   assert.equal(score(game, "npc5", "npc6") - base.t6, 2);
   assert.equal(score(game, "npc9", "npc6") - base.s6, 2);
-  // The first claimant keeps the -3 bonus and the +2 rival charge; the
-  // counter-claimant's return black was rivalry noise and added 0.
-  assert.equal(score(game, "npc5", "npc3") - base.t3, -1);
+  // D-040: the first claimant keeps the whole -3 bonus (no rival charge
+  // when the counter-claim arrives); the counter-claimant's return black
+  // was rivalry noise and added 0.
+  assert.equal(score(game, "npc5", "npc3") - base.t3, -3);
   const reversals = game.state.developerLog.filter((entry) => entry.kind === "claim_result_reversed");
   assert.equal(reversals.length, 1);
   assert.equal(game.state.claimResultEffects.find((entry) => entry.actorId === "npc3").reversed, true);

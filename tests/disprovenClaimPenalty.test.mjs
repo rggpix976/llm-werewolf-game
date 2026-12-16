@@ -29,9 +29,9 @@ test("medium-medium dispute charges each claimant and agreements do nothing", ()
   const g = game(); const base = score(g, "npc5", "npc4");
   claim(g, "npc4", "medium", "npc7", "werewolf");
   claim(g, "npc6", "medium", "npc7", "werewolf");
-  assert.equal(score(g, "npc5", "npc4"), base - 1); // contested adds two, but no dispute
+  assert.equal(score(g, "npc5", "npc4"), base - 3); // D-040: first claimant keeps the bonus; agreement, no dispute
   claim(g, "npc8", "medium", "npc7", "not_werewolf");
-  assert.equal(score(g, "npc5", "npc4"), base + 5);
+  assert.equal(score(g, "npc5", "npc4"), base + 1); // -3 bonus +4 dispute charge
   assert.deepEqual(new Set(g.state.claimContradictions.npc7.chargedClaimantIds), new Set(["npc4", "npc6", "npc8"]));
 });
 

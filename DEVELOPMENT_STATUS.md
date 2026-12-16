@@ -1,8 +1,12 @@
 # Development Status
 
+## Claim-order suspicion (D-040, 2026-12-16)
+
+In review. The arriving claim alone is charged, +2 per same-role claimant already public; the first claimant keeps the −3 bonus and existing claimants are never re-charged. See DECISIONS.md D-040.
+
 ## Playtest 33 fixes: counter-claim narration and roster materials (2026-12-16)
 
-Bug fix, in review. The genuine knight's day-discussion counter-claim no longer prints the vote-time rescue narration, and response materials always carry the public alive/dead roster (validator and provider input included) so dead claimants stop being treated as live discussion targets when the evidence selection drops their death announcements.
+Merged in PR #116 and deployed to the home PC the same day. The genuine knight's day-discussion counter-claim no longer prints the vote-time rescue narration, and response materials always carry the public alive/dead roster (validator and provider input included) so dead claimants stop being treated as live discussion targets when the evidence selection drops their death announcements.
 
 ## Address-form normalization (D-039, 2026-12-15)
 

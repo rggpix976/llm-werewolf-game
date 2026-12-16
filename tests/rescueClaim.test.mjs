@@ -99,13 +99,14 @@ test("seer rescue claim with a result triggers the madman counter-claim decision
   // standard observer, recorded in the ledger before forceVote reset
   // the score map) is cancelled when her rescue claim creates the
   // rivalry, so her net movement across the vote is +2 (her contested
-  // claimant charge) + 2 (rival charge from the madman's claim) - 4
-  // (the reversal) = 0 against the forceVote baseline.
+  // claimant charge, one rival public) - 4 (the reversal) = -2 against
+  // the forceVote baseline. D-040: the madman's later claim charges
+  // only the madman (+4, two rivals public), never her again.
   assert.equal(
     game.state.developerLog.some((entry) => entry.kind === "claim_result_reversed" && entry.detail?.actorId === "npc1" && entry.detail?.targetId === "npc3"),
     true
   );
-  assert.equal(observer.suspicionScores.npc3, before.npc3 ?? 0);
+  assert.equal(observer.suspicionScores.npc3, (before.npc3 ?? 0) - 2);
   assert.ok(observer.suspicionScores.npc6 > (before.npc6 ?? 0));
   // The re-vote still completes after both provider decisions.
   assert.equal(typeof game.state.voteHistory.at(-1).executedId, "string");
@@ -254,8 +255,9 @@ test("a proactive seer claim shifts other NPCs' suspicion toward the published r
   // lands at +2 — and is then cancelled (-2) when the wolf's counter
   // claim turns its target into a rival claimant. The wolf's return
   // black on the seer and the madman's white on the wolf are both
-  // aimed at rival claimants, so they count 0; only the uniform
-  // claimant/rival charges (+2 each) remain.
-  assert.equal(observer.suspicionScores.npc1, beforeWolf + 2 - 2 + 2 + 2);
-  assert.equal(observer.suspicionScores.npc3, beforeSeer - 3 + 2 + 2 + 0);
+  // aimed at rival claimants, so they count 0. D-040: only the later
+  // claimants are charged (wolf +2 for one rival public; the madman's
+  // +4 lands on the madman), and the first claimant keeps her -3.
+  assert.equal(observer.suspicionScores.npc1, beforeWolf + 2 - 2 + 2);
+  assert.equal(observer.suspicionScores.npc3, beforeSeer - 3);
 });

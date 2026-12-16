@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Later claims are doubted more (D-040)
+
+- Claim-order suspicion reworked after playtest 34: two identical fake seer claims (same fabricated black) drew every vote onto the earlier claimant, because the old scheme charged every existing rival +2 on each new claim (three claimants totalled +1 / +4 / +2). The charge now falls only on the arriving claim, +2 per same-role claimant already public: first claimant keeps the −3 bonus, second +2, third +4. Existing claimants are never re-charged. Result shifts (D-037/D-038) and contradiction charges unchanged.
+- Added `tests/claimOrderSuspicion.test.mjs` (2 tests: the playtest-34 three-identical-claims shape pricing −3/+2/+4, follow-up claim charged by rivals still public). Seven existing assertions updated to the new arithmetic across claimRivalryReversal, disprovenClaimPenalty, fakeMediumClaim, knightClaimHistory and rescueClaim.
+- Validation: npm test 1055/1055 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-16 — Playtest 33 fixes: counter-claim narration and alive/dead roster (bug fix)
 
 - The genuine knight's counter-claim during day discussion reused the vote-time rescue registration and printed 「投票が固まる直前、Xが名乗り出た。」 outside any vote scene. The narration now belongs to the vote-time rescue claim only; the counter-claim announces with the claim line alone, like every other day-start claim.
