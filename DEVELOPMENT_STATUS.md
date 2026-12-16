@@ -1,8 +1,12 @@
 # Development Status
 
+## Playtest 33 fixes: counter-claim narration and roster materials (2026-12-16)
+
+Bug fix, in review. The genuine knight's day-discussion counter-claim no longer prints the vote-time rescue narration, and response materials always carry the public alive/dead roster (validator and provider input included) so dead claimants stop being treated as live discussion targets when the evidence selection drops their death announcements.
+
 ## Address-form normalization (D-039, 2026-12-15)
 
-In review. Provider speech is rewritten to the speaker's canonical address forms after generation; claim announcements stay verbatim. See DECISIONS.md D-039.
+Merged in PR #115 and deployed to the home PC the same day. Provider speech is rewritten to the speaker's canonical address forms after generation; claim announcements stay verbatim. See DECISIONS.md D-039.
 
 ## Werewolf attack targets exclude werewolves (2026-11-29)
 

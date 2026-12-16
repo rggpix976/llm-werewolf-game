@@ -76,7 +76,28 @@ function validateContext(context) {
     privateStanceEvidence: validateKnownEvidenceArray(context.privateStanceEvidence, "context.privateStanceEvidence"),
     publicClaims: validateClaimsArray(context.publicClaims, "context.publicClaims"),
     intent: validateIntent(context.intent),
-    topSuspect: validateTopSuspect(context.topSuspect)
+    topSuspect: validateTopSuspect(context.topSuspect),
+    roster: validateRoster(context.roster)
+  };
+}
+
+function validateRoster(roster) {
+  if (roster === undefined || roster === null) return null;
+  if (typeof roster !== "object" || Array.isArray(roster)) throw createValidationError("roster must be an object or null");
+  const validateEntries = (entries, name) => {
+    if (!Array.isArray(entries)) throw createValidationError(`${name} must be an array`);
+    if (entries.length > 30) throw createValidationError(`${name} too many items`);
+    return entries.map((entry, i) => {
+      if (!entry || typeof entry !== "object") throw createValidationError(`Invalid item in ${name} at ${i}`);
+      return {
+        id: validateString(entry.id, `${name}[${i}].id`, 1, 50),
+        name: validateString(entry.name, `${name}[${i}].name`, 1, 50)
+      };
+    });
+  };
+  return {
+    alive: validateEntries(roster.alive, "roster.alive"),
+    dead: validateEntries(roster.dead, "roster.dead")
   };
 }
 

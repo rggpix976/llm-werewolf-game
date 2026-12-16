@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — Playtest 33 fixes: counter-claim narration and alive/dead roster (bug fix)
+
+- The genuine knight's counter-claim during day discussion reused the vote-time rescue registration and printed 「投票が固まる直前、Xが名乗り出た。」 outside any vote scene. The narration now belongs to the vote-time rescue claim only; the counter-claim announces with the claim line alone, like every other day-start claim.
+- Response materials now always carry the public alive/dead roster (`context.roster`, passed through the validator allowlist into the provider input, with a fixed instruction never to treat the dead as suspicion or vote targets). Playtest 33 showed the mentioned-name evidence selection dropping the death announcements, so NPCs hedged about the dead seer as if he were still a discussion target and the next speaker echoed it.
+- Added `tests/playtest33Fixes.test.mjs` (3 tests: counter-claim without vote narration, vote-time rescue narration kept, roster chained request → validation → provider input).
+- Validation: npm test 1053/1053 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-15 — Address forms enforced by deterministic rewrite (D-039)
 
 - Provider-composed NPC speech is normalized after generation: known name variants (full name, call name, alias, another speaker's exception form, optional honorific) rewrite to the speaker's canonical address form from the D-034 table. Playtest 32 drift （足立ちゃん from 真島, 真島さん/兄弟 in one 冴島 line, 春日さん from 難波) can no longer reach the player. Engine claim announcements stay verbatim (D-036); restatements, strategy replies, persuasion acknowledgments and pseudo template speech normalize with everything else.
