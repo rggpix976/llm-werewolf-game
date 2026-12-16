@@ -82,7 +82,7 @@ test("contested knight claims add suspicion to both claimants without guard-targ
   const real = { day: 2, actorId: knight.id, actorName: knight.name, role: "knight", results: [{ night: 1, targetId: "npc7", result: "guarded" }] };
   knight.publicClaims.push(real); subject.addPublicInfo({ type: "public_claim", actorId: knight.id, claim: real }); subject.applyClaimToSuspicion(real);
   assert.equal(observer.suspicionScores[knight.id] - knightBefore, 2);
-  assert.equal(observer.suspicionScores[wolf.id] - wolfBefore, -1); // -3 uncontested, then +2 contested.
+  assert.equal(observer.suspicionScores[wolf.id] - wolfBefore, -3); // D-040: first claimant keeps the -3 bonus.
   assert.equal(observer.suspicionScores.npc8, targetBefore);
 });
 

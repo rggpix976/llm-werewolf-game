@@ -155,7 +155,7 @@ test("one-black priority favors contradiction, then earliest inversion, and foll
   ]);
 });
 
-test("the second medium claimant gets +2 and gives the first claimant a +2 rival bump", () => {
+test("the second medium claimant gets +2 and the first claimant keeps the -3 bonus (D-040)", () => {
   const game = makeGame();
   const observer = game.getPlayer("npc5");
   const firstBefore = observer.suspicionScores.npc4 ?? 0;
@@ -163,7 +163,7 @@ test("the second medium claimant gets +2 and gives the first claimant a +2 rival
   publicClaim(game, "npc4", "medium", []);
   assert.equal(observer.suspicionScores.npc4, firstBefore - 3);
   publicClaim(game, "npc6", "medium", []);
-  assert.equal(observer.suspicionScores.npc4, firstBefore - 1);
+  assert.equal(observer.suspicionScores.npc4, firstBefore - 3);
   assert.equal(observer.suspicionScores.npc6, secondBefore + 2);
 });
 
