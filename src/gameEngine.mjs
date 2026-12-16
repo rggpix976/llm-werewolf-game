@@ -1506,7 +1506,7 @@ export class WerewolfGame {
     const candidates = [{ id: "counter_claim", description: "真の護衛記録とともに対抗COする" }, { id: "stay_silent", description: "何も公開しない" }];
     const { choiceId, fallbackReason, result } = await this.chooseSafeAction(knight, triggeringClaim, candidates, "real_knight_counter_claim");
     this.addDeveloperLog("real_knight_counter_decision", { knightId: knight.id, decisionPoint: "real_knight_counter_claim", candidates: candidates.map((c) => c.id), choiceId, fallbackReason, providerName: result?.providerName ?? getProviderName(this.responseProvider), model: result?.model ?? null, reason: typeof result?.reason === "string" ? result.reason : null });
-    return choiceId === "counter_claim" ? this.registerRescueClaim(knight) : null;
+    return choiceId === "counter_claim" ? this.registerRescueClaim(knight, { announce: false }) : null;
   }
 
   async chooseSafeAction(actor, triggeringClaim, candidates, decisionPoint) {
@@ -1735,13 +1735,20 @@ export class WerewolfGame {
     return claim;
   }
 
-  registerRescueClaim(player) {
+  registerRescueClaim(player, { announce = true } = {}) {
     const built = buildRescueClaim(player, this.state);
     if (!built) {
       return null;
     }
 
-    this.addPlayerLog(`投票が固まる直前、${player.name}が名乗り出た。`);
+    // The "just before the vote" narration belongs to the vote-time rescue
+    // claim (D-015) only. The genuine knight's counter-claim reuses this
+    // registration during day discussion, where the vote framing is wrong
+    // (playtest 33); it announces like every other day-start claim, with
+    // the claim line alone.
+    if (announce) {
+      this.addPlayerLog(`投票が固まる直前、${player.name}が名乗り出た。`);
+    }
     this.addPlayerLog(`${player.name}: ${built.text}`);
     this.addPublicInfo({
       type: "npc_response",

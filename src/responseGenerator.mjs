@@ -156,6 +156,14 @@ export function buildNpcResponseRequest(npc, gameState, playerInput) {
     context: {
       day: gameState.day,
       phase: gameState.phase,
+      // Public roster fact, always present: the mentioned-name evidence
+      // selection can drop the death announcements, and without an
+      // explicit alive/dead list the provider hedges about dead claimants
+      // as if they were still discussion targets (playtest 33).
+      roster: {
+        alive: gameState.players.filter((player) => player.alive).map((player) => ({ id: player.id, name: player.name })),
+        dead: gameState.players.filter((player) => !player.alive).map((player) => ({ id: player.id, name: player.name }))
+      },
       publicEvidence,
       shareableKnownEvidence,
       privateStanceEvidence: privateKnownEvidence,
@@ -954,6 +962,7 @@ function buildPromptPreview({
     "PRIVATE_KNOWN_INFO_FOR_STANCE:",
     privateKnownLines,
     `PUBLIC_CLAIMS: ${formatList(npc.publicClaims.map((claim) => `${claim.role} claim on day ${claim.day}`))}`,
+    `ROSTER: alive=${formatList(gameState.players.filter((player) => player.alive).map((player) => player.name))} dead=${formatList(gameState.players.filter((player) => !player.alive).map((player) => player.name))}`,
     "OUTPUT: one short Japanese utterance only."
   ].join("\n");
 }
