@@ -1,8 +1,12 @@
 # Development Status
 
+## Claim-order points once; dead-target results published (D-041, 2026-12-16)
+
+In review. The D-040 order pricing (−3 first, +2 per public rival) now applies only to an actor's first claim of a role — follow-up publications are free, so silence gains nothing and the genuine seer's daily publication costs nothing — and the proactive seer claim announces dead-target results instead of withholding them. See DECISIONS.md D-041.
+
 ## Claim-order suspicion (D-040, 2026-12-16)
 
-In review. The arriving claim alone is charged, +2 per same-role claimant already public; the first claimant keeps the −3 bonus and existing claimants are never re-charged. See DECISIONS.md D-040.
+Merged in PR #117 and deployed to the home PC the same day. The arriving claim alone is charged, +2 per same-role claimant already public; the first claimant keeps the −3 bonus and existing claimants are never re-charged. See DECISIONS.md D-040.
 
 ## Playtest 33 fixes: counter-claim narration and roster materials (2026-12-16)
 

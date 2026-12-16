@@ -79,7 +79,7 @@ test("rivalry: reversal fires once, and later gray results still land", () => {
   const beforeOne = score(game, "npc5", "npc1");
   registerClaim(game, game.getPlayer("npc6"), "seer", [{ targetId: "npc1", result: "werewolf" }], 3);
   assert.equal(game.state.developerLog.filter((entry) => entry.kind === "claim_result_reversed").length, 1);
-  assert.equal(score(game, "npc5", "npc6") - beforeSix, 2, "follow-up adds only its claimant charge");
+  assert.equal(score(game, "npc5", "npc6") - beforeSix, 0, "D-041: follow-up publication carries no order charge");
   assert.equal(score(game, "npc5", "npc1") - beforeOne, 3, "a contested gray black still lands at the trusting tier");
 });
 

@@ -330,12 +330,13 @@ export function buildProactiveSeerClaim(npc, gameState) {
     return info.type === "seer_result" && !claimedTargetIds.has(info.targetId);
   });
 
-  // Results about players who are already dead are not announced proactively:
-  // they stay available for the ask-based claim path instead.
-  const announceable = freshResults.filter((result) => {
-    const target = gameState.players.find((player) => player.id === result.targetId);
-    return target?.alive;
-  });
+  // D-041: results about dead players are announced too. A human seer
+  // publishes "X was white — bitten, so of course" rather than staying
+  // silent; the result still confirms the dead player's side and feeds
+  // the medium cross-check. Withholding it also left mornings where the
+  // genuine seer could not claim first and a fake took the first-claim
+  // bonus instead.
+  const announceable = freshResults;
 
   if (announceable.length === 0) {
     return null;

@@ -35,7 +35,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Per-observer seer-result trust (claim trust) | merged | 2026-11-25 | DECISIONS.md D-037; DEVELOPMENT_STATUS.md |
 | Rival-claimant results carry no weight; earlier results cancelled on rivalry | merged | 2026-11-28 | DECISIONS.md D-038; DEVELOPMENT_STATUS.md |
 | Address forms enforced by deterministic rewrite of provider speech (D-039) | merged | 2026-12-15 | DECISIONS.md D-039; DEVELOPMENT_STATUS.md |
-| Later claims doubted more: arriving claim charged per public rival (D-040) | in review | 2026-12-16 | DECISIONS.md D-040; DEVELOPMENT_STATUS.md |
+| Later claims doubted more: arriving claim charged per public rival (D-040) | merged | 2026-12-16 | PR #117; DECISIONS.md D-040; DEVELOPMENT_STATUS.md |
+| Claim-order points once; dead-target seer results published (D-041) | in review | 2026-12-16 | DECISIONS.md D-041; DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").

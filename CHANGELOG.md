@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — Claim-order points apply once; dead-target results published (D-041)
+
+- Follow-up publications no longer carry the claim-order charge: the −3/+2/+4 pricing applies only to an actor's first claim of a role. Before, an uncontested claimant stacked −3 every morning and a contested genuine seer — who publishes every morning by engine rule — accumulated +4 alone while fakes could stay silent for free, the reverse of the human read. Publishing now never costs suspicion and silence never gains it.
+- The proactive seer claim announces results about dead players too (previously withheld under D-013, so a seer whose target was bitten could not claim first that morning). Ask and rescue paths already included them.
+- Tests: claimOrderSuspicion follow-up test rewritten to the free-publication spec plus a no-stacking test; proactiveSeerClaim dead-target tests flipped to the publish spec; rescueClaim madman-counter setup now gates the proactive path off to reach the vote unclaimed; claimRivalryReversal follow-up assertion updated.
+- Validation: npm test 1056/1056 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-16 — Later claims are doubted more (D-040)
 
 - Claim-order suspicion reworked after playtest 34: two identical fake seer claims (same fabricated black) drew every vote onto the earlier claimant, because the old scheme charged every existing rival +2 on each new claim (three claimants totalled +1 / +4 / +2). The charge now falls only on the arriving claim, +2 per same-role claimant already public: first claimant keeps the −3 bonus, second +2, third +4. Existing claimants are never re-charged. Result shifts (D-037/D-038) and contradiction charges unchanged.

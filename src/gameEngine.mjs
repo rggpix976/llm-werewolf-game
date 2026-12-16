@@ -1800,7 +1800,15 @@ export class WerewolfGame {
     // again when a new rival appears. (The previous scheme charged every
     // existing rival +2 on each new claim, which made the second claimant
     // the most suspected of three regardless of content — playtest 34.)
-    const claimantDelta = contested ? 2 * rivalSeerClaimantIds.length : -3;
+    // D-041: the order charge applies only to an actor's first claim of
+    // the role. Follow-up publications are free, so publishing results
+    // never costs suspicion and staying silent never gains it (the
+    // genuine seer publishes every morning by engine rule, while fakes
+    // could choose silence and let the genuine claimant accumulate
+    // charges alone).
+    const isFollowUp = this.state.publicInfo.some((info) => info.type === "public_claim"
+      && info.actorId === claim.actorId && info.claim?.role === claim.role && info.claim !== claim);
+    const claimantDelta = isFollowUp ? 0 : contested ? 2 * rivalSeerClaimantIds.length : -3;
     const resultStrength = contested ? 2 : 4;
 
     const applyDelta = (npc, targetId, delta) => {
@@ -1848,6 +1856,7 @@ export class WerewolfGame {
       actorId: claim.actorId,
       role: claim.role,
       contested,
+      followUp: isFollowUp,
       claimantDelta,
       resultStrength,
       trustStrengths: claimResultStrengthTable(contested)

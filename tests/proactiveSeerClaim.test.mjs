@@ -43,20 +43,25 @@ test("proactive claim: non-seer and policy-gated NPCs stay silent", () => {
   assert.equal(buildProactiveSeerClaim(gated, state()), null);
 });
 
-test("proactive claim: no results, dead-only results, and fully claimed results stay silent", () => {
+test("proactive claim: no results and fully claimed results stay silent; dead-only results announce (D-041)", () => {
   assert.equal(buildProactiveSeerClaim(seerNpc(), state()), null);
-
-  const deadOnly = seerNpc({ knownInfo: [seerResult("npc3", "not_werewolf")] });
-  assert.equal(buildProactiveSeerClaim(deadOnly, state()), null);
 
   const claimed = seerNpc({
     knownInfo: [seerResult("npc5", "not_werewolf")],
     publicClaims: [{ day: 1, actorId: "npc2", actorName: "真島吾朗", role: "seer", results: [{ targetId: "npc5", result: "not_werewolf" }] }]
   });
   assert.equal(buildProactiveSeerClaim(claimed, state()), null);
+
+  // D-041: a result about a dead player is published like any other —
+  // "X was white, bitten, so of course" is what a human seer says.
+  const deadOnly = seerNpc({ knownInfo: [seerResult("npc3", "not_werewolf")] });
+  const claim = buildProactiveSeerClaim(deadOnly, state());
+  assert.ok(claim);
+  assert.ok(claim.text.includes("冴島大河は人狼ではない判定"));
+  assert.deepEqual(claim.publicClaim.results, [{ targetId: "npc3", result: "not_werewolf" }]);
 });
 
-test("proactive claim: first claim announces only unclaimed results about living players", () => {
+test("proactive claim: first claim announces all unclaimed results, dead targets included (D-041)", () => {
   const npc = seerNpc({
     knownInfo: [seerResult("npc3", "werewolf"), seerResult("npc5", "not_werewolf")]
   });
@@ -64,8 +69,11 @@ test("proactive claim: first claim announces only unclaimed results about living
   assert.ok(claim);
   assert.ok(claim.text.startsWith("占い師COします。"));
   assert.ok(claim.text.includes("春日一番は人狼ではない判定"));
-  assert.ok(!claim.text.includes("冴島大河"));
-  assert.deepEqual(claim.publicClaim.results, [{ targetId: "npc5", result: "not_werewolf" }]);
+  assert.ok(claim.text.includes("冴島大河は人狼判定"));
+  assert.deepEqual(claim.publicClaim.results, [
+    { targetId: "npc3", result: "werewolf" },
+    { targetId: "npc5", result: "not_werewolf" }
+  ]);
   assert.equal(claim.publicClaim.day, 2);
   assert.equal(claim.publicClaim.actorId, "npc2");
 });
@@ -143,7 +151,7 @@ test("engine: a follow-up result is announced once, then silence", async () => {
   assert.equal(seer.publicClaims.length, 2);
 });
 
-test("engine: a result about the player killed that night is not announced", async () => {
+test("engine: a result about the player killed that night is announced (D-041)", async () => {
   const game = WerewolfGame.create({ seed: 1, shuffleRoles: false });
   const seer = game.getPlayer("npc2");
   const werewolf = game.getPlayer("npc1");
@@ -153,7 +161,8 @@ test("engine: a result about the player killed that night is not announced", asy
 
   assert.equal(game.getPlayer("npc3").alive, false);
   assert.ok(seer.knownInfo.some((info) => info.type === "seer_result" && info.targetId === "npc3"));
-  assert.equal(seer.publicClaims.length, 0);
-  assert.equal(claimLines(game).length, 0);
+  assert.equal(seer.publicClaims.length, 1);
+  assert.deepEqual(seer.publicClaims[0].results, [{ targetId: "npc3", result: "not_werewolf" }]);
+  assert.equal(claimLines(game).length, 1);
   assert.equal(game.emitProactiveSeerClaim(), null);
 });

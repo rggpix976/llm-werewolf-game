@@ -42,11 +42,20 @@ test("three identical seer claims price by order: -3, +2, +4 (playtest 34 shape)
   assert.equal(score(game, "npc9", "npc6") - base.npc6, 4, "third claimant: +2 per rival public");
 });
 
-test("a follow-up claim by an existing claimant charges by the rivals still public", () => {
+test("a follow-up publication carries no order charge (D-041)", () => {
   const game = village9();
   registerClaim(game, game.getPlayer("npc3"), "seer", [{ targetId: "npc7", result: "not_werewolf" }]);
   registerClaim(game, game.getPlayer("npc1"), "seer", [{ targetId: "npc4", result: "werewolf" }]);
   const before = score(game, "npc9", "npc1");
   registerClaim(game, game.getPlayer("npc1"), "seer", [{ targetId: "npc8", result: "not_werewolf" }], 3);
-  assert.equal(score(game, "npc9", "npc1") - before, 2, "one rival public, so the follow-up costs +2 again");
+  assert.equal(score(game, "npc9", "npc1") - before, 0, "publishing again is free; silence gains nothing");
+});
+
+test("an uncontested claimant does not stack the -3 bonus every morning (D-041)", () => {
+  const game = village9();
+  const base = score(game, "npc9", "npc3");
+  registerClaim(game, game.getPlayer("npc3"), "seer", [{ targetId: "npc7", result: "not_werewolf" }]);
+  registerClaim(game, game.getPlayer("npc3"), "seer", [{ targetId: "npc8", result: "not_werewolf" }], 3);
+  registerClaim(game, game.getPlayer("npc3"), "seer", [{ targetId: "npc9", result: "not_werewolf" }], 4);
+  assert.equal(score(game, "npc9", "npc3") - base, -3, "the first-claim bonus applies once");
 });
