@@ -21,16 +21,18 @@ for (const [id, consumerEnabled] of [["ACC-013", false], ["ACC-014", true]]) {
       await submitBrowserQuestion(browser, "npc1", "Browser question A?");
       assert.equal(browser.elements.questionInput.value, "");
       assert.deepEqual(browserPublicationOrder(browser), ["player", "npc"]);
-      assert.equal(browser.elements.askButton.textContent, "Ask");
+      assert.equal(browser.elements.askButton.textContent, "質問する");
 
       await submitBrowserQuestion(browser, "npc2", "Browser question B?");
       assert.equal(browser.elements.questionInput.value, "");
       assert.deepEqual(browserPublicationOrder(browser), ["player", "npc", "player", "npc"]);
-      assert.equal(browser.elements.askButton.textContent, "Ask");
+      assert.equal(browser.elements.askButton.textContent, "質問する");
       assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 2);
-      assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 2);
+      const replies = browser.elements.logList.querySelectorAll("[data-npc-publication-id]");
+      assert.deepEqual(replies.map((card) => findNode(card, (node) => node.className === "speaker")?.textContent), ["桐生一馬", "真島吾朗"]);
+      assert.deepEqual(replies.map((card) => findNode(card, (node) => node.className === "avatar")?.textContent), ["桐", "真"]);
       assert.equal(transport.candidateCalls, 2);
-      assert.match(browser.elements.statusLine.textContent, /Day 1 \/ day discussion/i);
+      assert.match(browser.elements.statusLine.textContent, /1日目・昼の議論/);
       assertPrivacySafe(nodeText(browser.elements.logList));
     });
   });
@@ -79,7 +81,7 @@ test("ACC-016 actual Browser New Game invalidates a pending old Provider and iso
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 0);
     assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 0);
     assert.equal(nodeText(browser.elements.developerPanel).includes("Old pending session?"), false);
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.equal(browser.elements.askButton.textContent, "質問する");
 
     await submitBrowserQuestion(browser, "npc1", "Fresh session?");
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 1);
@@ -114,18 +116,18 @@ test("ACC-017 actual Browser keeps normal output clean and exposes only redacted
     assert.equal(transport.candidateCalls, 1);
     assert.ok(privateProjectionEvidence);
     assert.equal(browser.elements.developerPanel.children.length, 0);
-    assert.equal(nodeText(browser.elements.logList).includes("NPC Structured Observations"), false);
+    assert.equal(nodeText(browser.elements.logList).includes("登場人物の構造化応答記録"), false);
     const normalOutput = nodeText(browser.elements.logList);
     assertPrivacySafe(normalOutput, Object.values(failureEvidence.markers));
     assertPrivateProjectionAbsent(normalOutput, privateProjectionEvidence);
 
     browser.elements.devModeToggle.listeners.get("click")();
     assert.equal(browser.elements.developerPanel.hidden, false);
-    const observationTitle = findNode(browser.elements.developerPanel, (node) => node.textContent === "5. NPC Structured Observations");
+    const observationTitle = findNode(browser.elements.developerPanel, (node) => node.textContent === "登場人物の構造化応答記録");
     assert.ok(observationTitle);
     const observationSection = observationTitle.parentNode;
     const observationText = nodeText(observationSection);
-    assert.match(observationText, /NPC Structured Observations/);
+    assert.match(observationText, /登場人物の構造化応答記録/);
     assert.match(observationText, /(route|delivery|status=)/i);
     assertPrivacySafe(observationText, Object.values(failureEvidence.markers));
     assertPrivateProjectionAbsent(observationText, privateProjectionEvidence);

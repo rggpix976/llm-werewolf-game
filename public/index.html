@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>LLM Werewolf</title>
+    <title>人狼の村</title>
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
         <div>
-          <h1>LLM Werewolf</h1>
-          <div class="status-line" id="statusLine">Day 1 / Loading</div>
+          <h1>人狼の村</h1>
+          <div class="status-line" id="statusLine">村を準備しています…</div>
         </div>
         <div class="header-controls">
-          <label for="scenarioSelect">Village</label>
+          <label for="scenarioSelect">シナリオ</label>
           <select id="scenarioSelect"><option value="default">5人村（既定）</option><option value="village9">9人村</option></select>
           <button
             id="devModeToggle"
@@ -24,51 +24,45 @@
             aria-expanded="false"
             aria-controls="developerPanel"
           >
-            Developer Mode: OFF
+            開発者モード：切
           </button>
-          <button class="secondary-button" id="newGameButton" type="button">New Game</button>
+          <button class="secondary-button" id="newGameButton" type="button">新しいゲーム</button>
         </div>
       </header>
 
-      <section class="table-layout" aria-label="Game table">
-        <div class="players-panel">
-          <div class="section-heading">Players</div>
+      <div class="game-table">
+        <aside class="players-panel">
+          <h2>登場人物</h2>
           <div class="player-grid" id="playerGrid"></div>
-        </div>
-
-        <div class="action-panel">
-          <form class="ask-form" id="askForm">
-            <label for="targetSelect">NPC</label>
-            <select id="targetSelect" name="target"></select>
-
-            <label for="questionInput">Question</label>
-            <textarea id="questionInput" name="question" rows="4" maxlength="240"></textarea>
-
-            <div class="button-row">
-              <button class="primary-button" id="askButton" type="submit">Ask</button>
-              <button class="secondary-button" id="askAllButton" type="button">Ask All</button>
-              <select id="playerVoteSelect" aria-label="Your vote target"></select>
-              <button class="secondary-button" id="voteButton" type="button">Vote</button>
-              <button class="secondary-button" id="nightButton" type="button">Night</button>
-              <button class="secondary-button" id="saveLogButton" type="button">Save Log</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <section class="info-layout" aria-label="Public information">
-        <div>
-          <div class="section-heading">Log</div>
-          <div class="log-list" id="logList"></div>
-        </div>
-
-        <div>
-          <div class="section-heading">Votes</div>
+        </aside>
+        <section class="board-panel">
+          <h2>掲示板</h2>
+          <div class="log-list" id="logList" role="region" tabindex="0" aria-label="掲示板の投稿"></div>
+        </section>
+        <section class="votes-panel">
+          <h2>投票結果</h2>
           <div class="vote-list" id="voteList"></div>
-        </div>
-      </section>
+        </section>
+        <form class="ask-form" id="askForm">
+          <label for="targetSelect">質問相手</label>
+          <select id="targetSelect" name="target"></select>
 
-      <section id="developerPanel" class="developer-panel" aria-label="Developer Diagnostics" hidden></section>
+          <label for="questionInput">質問</label>
+          <textarea id="questionInput" name="question" rows="2" maxlength="240"></textarea>
+
+          <div class="button-row">
+            <button class="primary-button" id="askButton" type="submit">質問する</button>
+            <button class="secondary-button" id="askAllButton" type="button">全員に質問</button>
+            <label for="playerVoteSelect">投票先</label>
+            <select id="playerVoteSelect"></select>
+            <button class="secondary-button" id="voteButton" type="button">投票する</button>
+            <button class="secondary-button" id="nightButton" type="button">夜へ進む</button>
+            <button class="secondary-button" id="saveLogButton" type="button">ログを保存</button>
+          </div>
+        </form>
+      </div>
+
+      <section id="developerPanel" class="developer-panel" aria-label="開発者向け診断" hidden></section>
     </main>
 
     <script type="module" src="./browserApp.mjs"></script>

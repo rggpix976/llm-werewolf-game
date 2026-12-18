@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Japanese bulletin board (D-042)
+
+- Localized the browser controls, roster, public claims, vote results, and developer panel. The board shows one card per entry with character initials and names.
+- Moved the roster to a scrollable sidebar and the controls below the board. Narrow screens stack the roster above the board.
+
 ## 2026-12-16 — Claim-order points apply once; dead-target results published (D-041)
 
 - Follow-up publications no longer carry the claim-order charge: the −3/+2/+4 pricing applies only to an actor's first claim of a role. Before, an uncontested claimant stacked −3 every morning and a contested genuine seer — who publishes every morning by engine rule — accumulated +4 alone while fakes could stay silent for free, the reverse of the human read. Publishing now never costs suspicion and silence never gains it.
