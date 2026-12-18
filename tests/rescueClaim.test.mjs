@@ -52,6 +52,11 @@ test("seer about to be executed on day 1 rescue-claims with no results yet and s
 
 test("seer rescue claim with a result triggers the madman counter-claim decision before the re-vote", async () => {
   const game = village9({ silenceFakeMedium: true });
+  // D-041: the genuine seer now publishes dead-target results at day
+  // start, so reaching the vote unclaimed with a result needs the
+  // proactive path gated off; the rescue claim itself is engine-triggered
+  // and ignores the ask policy.
+  game.getPlayer("npc3").conversationPolicy = { ...game.getPlayer("npc3").conversationPolicy, roleClaim: "avoid_unnecessary_claim" };
   // Day 1: execute the citizen npc7.
   forceVote(game, "npc7");
   await game.dispatchPlayerAction({ type: "advance_vote" });
@@ -63,7 +68,8 @@ test("seer rescue claim with a result triggers the madman counter-claim decision
   game.getPlayer("npc5").suspicionScores = { npc9: 0, npc1: 5, npc2: 5, npc3: 5, npc4: 5, npc6: 5, npc8: 5 };
   await game.dispatchPlayerAction({ type: "run_night" });
   assert.equal(game.getPlayer("npc8").alive, false);
-  // The only seer result is about a dead player, so no proactive claim fired.
+  // The proactive claim is policy-gated off in this setup, so the seer
+  // reaches the vote unclaimed despite holding a result.
   assert.equal(claimsBy(game, "npc3").length, 0);
 
   // Day 2: the village turns on the seer; she rescue-claims and the madman
