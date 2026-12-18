@@ -407,7 +407,7 @@ test("actual Browser Ask control explicitly retries the retained Player display 
     assert.equal(transport.candidateCalls, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 0);
     assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 0);
-    assert.equal(browser.elements.askButton.textContent, "Retry Display");
+    assert.equal(browser.elements.askButton.textContent, "表示を再試行");
 
     await submit({ preventDefault() {} });
     const playerNodes = browser.elements.logList.querySelectorAll("[data-publication-id]");
@@ -416,7 +416,7 @@ test("actual Browser Ask control explicitly retries the retained Player display 
     assert.equal(npcNodes.length, 1);
     assert.ok(browser.elements.logList.children.indexOf(playerNodes[0]) < browser.elements.logList.children.indexOf(npcNodes[0]));
     assert.equal(transport.candidateCalls, 1);
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.equal(browser.elements.askButton.textContent, "質問する");
 
     await submit({ preventDefault() {} });
     assert.equal(transport.candidateCalls, 1);
@@ -459,7 +459,7 @@ test("actual Browser Developer Mode projects all NPC observation sources and New
     browser.elements.devModeToggle.listeners.get("click")();
 
     const diagnosticText = nodeText(browser.elements.developerPanel.children.at(-1));
-    assert.match(diagnosticText, /NPC Structured Observations/);
+    assert.match(diagnosticText, /登場人物の構造化応答記録/);
     assert.match(diagnosticText, /source=route/);
     assert.match(diagnosticText, /source=delivery_controller/);
     assert.match(diagnosticText, /source=delivery_orchestrator/);
@@ -467,8 +467,8 @@ test("actual Browser Developer Mode projects all NPC observation sources and New
 
     browser.elements.newGameButton.listeners.get("click")();
     const resetText = nodeText(browser.elements.developerPanel.children.at(-1));
-    assert.match(resetText, /NPC Structured Observations/);
-    assert.match(resetText, /No NPC structured observations yet/);
+    assert.match(resetText, /登場人物の構造化応答記録/);
+    assert.match(resetText, /構造化応答記録はまだありません/);
     assert.doesNotMatch(resetText, /source=route|source=delivery_controller|source=delivery_orchestrator/);
   } finally {
     globalThis.document = originalDocument;
@@ -497,7 +497,7 @@ test("actual Browser Retry Display refreshes repeat-sink and terminal observatio
     const submit = browser.elements.askForm.listeners.get("submit");
 
     await submit({ preventDefault() {} });
-    assert.equal(browser.elements.askButton.textContent, "Retry Display");
+    assert.equal(browser.elements.askButton.textContent, "表示を再試行");
     assert.equal(transport.candidateCalls, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 0);
@@ -506,7 +506,7 @@ test("actual Browser Retry Display refreshes repeat-sink and terminal observatio
 
     await submit({ preventDefault() {} });
     const diagnosticText = nodeText(browser.elements.developerPanel);
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.equal(browser.elements.askButton.textContent, "質問する");
     assert.equal(transport.candidateCalls, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 1);
@@ -542,11 +542,11 @@ test("actual Browser retry isolates diagnostic projection failure after successf
     browser.elements.developerPanel.failNextReplaceChildren = true;
     await submit({ preventDefault() {} });
     const diagnosticText = nodeText(browser.elements.developerPanel);
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.equal(browser.elements.askButton.textContent, "質問する");
     assert.equal(transport.candidateCalls, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 1);
-    assert.match(diagnosticText, /Developer diagnostics unavailable/);
+    assert.match(diagnosticText, /開発者向け診断を表示できません/);
     assert.doesNotMatch(diagnosticText, /sensitive diagnostic projection failure|stack|cause/);
   } finally {
     globalThis.document = originalDocument;
@@ -576,11 +576,11 @@ test("actual Browser normal dispatch isolates post-action diagnostic projection 
     await browser.elements.askForm.listeners.get("submit")({ preventDefault() {} });
     const diagnosticText = nodeText(browser.elements.developerPanel);
     assert.equal(browser.elements.questionInput.value, "");
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.equal(browser.elements.askButton.textContent, "質問する");
     assert.equal(transport.candidateCalls, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-publication-id]").length, 1);
     assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 1);
-    assert.match(diagnosticText, /Developer diagnostics unavailable/);
+    assert.match(diagnosticText, /開発者向け診断を表示できません/);
     assert.doesNotMatch(diagnosticText, /sensitive diagnostic projection failure|stack|cause/);
   } finally {
     globalThis.document = originalDocument;
@@ -604,11 +604,11 @@ test("actual Browser toggle, New Game, and filter projection failures do not sto
     await new Promise((resolve) => setImmediate(resolve));
     browser.elements.developerPanel.failNextReplaceChildren = true;
     assert.doesNotThrow(() => browser.elements.devModeToggle.listeners.get("click")());
-    assert.match(nodeText(browser.elements.developerPanel), /Developer diagnostics unavailable/);
+    assert.match(nodeText(browser.elements.developerPanel), /開発者向け診断を表示できません/);
 
     browser.elements.developerPanel.failNextReplaceChildren = true;
     assert.doesNotThrow(() => browser.elements.newGameButton.listeners.get("click")());
-    assert.match(nodeText(browser.elements.developerPanel), /Developer diagnostics unavailable/);
+    assert.match(nodeText(browser.elements.developerPanel), /開発者向け診断を表示できません/);
 
     browser.elements.targetSelect.value = "npc1";
     browser.elements.questionInput.value = "Who do you suspect?";
@@ -621,7 +621,7 @@ test("actual Browser toggle, New Game, and filter projection failures do not sto
     assert.ok(kindFilter);
     browser.elements.developerPanel.failNextReplaceChildren = true;
     assert.doesNotThrow(() => kindFilter.listeners.get("change")({ target: { value: "phase_change" } }));
-    assert.match(nodeText(browser.elements.developerPanel), /Developer diagnostics unavailable/);
+    assert.match(nodeText(browser.elements.developerPanel), /開発者向け診断を表示できません/);
   } finally {
     globalThis.document = originalDocument;
     globalThis.fetch = originalFetch;
@@ -650,7 +650,7 @@ test("actual Browser flag-off session reports NPC observations unavailable witho
     await new Promise((resolve) => setImmediate(resolve));
     browser.elements.devModeToggle.listeners.get("click")();
     const diagnosticText = nodeText(browser.elements.developerPanel.children.at(-1));
-    assert.match(diagnosticText, /NPC structured observations unavailable/);
+    assert.match(diagnosticText, /構造化応答記録を表示できません/);
     assert.doesNotMatch(diagnosticText, /source=/);
   } finally {
     globalThis.document = originalDocument;

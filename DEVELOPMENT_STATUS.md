@@ -1,8 +1,12 @@
 # Development Status
 
+## Japanese bulletin board (D-042, 2026-12-18)
+
+In review. The static browser UI displays Japanese names and claim results, a scrollable character roster, and separate cards for questions, replies, and notices. Desktop controls sit below the board. The roster stacks above it on narrow screens.
+
 ## Claim-order points once; dead-target results published (D-041, 2026-12-16)
 
-In review. The D-040 order pricing (−3 first, +2 per public rival) now applies only to an actor's first claim of a role — follow-up publications are free, so silence gains nothing and the genuine seer's daily publication costs nothing — and the proactive seer claim announces dead-target results instead of withholding them. See DECISIONS.md D-041.
+Merged in PR #118. The D-040 order pricing (−3 first, +2 per public rival) now applies only to an actor's first claim of a role — follow-up publications are free, so silence gains nothing and the genuine seer's daily publication costs nothing — and the proactive seer claim announces dead-target results instead of withholding them. See DECISIONS.md D-041.
 
 ## Claim-order suspicion (D-040, 2026-12-16)
 

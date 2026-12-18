@@ -105,9 +105,9 @@ test("Browser caches the first runtime config, New Game does not reload it, and 
     oldBrowser.elements.newGameButton.listeners.get("click")();
     assert.equal(oldTransport.runtimeConfigCalls, 1);
     oldBrowser.elements.devModeToggle.listeners.get("click")();
-    assert.match(nodeText(oldBrowser.elements.developerPanel), /NPC Structured Observations/);
-    assert.match(nodeText(oldBrowser.elements.developerPanel), /No NPC structured observations yet/);
-    assert.doesNotMatch(nodeText(oldBrowser.elements.developerPanel), /observations unavailable/);
+    assert.match(nodeText(oldBrowser.elements.developerPanel), /登場人物の構造化応答記録/);
+    assert.match(nodeText(oldBrowser.elements.developerPanel), /構造化応答記録はまだありません/);
+    assert.doesNotMatch(nodeText(oldBrowser.elements.developerPanel), /構造化応答記録を表示できません/);
 
     oldBrowser.elements.targetSelect.value = "npc1";
     oldBrowser.elements.questionInput.value = "Who do you suspect?";
@@ -123,14 +123,14 @@ test("Browser caches the first runtime config, New Game does not reload it, and 
     await settleBrowserInitialization();
     assert.equal(freshTransport.runtimeConfigCalls, 1);
     freshBrowser.elements.devModeToggle.listeners.get("click")();
-    assert.match(nodeText(freshBrowser.elements.developerPanel), /NPC structured observations unavailable/);
+    assert.match(nodeText(freshBrowser.elements.developerPanel), /構造化応答記録を表示できません/);
 
     freshBrowser.elements.targetSelect.value = "npc1";
     freshBrowser.elements.questionInput.value = "Who do you suspect?";
     await freshBrowser.elements.askForm.listeners.get("submit")({ preventDefault() {} });
     assert.equal(freshTransport.candidateCalls, 0);
     assert.equal(freshTransport.legacyCalls, 1);
-    assert.equal(freshBrowser.elements.askButton.textContent, "Ask");
+    assert.equal(freshBrowser.elements.askButton.textContent, "質問する");
   } finally {
     globalThis.document = originalDocument;
     globalThis.fetch = originalFetch;

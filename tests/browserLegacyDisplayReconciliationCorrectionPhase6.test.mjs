@@ -38,7 +38,7 @@ for (const [id, consumerEnabled] of [["BLR-001", false], ["BLR-002", true]]) {
       assert.equal(Object.hasOwn(legacyNpcNode.dataset, "publicationId"), false);
       assert.equal(Object.hasOwn(legacyNpcNode.dataset, "npcPublicationId"), false);
       assert.equal(browser.elements.logList.querySelectorAll("[data-npc-publication-id]").length, 0);
-      assert.equal(browser.elements.askButton.textContent, "Ask");
+      assert.equal(browser.elements.askButton.textContent, "質問する");
       assert.equal(nodeText(browser.elements.logList).includes(PRIVATE_DIAGNOSTIC_MARKER), false);
     });
   });
@@ -83,7 +83,7 @@ test("BLR-004 an additional public render keeps the legacy pair exactly once", a
     assert.equal(transport.candidateCalls, 0);
     assert.equal(messages.filter((value) => value.includes(question)).length, 1);
     assert.equal(messages.filter((value) => value === `桐生一馬: ${answer}`).length, 1);
-    const playerIndex = messages.findIndex((value) => value === `あなた -> 桐生一馬: ${question}`);
+    const playerIndex = messages.findIndex((value) => value === `あなた → 桐生一馬: ${question}`);
     const npcIndex = messages.findIndex((value) => value === `桐生一馬: ${answer}`);
     assert.ok(playerIndex >= 0);
     assert.ok(npcIndex >= 0);
@@ -107,7 +107,7 @@ test("BLR-005 New Game removes the old legacy pair and a fresh pair renders once
     await settleMicrotasks();
     assert.equal(nodeText(browser.elements.logList).includes(oldQuestion), false);
     assert.equal(nodeText(browser.elements.logList).includes(oldAnswer), false);
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.equal(browser.elements.askButton.textContent, "質問する");
 
     await submitLegacyQuestion(browser, "npc1", freshQuestion);
     const messages = directMessages(browser);
@@ -128,8 +128,8 @@ test("BLR-006 a fresh disabled Browser shows the legacy answer and unavailable s
     assert.equal(transport.legacyCalls, 1);
     assert.equal(transport.candidateCalls, 0);
     assert.equal(directMessages(browser).filter((value) => value === `桐生一馬: ${answer}`).length, 1);
-    assert.match(nodeText(browser.elements.developerPanel), /NPC structured observations unavailable/);
-    assert.equal(browser.elements.askButton.textContent, "Ask");
+    assert.match(nodeText(browser.elements.developerPanel), /構造化応答記録を表示できません/);
+    assert.equal(browser.elements.askButton.textContent, "質問する");
     assert.doesNotMatch(nodeText(browser.elements.logList), /Error:/);
   });
 });
@@ -317,7 +317,9 @@ function directMessages(browser) {
 }
 
 function messageText(node) {
-  return node.children[1]?.textContent ?? node.textContent;
+  const speaker = node.children[0]?.children.find((child) => child.className === "speaker");
+  const body = node.children[1]?.textContent ?? node.textContent;
+  return speaker ? `${speaker.textContent}: ${body}` : body;
 }
 
 function findDirectMessageNode(browser, predicate) {

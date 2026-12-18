@@ -1,3 +1,4 @@
+import { publicRoleName, publicTeamName } from "../src/constants.mjs";
 import { WerewolfGame } from "../src/gameEngine.mjs";
 import { HttpResponseProvider, SessionManager } from "./httpResponseProvider.mjs";
 import { PseudoResponseProvider } from "../src/responseProvider.mjs";
@@ -47,6 +48,7 @@ let playerFacingLog = [];
 let playerPublicationDomBookkeeping = new Map();
 let npcPublicationDomBookkeeping = new Map();
 let pendingBrowserDisplayHandoff = null;
+let structuredGameSessionId;
 let npcProductionObservationLedger = null;
 
 initializeApp();
@@ -59,7 +61,7 @@ async function initializeApp() {
     startNewGame();
   } catch (error) {
     console.error("Initialization error:", error);
-    elements.statusLine.textContent = "Error: Could not connect to server.";
+    elements.statusLine.textContent = "サーバーに接続できません。";
     alert("初期化エラー: サーバーに接続できません。");
   }
 }
@@ -68,7 +70,7 @@ elements.devModeToggle.addEventListener("click", () => {
   isDevMode = !isDevMode;
   elements.devModeToggle.setAttribute("aria-pressed", isDevMode);
   elements.devModeToggle.setAttribute("aria-expanded", isDevMode);
-  elements.devModeToggle.textContent = `Developer Mode: ${isDevMode ? "ON" : "OFF"}`;
+  elements.devModeToggle.textContent = `開発者モード：${isDevMode ? "入" : "切"}`;
   elements.developerPanel.hidden = !isDevMode;
 
   if (isDevMode) {
@@ -185,6 +187,7 @@ function startNewGame() {
   game?.destroy?.();
   npcProductionObservationLedger?.reset();
   npcProductionObservationLedger = null;
+  structuredGameSessionId = null;
   pendingBrowserDisplayHandoff = null;
   elements.questionInput.value = "";
   for (const node of elements.logList.querySelectorAll("[data-npc-publication-id]")) node.remove();
@@ -213,6 +216,7 @@ function startNewGame() {
     playerStructuredConsumerEnabled: runtimeConfig?.playerStructuredConsumerMode === true,
     npcStructuredReactionEnabled: runtimeConfig?.npcStructuredReactionMode === true,
     createNpcStructuredProductionIntegration: ({ gameSessionId, authorityPort, deliveryReadPort }) => {
+      structuredGameSessionId = gameSessionId;
       const observationLedger = createNpcProductionObservationLedger({ gameSessionId, capacity: 200 });
       const sink = createNpcBrowserPublicationSink({
         getConversationContainer: () => sessionManager.isCurrentGame(capturedGameId) ? elements.logList : null,
@@ -220,6 +224,7 @@ function startNewGame() {
         createMessageNode: ({ textNode, publicationId, deliveryAttemptId }) => {
           const node = document.createElement("div");
           node.className = "log-entry npc-canonical-publication";
+          node.dataset.speakerId = pendingBrowserDisplayHandoff?.speakerId;
           node.dataset.npcPublicationId = publicationId;
           node.dataset.deliveryAttemptId = deliveryAttemptId;
           node.dataset.browserGameId = String(capturedGameId);
@@ -282,6 +287,7 @@ async function dispatch(action) {
         generation: gameIdAtStart,
         action: frozenClone(result),
         playerPublicationId: result.result.conversationCommitResult.playerPublicationId,
+        speakerId: action.target,
         playerDisplayed: false
       };
       await continuePendingBrowserDisplay(pendingBrowserDisplayHandoff);
@@ -339,7 +345,7 @@ async function continuePendingBrowserDisplay(handoff) {
   }
   const completion = await game.completeNpcStructuredReactionDeliveryAfterPlayerDisplay({
     schemaVersion: 1,
-    gameSessionId: game.state.gameSessionId,
+    gameSessionId: structuredGameSessionId,
     playerPublicationId: handoff.playerPublicationId
   });
   if (pendingBrowserDisplayHandoff !== handoff || !sessionManager.isCurrentGame(handoff.generation)) return null;
@@ -414,10 +420,10 @@ function renderDeveloperPanelUnavailable() {
   section.className = "dev-section";
   const title = document.createElement("div");
   title.className = "dev-section-title";
-  title.textContent = "Developer Diagnostics";
+  title.textContent = "開発者向け診断";
   const unavailable = document.createElement("div");
   unavailable.className = "empty-state";
-  unavailable.textContent = "Developer diagnostics unavailable";
+  unavailable.textContent = "開発者向け診断を表示できません";
   section.append(title, unavailable);
   elements.developerPanel.replaceChildren(section);
 }
@@ -440,17 +446,19 @@ function renderDevSummary(devSnapshot) {
 
   const title = document.createElement("div");
   title.className = "dev-section-title";
-  title.textContent = "1. Game Diagnostics Summary";
+  title.textContent = "ゲームの概要";
 
   const grid = document.createElement("div");
   grid.className = "dev-grid";
 
   const data = {
     day: devSnapshot.day,
-    phase: devSnapshot.phase,
-    winner: devSnapshot.winner || "none",
-    alivePlayers: devSnapshot.alivePlayers.join(", "),
-    deadPlayers: devSnapshot.deadPlayers.join(", ") || "none",
+    phase: formatPhase(devSnapshot.phase),
+    winner: devSnapshot.winner ? publicTeamName(devSnapshot.winner) : "なし",
+    alivePlayers: devSnapshot.alivePlayers.map(nameFor).join("、"),
+    deadPlayers: devSnapshot.deadPlayers.map(nameFor).join("、") || "なし",
+    providerName: runtimeConfig.provider,
+    model: runtimeConfig.model || "未指定",
     developerLogCount: devLogEntries.length
   };
 
@@ -468,7 +476,7 @@ function renderNpcInternalStates(devSnapshot) {
 
   const title = document.createElement("div");
   title.className = "dev-section-title";
-  title.textContent = "2. NPC Internal State";
+  title.textContent = "登場人物の内部状態";
 
   const grid = document.createElement("div");
   grid.className = "dev-grid";
@@ -512,7 +520,7 @@ function renderDevEventLog() {
 
   const title = document.createElement("div");
   title.className = "dev-section-title";
-  title.textContent = "3. Developer Event Log";
+  title.textContent = "イベント履歴";
 
   const filters = document.createElement("div");
   filters.className = "dev-log-filters";
@@ -522,7 +530,7 @@ function renderDevEventLog() {
   kinds.forEach(k => {
     const opt = document.createElement("option");
     opt.value = k;
-    opt.textContent = k || "All kinds";
+    opt.textContent = k || "すべての種類";
     kindFilter.append(opt);
   });
   kindFilter.value = devLogFilterKind;
@@ -533,7 +541,7 @@ function renderDevEventLog() {
 
   const kindLabel = document.createElement("label");
   kindLabel.className = "dev-label";
-  kindLabel.textContent = "Filter by kind:";
+  kindLabel.textContent = "種類で絞り込み";
   kindLabel.setAttribute("for", "devLogKindFilter");
   kindFilter.id = "devLogKindFilter";
 
@@ -543,7 +551,7 @@ function renderDevEventLog() {
   npcs.forEach(n => {
     const opt = document.createElement("option");
     opt.value = n;
-    opt.textContent = n || "All NPCs";
+    opt.textContent = n ? nameFor(n) : "すべての登場人物";
     npcFilter.append(opt);
   });
   npcFilter.value = devLogFilterNpc;
@@ -554,7 +562,7 @@ function renderDevEventLog() {
 
   const npcLabel = document.createElement("label");
   npcLabel.className = "dev-label";
-  npcLabel.textContent = "Filter by NPC:";
+  npcLabel.textContent = "登場人物で絞り込み";
   npcLabel.setAttribute("for", "devLogNpcFilter");
 
   filters.append(kindLabel, kindFilter, npcLabel, npcFilter);
@@ -566,7 +574,9 @@ function renderDevEventLog() {
   table.className = "dev-log-table";
 
   const thead = document.createElement("thead");
-  thead.innerHTML = "<tr><th>Day</th><th>Phase</th><th>Kind</th><th>Detail</th></tr>";
+  const headings = document.createElement("tr");
+  for (const label of ["日目", "場面", "種類", "詳細"]) headings.append(textElement("th", label));
+  thead.append(headings);
   table.append(thead);
 
   const tbody = document.createElement("tbody");
@@ -578,7 +588,9 @@ function renderDevEventLog() {
 
   if (filtered.length === 0) {
     const tr = document.createElement("tr");
-    tr.innerHTML = "<td colspan='4' class='empty-state'>No logs matching filter</td>";
+    const cell = textElement("td", "条件に一致する記録はありません", "empty-state");
+    cell.colSpan = 4;
+    tr.append(cell);
     tbody.append(tr);
   } else {
     for (const entry of filtered) {
@@ -614,7 +626,7 @@ function renderResponseDiagnostics() {
 
   const title = document.createElement("div");
   title.className = "dev-section-title";
-  title.textContent = "4. LLM / Provider Diagnostics";
+  title.textContent = "応答生成の診断";
 
   const grid = document.createElement("div");
   grid.className = "dev-grid";
@@ -626,7 +638,7 @@ function renderResponseDiagnostics() {
   if (responseLogs.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No response diagnostics yet";
+    empty.textContent = "応答生成の記録はまだありません";
     section.append(title, empty);
     return section;
   }
@@ -637,7 +649,7 @@ function renderResponseDiagnostics() {
 
     const name = document.createElement("div");
     name.className = "dev-card-title";
-    name.textContent = `${entry.detail.npcName} (${entry.detail.npcId}) - Day ${entry.day}`;
+    name.textContent = `${entry.detail.npcName} (${entry.detail.npcId})・${entry.day}日目`;
 
     card.append(name);
 
@@ -658,7 +670,7 @@ function renderResponseDiagnostics() {
       }
     } else {
       // Error
-      card.append(createDevLabel("STATUS"), createDevValue("ERROR", "danger"));
+      card.append(createDevLabel("STATUS"), createDevValue("エラー", "danger"));
       card.append(createDevLabel("playerInput"), createDevValue(entry.detail.playerInput));
       card.append(createDevLabel("providerName"), createDevValue(entry.detail.providerName));
       card.append(createDevLabel("errorType"), createDevValue(entry.detail.errorType));
@@ -682,13 +694,13 @@ function renderNpcStructuredObservations() {
   section.className = "dev-section";
   const title = document.createElement("div");
   title.className = "dev-section-title";
-  title.textContent = "5. NPC Structured Observations";
+  title.textContent = "登場人物の構造化応答記録";
   section.append(title);
 
   if (!npcProductionObservationLedger) {
     const unavailable = document.createElement("div");
     unavailable.className = "empty-state";
-    unavailable.textContent = "NPC structured observations unavailable";
+    unavailable.textContent = "構造化応答記録を表示できません";
     section.append(unavailable);
     return section;
   }
@@ -696,17 +708,17 @@ function renderNpcStructuredObservations() {
   try {
     const observationSnapshot = npcProductionObservationLedger.getSnapshot({
       schemaVersion: 1,
-      gameSessionId: game.state.gameSessionId,
+      gameSessionId: structuredGameSessionId,
       limit: 100
     });
     const summary = document.createElement("div");
     summary.className = "dev-value";
-    summary.textContent = `status=${observationSnapshot.status} retained=${observationSnapshot.records.length}/${observationSnapshot.capacity} accepted=${observationSnapshot.acceptedCount} rejected=${observationSnapshot.rejectedCount} evicted=${observationSnapshot.evictedCount}`;
+    summary.textContent = `状態：${observationSnapshot.status}　保存：${observationSnapshot.records.length}/${observationSnapshot.capacity}　受理：${observationSnapshot.acceptedCount}　拒否：${observationSnapshot.rejectedCount}　削除：${observationSnapshot.evictedCount}`;
     section.append(summary);
     if (observationSnapshot.records.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.textContent = "No NPC structured observations yet";
+      empty.textContent = "構造化応答記録はまだありません";
       section.append(empty);
     } else {
       for (const record of observationSnapshot.records) {
@@ -719,7 +731,7 @@ function renderNpcStructuredObservations() {
   } catch {
     const unavailable = document.createElement("div");
     unavailable.className = "empty-state";
-    unavailable.textContent = "NPC structured observations unavailable";
+    unavailable.textContent = "構造化応答記録を表示できません";
     section.append(unavailable);
   }
   return section;
@@ -735,7 +747,16 @@ function createDevCard(label, value) {
 function createDevLabel(text) {
   const label = document.createElement("div");
   label.className = "dev-label";
-  label.textContent = text;
+  label.textContent = ({
+    day: "日目", phase: "場面", winner: "勝者", alivePlayers: "生存者", deadPlayers: "死亡者",
+    developerLogCount: "イベント数", role: "役職", team: "陣営", alive: "生存状態",
+    knownInfo: "既知の情報", hiddenInfo: "非公開情報", suspicionScores: "疑いの強さ",
+    publicClaims: "公開したCO", privateMemory: "個人の記憶", voteHistory: "投票履歴",
+    conversationPolicy: "会話方針", playerInput: "プレイヤーの入力", response: "応答",
+    evidenceUsed: "参照した根拠", disclosedHiddenInfo: "開示した非公開情報", promptPreview: "指示文の抜粋",
+    providerName: "提供元", model: "モデル", usage: "使用量", notes: "備考", diagnostics: "診断",
+    STATUS: "状態", errorType: "エラーの種類", message: "メッセージ"
+  })[text];
   return label;
 }
 
@@ -751,7 +772,7 @@ function createDevDetails(obj) {
   const details = document.createElement("details");
   details.className = "dev-details";
   const summary = document.createElement("summary");
-  summary.textContent = "View details";
+  summary.textContent = "詳細を表示";
   const pre = document.createElement("pre");
   pre.className = "dev-pre";
   pre.textContent = JSON.stringify(obj, null, 2);
@@ -781,11 +802,8 @@ function developerLogReferencesNpc(entry, npcId) {
 }
 
 function renderStatus() {
-  const winner = snapshot.winner ? ` / Winner: ${snapshot.winner}` : "";
-  const providerInfo = runtimeConfig
-    ? ` (Provider: ${runtimeConfig.provider}${runtimeConfig.model ? " / " + runtimeConfig.model : ""})`
-    : "";
-  elements.statusLine.textContent = `Day ${snapshot.day} / ${formatPhase(snapshot.phase)}${winner}${providerInfo}`;
+  const winner = snapshot.winner ? `・${publicTeamName(snapshot.winner)}の勝利` : "";
+  elements.statusLine.textContent = `${snapshot.day}日目・${formatPhase(snapshot.phase)}${winner}`;
 }
 
 function renderPlayers() {
@@ -803,18 +821,53 @@ function renderPlayers() {
 
       const badge = document.createElement("span");
       badge.className = `badge${player.alive ? "" : " dead"}`;
-      badge.textContent = player.alive ? "Alive" : "Dead";
+      badge.textContent = player.alive ? "生存" : "死亡";
 
-      nameRow.append(name, badge);
-
-      const meta = document.createElement("div");
-      meta.className = "player-meta";
-      meta.textContent = `${player.id} / ${player.speechStyle}`;
-
-      card.append(nameRow, meta, renderClaims(player));
+      nameRow.append(createAvatar(player.name), name, badge);
+      card.append(nameRow, renderClaims(player));
       return card;
     })
   );
+}
+
+function textElement(tag, text, className = "") {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function createAvatar(name) {
+  const avatar = textElement("span", Array.from(name)[0], "avatar");
+  avatar.setAttribute("aria-hidden", "true");
+  return avatar;
+}
+
+function populateCard(node, speaker, message, kind, day, phase) {
+  const meta = document.createElement("div");
+  meta.className = "log-meta";
+  if (speaker) meta.append(createAvatar(speaker), textElement("strong", speaker, "speaker"));
+  meta.append(textElement("span", `${day}日目・${formatPhase(phase)}`));
+  node.className = `log-entry ${kind}`;
+  node.replaceChildren(meta, textElement("div", message.replace(/\bnpc\d+\b/g, nameFor), "log-message"));
+}
+
+function formatLogCard(node, entry) {
+  const message = entry.message;
+  if (entry.phase === "player_question" || entry.structured) {
+    const match = /^あなた -> ([^:]+): ([\s\S]*)$/.exec(message);
+    populateCard(node, match ? `あなた → ${match[1]}` : "あなた", match ? match[2] : message, "question", entry.day, entry.phase);
+    return;
+  }
+  const speaker = snapshot.players.find(({ name }) => message.startsWith(name + ": "));
+  if (speaker) {
+    const claim = snapshot.publicInfo.some((info, index, all) =>
+      info.type === "public_claim" && info.actorId === speaker.id && info.day === entry.day &&
+      all[index - 1]?.text === message);
+    populateCard(node, speaker.name, message.slice(speaker.name.length + 2), claim ? "notice" : "speech", entry.day, entry.phase);
+  } else {
+    populateCard(node, null, message.replace("人のNPC", "人の登場人物"), "notice", entry.day, entry.phase);
+  }
 }
 
 function renderClaims(player) {
@@ -824,7 +877,7 @@ function renderClaims(player) {
   if (!player.publicClaims.length) {
     const empty = document.createElement("span");
     empty.className = "player-meta";
-    empty.textContent = "No public claim";
+    empty.textContent = "COなし";
     claims.append(empty);
     return claims;
   }
@@ -832,9 +885,13 @@ function renderClaims(player) {
   for (const claim of player.publicClaims) {
     const item = document.createElement("span");
     const results = (claim.results ?? [])
-      .map((result) => `${result.targetId}: ${result.result}`)
-      .join(", ");
-    item.textContent = results ? `Claim: ${claim.role} (${results})` : `Claim: ${claim.role}`;
+      .map((result) => {
+        const target = nameFor(result.targetId);
+        if (result.result === "guarded") return `${result.night}日目の夜：${target}を護衛`;
+        return `${target}は${result.result === "werewolf" ? "人狼判定" : "人狼ではない判定"}`;
+      })
+      .join("、");
+    item.textContent = `${publicRoleName(claim.role)}CO${results ? "：" + results : ""}`;
     claims.append(item);
   }
 
@@ -847,7 +904,7 @@ function renderTargetOptions() {
     ...snapshot.players.map((player) => {
       const option = document.createElement("option");
       option.value = player.id;
-      option.textContent = `${player.name} (${player.id}, ${player.alive ? "Alive" : "Dead"})`;
+      option.textContent = `${player.name}（${player.alive ? "生存" : "死亡"}）`;
       return option;
     })
   );
@@ -867,7 +924,7 @@ function renderLogs() {
     return current;
   });
   if (!entries.length) {
-    elements.logList.replaceChildren(...(currentNpcNodes.length ? currentNpcNodes : [createEmptyState("No log entries")]));
+    elements.logList.replaceChildren(...(currentNpcNodes.length ? currentNpcNodes : [createEmptyState("投稿はまだありません")]));
     return;
   }
 
@@ -880,7 +937,8 @@ function renderLogs() {
   const merged = [];
   let publicationBackedPlayerCount = 0;
   appendNpcNodesAfterPlayerCount(merged, 0);
-  for (const node of playerNodes) {
+  for (const [index, node] of playerNodes.entries()) {
+    formatLogCard(node, entries[index]);
     merged.push(node);
     if (Object.hasOwn(node.dataset, "publicationId")) {
       publicationBackedPlayerCount += 1;
@@ -904,6 +962,9 @@ function captureNpcPublicationNodes() {
     }
     const publicationId = node.dataset.npcPublicationId;
     if (!npcPublicationDomBookkeeping.has(publicationId)) {
+      const speaker = nameFor(node.dataset.speakerId);
+      const message = node.firstChild.textContent;
+      populateCard(node, speaker, message, "speech", snapshot.day, "npc_response");
       npcPublicationDomBookkeeping.set(publicationId, {
         node,
         afterPlayerCount: elements.logList.querySelectorAll("[data-publication-id]").length
@@ -920,7 +981,9 @@ function appendNpcNodesAfterPlayerCount(output, playerCount) {
 
 
 function appendBrowserLogEntry(entry) {
-  return appendBrowserPublicationNode({ document, container: elements.logList, entry, formatPhase });
+  const node = appendBrowserPublicationNode({ document, container: elements.logList, entry, formatPhase });
+  formatLogCard(node, entry);
+  return node;
 }
 
 function bindBrowserDeliveryNode(node, attempt) { node.dataset.publicationId = attempt.publicationId; node.dataset.gameSessionId = attempt.gameSessionId; node.dataset.consumerId = attempt.consumerId; node.dataset.consumerGeneration = String(attempt.consumerGeneration); node.dataset.deliveryAttemptId = attempt.deliveryAttemptId; node.dataset.sinkType = attempt.sinkType; node.dataset.deliveryMode = attempt.deliveryMode; if (attempt.modeTransitionId) node.dataset.modeTransitionId = attempt.modeTransitionId; }
@@ -929,7 +992,7 @@ function stagePlayerFacingEntry(entry, node) { const modelEntry = structuredClon
 
 function renderVotes() {
   if (!snapshot.voteHistory.length) {
-    elements.voteList.replaceChildren(createEmptyState("No votes yet"));
+    elements.voteList.replaceChildren(createEmptyState("投票はまだありません"));
     return;
   }
 
@@ -940,13 +1003,13 @@ function renderVotes() {
 
       const meta = document.createElement("div");
       meta.className = "vote-meta";
-      meta.textContent = `Day ${round.day} / Executed: ${nameFor(round.executedId)}${round.tie ? " / Tie" : ""}`;
+      meta.textContent = `${round.day}日目・処刑：${nameFor(round.executedId)}${round.tie ? "（同票）" : ""}`;
 
       const votes = document.createElement("div");
       votes.className = "vote-items";
       votes.textContent = round.votes
-        .map((vote) => `${vote.voterName} -> ${vote.targetName}`)
-        .join(", ");
+        .map((vote) => `${vote.voterName} → ${vote.targetName}`)
+        .join("、");
 
       row.append(meta, votes);
       return row;
@@ -961,7 +1024,7 @@ function updateControls() {
 
   elements.targetSelect.disabled = !questionAvailable;
   elements.questionInput.disabled = !questionAvailable;
-  elements.askButton.textContent = pendingBrowserDisplayHandoff ? "Retry Display" : "Ask";
+  elements.askButton.textContent = pendingBrowserDisplayHandoff ? "表示を再試行" : "質問する";
   elements.askButton.disabled = !questionAvailable || (!pendingBrowserDisplayHandoff && !elements.questionInput.value.trim());
   elements.askAllButton.disabled = !questionAvailable || !elements.questionInput.value.trim();
   elements.voteButton.disabled = gameOver || canRunNight;
@@ -976,7 +1039,7 @@ function renderPlayerVoteOptions(gameOver) {
     ...alive.map((player) => {
       const option = document.createElement("option");
       option.value = player.id;
-      option.textContent = `Your vote: ${player.name}`;
+      option.textContent = `${player.name}（生存）`;
       return option;
     })
   );
@@ -987,7 +1050,7 @@ function renderPlayerVoteOptions(gameOver) {
 }
 
 function setBusy(isBusy) {
-  elements.askButton.textContent = pendingBrowserDisplayHandoff ? "Retry Display" : "Ask";
+  elements.askButton.textContent = pendingBrowserDisplayHandoff ? "表示を再試行" : "質問する";
   elements.askButton.disabled = isBusy || (!pendingBrowserDisplayHandoff && !elements.questionInput.value.trim());
   elements.askAllButton.disabled = isBusy || !elements.questionInput.value.trim();
   elements.voteButton.disabled = isBusy || Boolean(snapshot?.winner) || canRunNight;
@@ -1002,11 +1065,15 @@ function createEmptyState(text) {
 }
 
 function nameFor(playerId) {
-  return snapshot.players.find((player) => player.id === playerId)?.name ?? playerId ?? "none";
+  return snapshot.players.find((player) => player.id === playerId)?.name ?? "不明";
 }
 
 function formatPhase(phase) {
-  return String(phase ?? "unknown").replaceAll("_", " ");
+  return ({
+    day_discussion: "昼の議論", player_question: "質問", npc_response: "返答",
+    vote: "投票", execution: "処刑", night: "夜", seer_action: "占い",
+    knight_action: "護衛", werewolf_attack: "襲撃", win_check: "勝敗判定"
+  })[phase] ?? "進行中";
 }
 
 elements.questionInput.addEventListener("input", updateControls);
