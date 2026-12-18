@@ -37,10 +37,25 @@ export function strategySideFor(player, gameState) {
 }
 
 export function chooseTopSuspect(npc, gameState) {
-  const ranked = gameState.players
+  let ranked = gameState.players
     .filter((player) => player.alive && player.id !== npc.id)
     .map((player) => ({ id: player.id, player, score: npc.suspicionScores[player.id] ?? 0 }))
     .sort((a, b) => b.score - a.score || compareNames(a.player.name, b.player.name));
+  // D-043: the genuine seer's own results outrank the score table. Public
+  // events keep accumulating on a divined-white player (claim charges,
+  // contradiction penalties) until they can tie or pass a divined-black
+  // player, and the seer then argues and votes for the white first —
+  // playtest 36. A living black is always the top suspect; a living
+  // white is never chosen while anyone else remains.
+  if (npc.role === "seer") {
+    const results = new Map((npc.knownInfo ?? [])
+      .filter((info) => info.type === "seer_result")
+      .map((info) => [info.targetId, info.result]));
+    const black = ranked.find(({ id }) => results.get(id) === "werewolf");
+    if (black) return black;
+    const nonWhite = ranked.filter(({ id }) => results.get(id) !== "not_werewolf");
+    if (nonWhite.length) ranked = nonWhite;
+  }
   let top = ranked[0] ?? null;
   if (!top) return top;
   if (gameState.config.scenario === "village9") {

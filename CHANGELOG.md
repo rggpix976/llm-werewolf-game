@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Seer results outrank the score table (D-043)
+
+- Playtest 36: the genuine seer published a black, then argued and voted for his night-1 white, because claim charges and contradiction penalties had accumulated on her until she tied the black target in his own score table. In `chooseTopSuspect` (vote and spoken stance), a genuine seer now always tops a living divined-black player and never chooses a living divined-white player while anyone else remains. Scores unchanged; fake claimants unaffected.
+- Added `tests/seerResultPriority.test.mjs` (5 tests: black beats tied/leading white, white excluded, all-white fallback, dead black ignored, non-seer unaffected).
+- Validation: npm test 1061/1061 PASS; npm run sample all six audit checks PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-18 — Japanese bulletin board (D-042)
 
 - Localized the browser controls, roster, public claims, vote results, and developer panel. The board shows one card per entry with character initials and names.
