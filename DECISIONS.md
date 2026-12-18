@@ -292,3 +292,9 @@ The claim-order delta now applies only to an actor's first claim of a role; foll
 Decided by the user on 2026-12-18. The player reads Japanese and needs to follow who spoke, claimed a role, or received a vote. Use Japanese labels and public character names throughout play. Give each public log entry one card, distinguish the player's questions and village notices, and use initial-letter avatars until portraits are available.
 
 Keep the scrollable roster on the left, the board and vote results on the right, and the controls in roughly the bottom quarter. Stack the roster above the board on narrow screens.
+
+## D-043: The genuine seer's own results outrank the score table
+
+Decided on 2026-12-18 after playtest 36. The genuine seer published a black on 冴島 on the final morning, then argued and voted for 紗栄子 — divined white on night 1 — saying she was the safer execution. His private score for her had been pinned to −2 at divination, but public events kept accumulating on her (medium counter-claim charge, two contradiction penalties) until she tied the black target at 8 points in his own table, and the tie broke her way. A human seer does not push their white ahead of their black; the score table was overriding private knowledge it was never meant to outweigh.
+
+In `chooseTopSuspect` — the shared selector behind both the vote and the spoken stance — a genuine seer now always tops a living divined-black player, and never chooses a living divined-white player while anyone else remains (if every remaining candidate is divined white, the table decides as before). Scores themselves are unchanged; only selection respects the private results. Fake claimants are unaffected (their role is not seer). The genuine medium has a parallel shape — private results about the dead — but no observed failure yet, so it is left as a watch item.

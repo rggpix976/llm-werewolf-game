@@ -1,8 +1,12 @@
 # Development Status
 
+## Seer results outrank the score table (D-043, 2026-12-18)
+
+In review. In suspect selection (vote and spoken stance), a genuine seer always tops a living divined-black player and never chooses a living divined-white player while anyone else remains; public score accumulation can no longer override private results (playtest 36). See DECISIONS.md D-043.
+
 ## Japanese bulletin board (D-042, 2026-12-18)
 
-In review. The static browser UI displays Japanese names and claim results, a scrollable character roster, and separate cards for questions, replies, and notices. Desktop controls sit below the board. The roster stacks above it on narrow screens.
+Merged in PR #119 and deployed to the home PC the same day. The static browser UI displays Japanese names and claim results, a scrollable character roster, and separate cards for questions, replies, and notices. Desktop controls sit below the board. The roster stacks above it on narrow screens.
 
 ## Claim-order points once; dead-target results published (D-041, 2026-12-16)
 
