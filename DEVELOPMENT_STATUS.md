@@ -1,8 +1,12 @@
 # Development Status
 
+## Question-pressure direction fix (2026-12-26 playtest)
+
+In review. 「サッちゃんに疑われているよ」 no longer raises suspicion of the suspector: a mentioned player in the 「Xに疑われ…」 shape does not take question pressure, the addressee of an individual question does, and a broadcast suspector mention pressures nobody. イッチ added as a Kasuga alias.
+
 ## Speech polish fixes (2026-12-26 playtest)
 
-In review. Three fixes from the evening playtest log: possessive phrases glued to a canonical address form are no longer rewritten （真島の兄弟 stays, not 兄弟の兄弟）; a passing mention of グレー no longer triggers a strategy reply (only proposal shapes like グレー吊り/グレーから詰める）; and self-reference by name is rewritten to the first person （桐生を吊る話 → 俺を吊る話）, with a matching fixed-instruction line.
+Merged in PR #127 and deployed the same evening. Three fixes from the evening playtest log: possessive phrases glued to a canonical address form are no longer rewritten （真島の兄弟 stays, not 兄弟の兄弟）; a passing mention of グレー no longer triggers a strategy reply (only proposal shapes like グレー吊り/グレーから詰める）; and self-reference by name is rewritten to the first person （桐生を吊る話 → 俺を吊る話）, with a matching fixed-instruction line.
 
 ## Relationship reactions (D-046, 2026-12-26)
 
