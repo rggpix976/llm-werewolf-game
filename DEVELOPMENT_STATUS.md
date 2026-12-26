@@ -1,8 +1,12 @@
 # Development Status
 
+## Vote results and controls side by side (2026-12-26)
+
+In review. Desktop layout tuning under D-042, directed while looking at the screen: the vote-results panel and the question/vote controls now sit side by side at the same height below the board (controls wider, 2fr:3fr), giving the board the reclaimed vertical space. Narrow screens still stack. CSS only; no element-id or engine changes.
+
 ## Seer results outrank the score table (D-043, 2026-12-18)
 
-In review. In suspect selection (vote and spoken stance), a genuine seer always tops a living divined-black player and never chooses a living divined-white player while anyone else remains; public score accumulation can no longer override private results (playtest 36). See DECISIONS.md D-043.
+Merged in PR #120 and deployed to the home PC the same day. In suspect selection (vote and spoken stance), a genuine seer always tops a living divined-black player and never chooses a living divined-white player while anyone else remains; public score accumulation can no longer override private results (playtest 36). See DECISIONS.md D-043.
 
 ## Japanese bulletin board (D-042, 2026-12-18)
 
