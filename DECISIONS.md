@@ -328,3 +328,11 @@ Now, on a morning where the genuine seer publishes nothing but a seer claim is a
 Decided by the user on 2026-12-26, following D-047. Once fake claimants could choose silence, a silent morning still proved a fake, because the genuine seer published every morning without exception (D-013). The user asked for the genuine seer to also stay silent occasionally, judged from the board rather than a flat rate.
 
 The genuine seer withholds a morning publication only when all of these hold: no black result among the unpublished results (with a black in hand there is someone to execute), no rival seer claimant is public (credibility must be defended), and a 5% roll succeeds. Unpublished results accumulate and are announced together the next morning. A silent morning is now suspicious but not proof of a fake.
+
+## D-049: Broadcast speaking order with public-information priority
+
+Decided by the user on 2026-12-26 after noticing the speaking order was always the same. Broadcast responses used to follow cast order every time.
+
+The user then refined it: the trigger should not always be the player, and a player blacked that morning reacting first is more natural than the claimant speaking again. Speeches should also follow each other — if Kiryu says he suspects Kasuga, Kasuga answers next — instead of everyone speaking at once.
+
+Now the first speaker comes from priority tiers judged from public information only: a player blacked today first, then claimants, then everyone else, shuffled within a tier. After each speech, the player the speaker declared against speaks next when they have not spoken yet. Each response already sees the recent public log, and the provider instructions now ask for a reaction to the immediately preceding speech before stating an opinion. Hidden information (an unpublished black, a knight's guard record) must not move the order, or the order itself would leak it.

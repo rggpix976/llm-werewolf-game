@@ -1,8 +1,12 @@
 # Development Status
 
+## Broadcast speaking order (D-049, 2026-12-26)
+
+In review. First speaker from public-information tiers (blacked today, claimants, everyone else; shuffled within a tier), then each declared target answers next. Provider reacts to the preceding speech.
+
 ## Genuine seer morning silence (D-048, 2026-12-26)
 
-In review. The genuine seer withholds a morning result only with no black in hand, no rival claimant public, and a 5% roll. Results accumulate to the next morning.
+Merged in PR #130 and deployed the same evening. The genuine seer withholds a morning result only with no black in hand, no rival claimant public, and a 5% roll. Results accumulate to the next morning.
 
 ## Fake seer follow-up publication (D-047, 2026-12-26)
 

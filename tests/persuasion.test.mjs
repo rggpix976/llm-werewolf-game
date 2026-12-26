@@ -32,8 +32,9 @@ test("broadcast acceptance flips a tied top and persists across working-copy dis
   assert.equal(score(game), 3);
   assert.equal(score(game, "npc4"), 5);
   assert.equal(game.chooseVote(game.getPlayer("npc1")).targetId, "npc2");
-  assert.match(result.responses[0].text, /冴島が白いというのは確かにそう思います。今日は真島の兄さんに投票したいです。/); // D-039
-  assert.equal(result.responses[0].declaredVoteTargetId, null);
+  const npc1Response = result.responses.find((r) => r.npcId === "npc1"); // D-049: order is shuffled
+  assert.match(npc1Response.text, /冴島が白いというのは確かにそう思います。今日は真島の兄さんに投票したいです。/); // D-039
+  assert.equal(npc1Response.declaredVoteTargetId, null);
   assert.equal(game.state.lastPersuasion.results.npc1.accepted, true);
   assert.equal(playerRequests(captured).length, 8);
 });
@@ -120,7 +121,7 @@ test("wave uses engine declaration, four-point boundary, daily dedup, and no cas
   // Composed wording cannot add a declaration or change the engine's target.
   provider.generateResponse = async () => ({ text: "今日は向田紗栄子に投票します。" });
   const { result } = await ask(game, "今の考えを聞かせて");
-  assert.equal(result.responses[0].declaredVoteTargetId, "npc3");
+  assert.equal(result.responses.find((r) => r.npcId === "npc1").declaredVoteTargetId, "npc3"); // D-049: order is shuffled
   assert.equal(score(game, "npc2"), -3);
   assert.equal(score(game, "npc5"), -5);
   assert.ok(captured.some((r) => r.npc.id === "npc2"));

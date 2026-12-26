@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Broadcast speaking order (D-049)
+
+- Broadcast speaking order follows the conversation: first speaker from public-information tiers (blacked today, claimants, everyone else; shuffled within a tier), then each declared target answers next, reacting to the preceding speech. Hidden information never moves the order.
+- Validation: npm test 1085/1085 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Genuine seer morning silence (D-048)
 
 - The genuine seer occasionally withholds a morning result, judged from the board: never with a black result in hand, never while a rival claimant is public, 5% on a white-only morning. A silent morning is suspicious but no longer proof of a fake.
