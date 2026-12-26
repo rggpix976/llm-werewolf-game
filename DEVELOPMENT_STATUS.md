@@ -2,7 +2,7 @@
 
 ## Vote results and controls side by side (2026-12-26)
 
-Merged in PR #121 and deployed the same evening; a follow-up swap is in review. Desktop layout tuning under D-042, directed while looking at the screen: the question/vote controls and the vote-results panel sit side by side at the same height below the board, controls on the left nearer the centre (they are operated; results are only read) and wider (3fr:2fr), giving the board the reclaimed vertical space. Narrow screens still stack. CSS only; no element-id or engine changes.
+Merged in PR #121, the follow-up swap in PR #122, both deployed the same evening. The scenario selector now defaults to 9人村 (in review), since reloads kept resetting to the 5-player village she no longer plays. Desktop layout tuning under D-042, directed while looking at the screen: the question/vote controls and the vote-results panel sit side by side at the same height below the board, controls on the left nearer the centre (they are operated; results are only read) and wider (3fr:2fr), giving the board the reclaimed vertical space. Narrow screens still stack. CSS only; no element-id or engine changes.
 
 ## Seer results outrank the score table (D-043, 2026-12-18)
 
