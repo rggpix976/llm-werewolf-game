@@ -983,6 +983,26 @@ export class WerewolfGame {
       provider: result.provider
     });
 
+    // D-050: on an individual question, a living player named in the
+    // answer (or declared against) speaks once in reaction, so the
+    // conversation continues without the player having to prompt
+    // every turn. One step only; broadcast already chains by order.
+    if (this.state.config.scenario === "village9" && !options.skipPlayerSide && !options.chainedReaction && !this.state.winner) {
+      const mentioned = this.state.players.find((player) => player.alive && player.id !== npc.id
+        && (player.id === result.declaredVoteTargetId
+          || [player.name, player.callName, ...(player.aliases ?? [])]
+            .filter((label) => typeof label === "string" && label.length >= 2)
+            .some((label) => result.text.includes(label))));
+      if (mentioned) {
+        const reaction = await this.handlePlayerQuestion(
+          mentioned.id,
+          `${npc.name}の今の発言についてどう思う？`,
+          { skipPlayerSide: true, chainedReaction: true }
+        );
+        result.chainedReaction = { npcId: mentioned.id, npcName: mentioned.name, ...reaction };
+      }
+    }
+
     return result;
   }
 

@@ -49,7 +49,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Question-pressure direction fix | merged | 2026-12-26 | PR #128; DEVELOPMENT_STATUS.md |
 | Fake seer follow-up publication (D-047) | merged | 2026-12-26 | PR #129; DEVELOPMENT_STATUS.md |
 | Genuine seer morning silence (D-048) | merged | 2026-12-26 | PR #130; DEVELOPMENT_STATUS.md |
-| Broadcast speaking order (D-049) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
+| Broadcast speaking order (D-049) | merged | 2026-12-26 | PR #131; DEVELOPMENT_STATUS.md |
+| Chained reaction after individual questions (D-050) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").

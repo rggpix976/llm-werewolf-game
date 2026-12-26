@@ -336,3 +336,9 @@ Decided by the user on 2026-12-26 after noticing the speaking order was always t
 The user then refined it: the trigger should not always be the player, and a player blacked that morning reacting first is more natural than the claimant speaking again. Speeches should also follow each other — if Kiryu says he suspects Kasuga, Kasuga answers next — instead of everyone speaking at once.
 
 Now the first speaker comes from priority tiers judged from public information only: a player blacked today first, then claimants, then everyone else, shuffled within a tier. After each speech, the player the speaker declared against speaks next when they have not spoken yet. Each response already sees the recent public log, and the provider instructions now ask for a reaction to the immediately preceding speech before stating an opinion. Hidden information (an unpublished black, a knight's guard record) must not move the order, or the order itself would leak it.
+
+## D-050: Chained reaction after an individual question
+
+Decided by the user on 2026-12-26, following D-049. In her playtest, Kiryu answered an individual question by naming Saeko as slightly concerning, and Saeko stayed silent until prompted. The conversation trigger should not always be the player.
+
+On an individual question in village9, a living player named in the answer (or declared against) now speaks once in reaction, seeing the preceding speech in the public log. One step only — the reaction does not chain further, and broadcast keeps its D-049 ordering without double-chaining.

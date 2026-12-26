@@ -127,7 +127,7 @@ test("ask_npc passes voice and every participant's address without public snapsh
   let request;
   const pseudo = new PseudoResponseProvider();
   const game = WerewolfGame.create({ scenario: "village9", shuffleRoles: false, seed: 9,
-    responseProvider: { generateResponse: async (value) => { request = value; return pseudo.generateResponse(value); } } });
+    responseProvider: { generateResponse: async (value) => { request ??= value; return pseudo.generateResponse(value); } } }); // D-050: a chained reaction may follow
   game.getPlayer("npc8").alive = false;
   const result = await game.dispatchPlayerAction({ type: "ask_npc", target: "npc5", input: "こんにちは" });
   assert.equal(result.ok, true);
