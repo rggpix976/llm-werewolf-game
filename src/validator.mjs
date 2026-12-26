@@ -77,7 +77,8 @@ function validateContext(context) {
     publicClaims: validateClaimsArray(context.publicClaims, "context.publicClaims"),
     intent: validateIntent(context.intent),
     topSuspect: validateTopSuspect(context.topSuspect),
-    roster: validateRoster(context.roster)
+    roster: validateRoster(context.roster),
+    relationshipNotes: validateRelationshipNotes(context.relationshipNotes)
   };
 }
 
@@ -99,6 +100,20 @@ function validateRoster(roster) {
     alive: validateEntries(roster.alive, "roster.alive"),
     dead: validateEntries(roster.dead, "roster.dead")
   };
+}
+
+function validateRelationshipNotes(notes) {
+  if (notes === undefined || notes === null) return [];
+  if (!Array.isArray(notes)) throw createValidationError("relationshipNotes must be an array");
+  if (notes.length > 12) throw createValidationError("relationshipNotes too many items");
+  return notes.map((entry, i) => {
+    if (!entry || typeof entry !== "object") throw createValidationError(`Invalid item in relationshipNotes at ${i}`);
+    return {
+      targetId: validateString(entry.targetId, `relationshipNotes[${i}].targetId`, 1, 50),
+      targetName: validateString(entry.targetName, `relationshipNotes[${i}].targetName`, 1, 50),
+      note: validateString(entry.note, `relationshipNotes[${i}].note`, 1, 300)
+    };
+  });
 }
 
 function validateIntent(intent) {

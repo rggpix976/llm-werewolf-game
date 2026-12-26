@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Relationship reactions (D-046)
+
+- Directed relationship notes (sworn brothers, rivalries, loyalties, trusts) now colour an NPC's wording when the reply touches that person, via context.relationshipNotes and fixed instruction rule 9. Stance, scores, and votes are untouched.
+- Validation: npm test 1069/1069 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Catchphrase and ending strengthening (D-045)
 
 - Voice profiles now carry concrete speech traits from the source voice lists: laughter, endings, signature words, and first-person unification （真島 and 趙 both 俺 in this game).

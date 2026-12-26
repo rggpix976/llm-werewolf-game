@@ -1,8 +1,12 @@
 # Development Status
 
+## Relationship reactions (D-046, 2026-12-26)
+
+In review. Directed relationship notes colour the wording when a reply touches that person; stance and votes are untouched. This completes the three character-voice slices; cast selection is next.
+
 ## Catchphrase and ending strengthening (D-045, 2026-12-26)
 
-In review. Voice profiles carry the concrete speech traits from the source voice lists (laughter, endings, signature words, first-person unification), and the fixed provider instruction caps catchphrases to roughly one reply in several. Judged from playtest logs; relationship reactions are the remaining slice.
+Merged in PR #125 and deployed the same evening. Voice profiles carry the concrete speech traits from the source voice lists (laughter, endings, signature words, first-person unification), and the fixed provider instruction caps catchphrases to roughly one reply in several. Judged from playtest logs.
 
 ## Final words (D-044, 2026-12-26)
 

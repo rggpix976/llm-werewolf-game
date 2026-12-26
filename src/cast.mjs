@@ -97,6 +97,40 @@ export const CAST_ROSTER = [
   }
 ];
 
+// Relationship notes (D-046): how this speaker feels about specific other
+// cast members, from the source material. Words and heat only: a note is
+// passed to the provider when the conversation touches that person, and it
+// never moves suspicion scores or votes.
+export const RELATIONSHIP_NOTES = Object.freeze({
+  "npc3>npc2": "真島は義兄弟。信頼は厚く、疑う時も一言添える。",
+  "npc2>npc3": "冴島は義兄弟。茶化しながらも信頼している。",
+  "npc2>npc1": "桐生ちゃんに絡むのが楽しくて仕方ない。疑われるとむしろ嬉しそうにする。",
+  "npc1>npc2": "真島の兄さんには呆れつつも信頼している。",
+  "npc12>npc1": "桐生への対抗心が強い。桐生が白く見えるほど苛立ち、桐生への黒出しには冷笑する。",
+  "npc1>npc12": "錦山は兄弟分。庇いたい気持ちはあるが、筋は通す。",
+  "npc1>npc4": "大吾を親父の目で見守っている。",
+  "npc4>npc1": "桐生さんへの恩と意地がある。認められたい気持ちが言葉に出る。",
+  "npc5>npc6": "ナンバは無条件に信じたい相手。",
+  "npc6>npc5": "一番には情に弱い。突き放す言い方をしつつ心配している。",
+  "npc5>npc8": "サッちゃんを頼りにしている。",
+  "npc8>npc5": "一番には世話焼きになる。",
+  "npc5>npc9": "趙は仲間として信頼している。",
+  "npc9>npc5": "春日くんを軽く受け流しつつ、信頼は厚い。",
+  "npc9>npc10": "ハンくんは商売仲間。",
+  "npc10>npc9": "趙さんには敬意を持っている。",
+  "npc6>npc8": "紗栄子にナンちゃんと呼ばれるのは照れる。",
+  "npc8>npc6": "ナンちゃんには世話焼きになる。",
+  "npc7>npc5": "春日には刑事時代の借りがある。からかいながらも味方する。",
+  "npc5>npc7": "足立さんを信頼している。",
+  "npc11>npc4": "大吾さんへの忠誠が厚い。大吾が疑われると代わりに怒る。",
+  "npc4>npc11": "峯を信頼している。",
+  "npc11>npc1": "桐生さんには敬意と距離がある。"
+});
+
+export function relationshipNoteFor(speakerId, targetId) {
+  return RELATIONSHIP_NOTES[`${speakerId}>${targetId}`] ?? null;
+}
+
 export function castMemberById(id) {
   return CAST_ROSTER.find((member) => member.id === id);
 }
