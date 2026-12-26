@@ -46,7 +46,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Catchphrase and ending strengthening (D-045) | merged | 2026-12-26 | PR #125; DEVELOPMENT_STATUS.md |
 | Relationship reactions (D-046) | merged | 2026-12-26 | PR #126; DEVELOPMENT_STATUS.md |
 | Speech polish fixes (possessive, gray mention, self-reference) | merged | 2026-12-26 | PR #127; DEVELOPMENT_STATUS.md |
-| Question-pressure direction fix | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
+| Question-pressure direction fix | merged | 2026-12-26 | PR #128; DEVELOPMENT_STATUS.md |
+| Fake seer follow-up publication (D-047) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").

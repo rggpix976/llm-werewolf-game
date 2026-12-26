@@ -1,8 +1,12 @@
 # Development Status
 
+## Fake seer follow-up publication (D-047, 2026-12-26)
+
+In review. Existing fake seer claimants get a follow-up publication choice every morning, even when the genuine seer published nothing. First claims unchanged; D-031 night budget kept.
+
 ## Question-pressure direction fix (2026-12-26 playtest)
 
-In review. 「サッちゃんに疑われているよ」 no longer raises suspicion of the suspector: a mentioned player in the 「Xに疑われ…」 shape does not take question pressure, the addressee of an individual question does, and a broadcast suspector mention pressures nobody. イッチ added as a Kasuga alias.
+Merged in PR #128 and deployed the same evening. 「サッちゃんに疑われているよ」 no longer raises suspicion of the suspector: a mentioned player in the 「Xに疑われ…」 shape does not take question pressure, the addressee of an individual question does, and a broadcast suspector mention pressures nobody. イッチ added as a Kasuga alias.
 
 ## Speech polish fixes (2026-12-26 playtest)
 

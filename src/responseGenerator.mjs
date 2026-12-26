@@ -272,7 +272,7 @@ export function buildNpcDecisionRequest(npc, gameState, triggeringClaim, candida
       day: gameState.day,
       phase: gameState.phase,
       publicEvidence: selectRelevantPublicInfo(gameState, mentionedIds),
-      ...(triggeringClaim ? { triggeringClaim } : { publicSituation: decisionPoint === "uncontested_first_claim" ? "no seer claim has been made yet" : "no knight claim has been made yet" })
+      ...(triggeringClaim ? { triggeringClaim } : { publicSituation: decisionPoint === "uncontested_first_claim" ? "no seer claim has been made yet" : decisionPoint === "follow_up_publication" ? "you already claimed seer; no new genuine seer result was published this morning" : "no knight claim has been made yet" })
     },
     candidates,
     decisionPoint,
