@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Question-pressure direction fix
+
+- 「Xに疑われているよ」 no longer raises suspicion of X: the suspector does not take question pressure, the addressee of an individual question does, and a broadcast suspector mention pressures nobody.
+- イッチ added as a Kasuga alias.
+- Validation: npm test 1075/1075 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Speech polish fixes
 
 - Address normalization no longer rewrites a variant glued to the canonical form with の （真島の兄弟 no longer becomes 兄弟の兄弟）.

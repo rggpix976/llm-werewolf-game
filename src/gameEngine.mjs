@@ -66,6 +66,20 @@ const ACCUSATORY_QUESTION_KEYWORDS = [
   "black"
 ];
 
+// True when the player is mentioned as the one doing the suspecting:
+// 「Xに疑われている」「Xに疑い返しされた」 and variants.
+function isSuspectorMention(questionText, player) {
+  if (!player) return false;
+  const labels = [player.name, player.callName, ...(player.aliases ?? [])]
+    .filter((label) => typeof label === "string" && label.length > 0)
+    .sort((a, b) => b.length - a.length);
+  const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `(?:${labels.map(escape).join("|")})(?:さん|ちゃん|くん|君)?に(?:疑われ|疑い返し|疑っと|疑って)`
+  );
+  return pattern.test(questionText);
+}
+
 const EXECUTE_COMMAND_DECISION = Object.freeze({ disposition: "execute" });
 const NPC_STRUCTURED_LIFECYCLE_SETTLED = "settled";
 const NPC_STRUCTURED_LIFECYCLE_OWNER_LOST = "owner_lost";
@@ -409,7 +423,7 @@ export class WerewolfGame {
     this.phase4FaultInjector("mapping_registry_staged"); working.state.conversation.idempotencyRecords.push(structuredClone(delta.idempotencyRecord)); this.phase4FaultInjector("commit_result_insertion"); Object.assign(working.state.conversation, delta.counters);
     working.state.playerLog.push(structuredClone(delta.legacyDelta.playerLogEntry)); this.phase4FaultInjector("legacy_log_staged"); working.state.publicInfo.push(structuredClone(delta.legacyDelta.publicInfoEntry));
     validateCommittedConversationGraph(this._conversationGraph(working.state)); this.phase4FaultInjector("mapping_graph_validation");
-    working.setPhase("player_question"); working.applyQuestionPressure(String(action.input ?? action.question).trim());
+    working.setPhase("player_question"); working.applyQuestionPressure(String(action.input ?? action.question).trim(), target.id);
     await working.applyPlayerPersuasion(String(action.input ?? action.question).trim(), [working.getPlayer(target.id)]);
     await working.resolveBoardAssessments([working.getPlayer(target.id)]);
     this._assertPlayerCommitCas(interpreted, delta, target.id, preconditionVersion, playerCommitRegistryFingerprint);
@@ -849,7 +863,7 @@ export class WerewolfGame {
       this.setPhase("player_question");
       this.addPlayerLog(`あなた -> ${npc.name}: ${questionText}`);
       this.addPublicInfo({ type: "player_question", actorId: "player", targetId: npc.id, text: `プレイヤーが${npc.name}に質問: ${questionText}` });
-      this.applyQuestionPressure(questionText);
+      this.applyQuestionPressure(questionText, npc.id);
       await this.applyPlayerPersuasion(questionText, [npc]);
       await this.resolveBoardAssessments([npc]);
     }
@@ -1107,7 +1121,7 @@ export class WerewolfGame {
     }
   }
 
-  applyQuestionPressure(questionText) {
+  applyQuestionPressure(questionText, addresseeId = null) {
     const mentionedIds = extractMentionedPlayerIds(questionText, this.state.players);
     if (!mentionedIds.length) {
       return;
@@ -1118,18 +1132,40 @@ export class WerewolfGame {
       return;
     }
 
+    // Direction matters (playtest 2026-12-26): 「サッちゃんに疑われているよ」
+    // makes Saeko the suspector, not the suspected. A mentioned player in
+    // the 「Xに疑われ…」 shape does not take pressure; the addressee of an
+    // individual question does instead. In a broadcast there is no single
+    // addressee, so nobody takes it.
+    const targetIds = [];
+    let suspectorMentioned = false;
+    for (const mentionedId of mentionedIds) {
+      if (isSuspectorMention(questionText, this.getPlayer(mentionedId))) {
+        suspectorMentioned = true;
+      } else {
+        targetIds.push(mentionedId);
+      }
+    }
+    if (suspectorMentioned && addresseeId && !targetIds.includes(addresseeId)) {
+      targetIds.push(addresseeId);
+    }
+    if (!targetIds.length) {
+      return;
+    }
+
     for (const npc of this.getAlivePlayers()) {
-      for (const mentionedId of mentionedIds) {
-        if (mentionedId === npc.id) {
+      for (const targetId of targetIds) {
+        if (targetId === npc.id) {
           continue;
         }
-        npc.suspicionScores[mentionedId] = (npc.suspicionScores[mentionedId] ?? 0) + 1;
+        npc.suspicionScores[targetId] = (npc.suspicionScores[targetId] ?? 0) + 1;
       }
     }
 
     this.addDeveloperLog("question_pressure_applied", {
       questionText,
       mentionedIds,
+      targetIds,
       effect: "alive NPC suspicion +1 for mentioned targets"
     });
   }

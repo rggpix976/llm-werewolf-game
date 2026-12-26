@@ -32,7 +32,7 @@ export const CAST_ROSTER = [
     addressDefault: "plain", addressNote: "目上の相手には基準名に『さん』を付ける", addressExceptions: { npc1: "桐生さん", npc2: "真島さん", npc3: "冴島さん" }
   },
   {
-    id: "npc5", name: "春日一番", callName: "春日", aliases: ["春日一番", "春日", "いっちゃん", "カスガ"],
+    id: "npc5", name: "春日一番", callName: "春日", aliases: ["春日一番", "春日", "いっちゃん", "イッチ", "カスガ"],
     personality: "明るく熱い。人を信じる側に倒れる", speechStyle: "direct", strategyLean: "neutral", claimTrust: "trusting",
     voiceProfile: "一人称は『俺』。方言は標準語。明るく直球で、感情がそのまま声に出る。人を信じる側に倒れ、仲間だと思ったら最後まで庇う。語尾は『〜ぜ』、仲間への呼びかけは『おめえら』。笑いは『ヘヘヘ』。口癖は『よし！』『任せてくれ』『仲間だろ』。裏切りの材料が出たら誰より熱く怒る。口調の例：『よし！ 俺は仲間を信じたい。けど、怪しい動きがあったら黙ってられねえぜ。』",
     claimVoice: { openings: { seer: "よし、俺が占い師だ！ 結果を言うぞ。", medium: "よし、俺が霊媒師だ！ 結果を言うぞ。", knight: "よし、俺が騎士だ！ 守った記録を出すぞ。" }, more: { seer: "占いの結果、もう一つある！", medium: "霊媒の結果、もう一つある！" }, closing: "この結果を信じて、軸にしてくれ！", resultEnding: "だ" },
