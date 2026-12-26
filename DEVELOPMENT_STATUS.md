@@ -1,8 +1,12 @@
 # Development Status
 
+## Catchphrase and ending strengthening (D-045, 2026-12-26)
+
+In review. Voice profiles carry the concrete speech traits from the source voice lists (laughter, endings, signature words, first-person unification), and the fixed provider instruction caps catchphrases to roughly one reply in several. Judged from playtest logs; relationship reactions are the remaining slice.
+
 ## Final words (D-044, 2026-12-26)
 
-In review. A dying NPC speaks one deterministic set line in character: before the execution notice, and after the morning discovery of a night kill. Two execution variants rotate by day and cast number; a public claimant uses the claimed variant. Lines come from cast data only, never the hidden role, so nothing leaks. First of three character-voice slices the user chose; catchphrase/endings and relationship reactions follow.
+Merged in PR #124 and deployed the same evening. A dying NPC speaks one deterministic set line in character: before the execution notice, and after the morning discovery of a night kill. Two execution variants rotate by day and cast number; a public claimant uses the claimed variant. Lines come from cast data only, never the hidden role, so nothing leaks. First of three character-voice slices the user chose; catchphrase/endings and relationship reactions follow.
 
 ## Vote results and controls side by side (2026-12-26)
 

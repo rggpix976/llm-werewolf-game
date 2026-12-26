@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Catchphrase and ending strengthening (D-045)
+
+- Voice profiles now carry concrete speech traits from the source voice lists: laughter, endings, signature words, and first-person unification （真島 and 趙 both 俺 in this game).
+- The fixed provider instruction caps catchphrases and laughter to roughly one reply in several.
+- Validation: npm test 1067/1067 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Final words on execution and night death (D-044)
 
 - A dying NPC speaks one deterministic set line in character: before the execution notice when voted out, after the morning discovery when killed at night. Two execution variants rotate by day and cast number; a public claimant uses the claimed variant.
