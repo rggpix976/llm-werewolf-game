@@ -322,3 +322,9 @@ Words and heat only: suspicion scores, vote choice, and balance are untouched. T
 Decided by the user on 2026-12-26 after a playtest where the fake seer published a Day 2 black and then nothing on Day 3, because the genuine seer was already dead. A fake claimant's follow-up choice used to arrive only when the genuine seer published that morning, so silence alone exposed the fake — a shape no human fake seer would produce.
 
 Now, on a morning where the genuine seer publishes nothing but a seer claim is already public, existing fake claimants (werewolf and madman) still get the follow-up publication choice. First claims are unchanged: no new claimant appears from this path. The fabricated result keeps the D-031 night budget (published results never exceed day - 1) and avoids repeating an already-published target while alternatives remain.
+
+## D-048: Genuine seer morning silence, judged from the board
+
+Decided by the user on 2026-12-26, following D-047. Once fake claimants could choose silence, a silent morning still proved a fake, because the genuine seer published every morning without exception (D-013). The user asked for the genuine seer to also stay silent occasionally, judged from the board rather than a flat rate.
+
+The genuine seer withholds a morning publication only when all of these hold: no black result among the unpublished results (with a black in hand there is someone to execute), no rival seer claimant is public (credibility must be defended), and a 5% roll succeeds. Unpublished results accumulate and are announced together the next morning. A silent morning is now suspicious but not proof of a fake.

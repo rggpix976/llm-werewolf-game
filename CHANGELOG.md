@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Genuine seer morning silence (D-048)
+
+- The genuine seer occasionally withholds a morning result, judged from the board: never with a black result in hand, never while a rival claimant is public, 5% on a white-only morning. A silent morning is suspicious but no longer proof of a fake.
+- Validation: npm test 1082/1082 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Fake seer follow-up publication (D-047)
 
 - Existing fake seer claimants now get a follow-up publication choice every morning, even when the genuine seer published nothing. Silence alone no longer exposes the fake.
