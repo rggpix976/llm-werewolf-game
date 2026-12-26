@@ -310,3 +310,9 @@ Lines are chosen from cast data only, never from the hidden role, so the wording
 Decided by the user on 2026-12-26, the second of the three character-voice slices (after D-044). Each cast member's voiceProfile now carries the concrete speech traits read from the source material's voice lists and approved by the user: laughter （真島 ヒヒッ/イヒヒヒ, 冴島 and 峯 ふっ…, 春日 ヘヘヘ), endings and calls （春日 〜ぜ/おめえら, 紗栄子 〜わ, 桐生 〜じゃねえ with no exclamation marks), signature words （冴島 ごっつい/ええかんじや, 錦山 ケジメ and rivalry toward 桐生, ハン occasional remarks on beauty, 大吾 すまん), and first-person unification （真島 and 趙 both 俺 in this game).
 
 The fixed provider instruction now also caps catchphrases and laughter to roughly one reply in several, so the strengthening does not turn into impersonation. No engine, suspicion, or vote changes; the effect is judged from playtest logs.
+
+## D-046: Relationship reactions
+
+Decided by the user on 2026-12-26, the third of the three character-voice slices (after D-044 and D-045). Directed relationship notes in cast.mjs (RELATIONSHIP_NOTES) record how each speaker feels about specific others: the sworn brothers 冴島/真島, 真島's delight in needling 桐生, 錦山's rivalry toward 桐生, 峯's loyalty to 大吾, 春日's trust in 難波, and the rest of the approved pairs. When a reply touches one of those people (mentioned in the question, or the speaker's top suspect), the note travels in context.relationshipNotes through the validator allowlist and the provider's safe input, and fixed instruction rule 9 lets the feeling colour the wording while forbidding any change to stance, conclusion, or vote target.
+
+Words and heat only: suspicion scores, vote choice, and balance are untouched. The effect is judged from playtest logs.

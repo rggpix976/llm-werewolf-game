@@ -1,4 +1,4 @@
-import { addressFormsFor } from "./cast.mjs";
+import { addressFormsFor, relationshipNoteFor } from "./cast.mjs";
 import { chooseTopSuspect, strategyProposalFor, strategyReply } from "./personalityStrategy.mjs";
 import { assertionFor } from "./persuasion.mjs";
 import { boardDigestFor, contestedClaimGroups } from "./boardAssessment.mjs";
@@ -131,6 +131,7 @@ export function buildNpcResponseRequest(npc, gameState, playerInput) {
     declaredVoteTargetId = topSuspect?.score > 0 ? topSuspect.id : null;
   }
 
+  const relationshipNotes = relationshipNotesFor(npc, gameState, mentionedIds, topSuspect);
   const promptPreview = buildPromptPreview({
     npc,
     gameState,
@@ -138,7 +139,8 @@ export function buildNpcResponseRequest(npc, gameState, playerInput) {
     publicEvidence,
     shareableKnownEvidence,
     privateKnownEvidence,
-    intent
+    intent,
+    relationshipNotes
   });
 
   const request = deepFreeze(structuredClone({
@@ -175,7 +177,11 @@ export function buildNpcResponseRequest(npc, gameState, playerInput) {
             name: topSuspect.player.name,
             score: topSuspect.score
           }
-        : null
+        : null,
+      // Relationship notes (D-046) for the people this reply touches: the
+      // mentioned players and the top suspect. Heat for the wording only;
+      // scores and votes are untouched.
+      relationshipNotes
     },
     policyDecision: {
       publicClaimAllowed: Boolean(publicClaim),
@@ -938,7 +944,8 @@ function buildPromptPreview({
   publicEvidence,
   shareableKnownEvidence,
   privateKnownEvidence,
-  intent
+  intent,
+  relationshipNotes = []
 }) {
   const privateRoleLine = `role=${npc.role}, team=${npc.team}`;
   const publicLines = publicEvidence.map((info) => `- ${info.text}`).join("\n") || "- none";
@@ -963,6 +970,7 @@ function buildPromptPreview({
     "PRIVATE_KNOWN_INFO_FOR_STANCE:",
     privateKnownLines,
     `PUBLIC_CLAIMS: ${formatList(npc.publicClaims.map((claim) => `${claim.role} claim on day ${claim.day}`))}`,
+    `RELATIONSHIP: ${relationshipNotes.map((entry) => `${entry.targetName}: ${entry.note}`).join(" / ") || "none"}`,
     `ROSTER: alive=${formatList(gameState.players.filter((player) => player.alive).map((player) => player.name))} dead=${formatList(gameState.players.filter((player) => !player.alive).map((player) => player.name))}`,
     "OUTPUT: one short Japanese utterance only."
   ].join("\n");
@@ -978,4 +986,17 @@ function deepFreeze(value) {
     deepFreeze(child);
   }
   return value;
+}
+
+function relationshipNotesFor(npc, gameState, mentionedIds, topSuspect) {
+  const ids = [...new Set([...mentionedIds, ...(topSuspect ? [topSuspect.id] : [])])];
+  const notes = [];
+  for (const id of ids) {
+    if (id === npc.id) continue;
+    const note = relationshipNoteFor(npc.id, id);
+    if (!note) continue;
+    const target = gameState.players.find((player) => player.id === id);
+    notes.push({ targetId: id, targetName: target?.name ?? id, note });
+  }
+  return notes;
 }
