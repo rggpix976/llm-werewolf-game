@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Controls left, vote results right
+
+- Follow-up to the side-by-side layout, directed while looking at the screen: the question/vote controls move to the left (nearer the centre, since they are operated) and the read-only vote results to the right; widths swap with them (3fr:2fr). CSS only.
+- Validation: npm test 1061/1061 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Vote results and controls side by side
 
 - Desktop layout tuning under D-042: the vote-results panel and the question/vote controls now share one row at the same height below the bulletin board (2fr:3fr, controls wider), instead of stacking; the board gains the reclaimed height. Narrow screens still stack. CSS only.
