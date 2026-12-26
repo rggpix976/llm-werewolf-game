@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Final words on execution and night death (D-044)
+
+- A dying NPC speaks one deterministic set line in character: before the execution notice when voted out, after the morning discovery when killed at night. Two execution variants rotate by day and cast number; a public claimant uses the claimed variant.
+- Lines are chosen from cast data only, never the hidden role, so genuine, fake, and wolf deaths read the same way. No provider call, no suspicion or vote effect.
+- Validation: npm test 1065/1065 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — 9-player village is the default scenario
 
 - The scenario selector now defaults to 9人村； reloading the page no longer resets to the 5-player village. The 5-player option remains selectable.
