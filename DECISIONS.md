@@ -316,3 +316,9 @@ The fixed provider instruction now also caps catchphrases and laughter to roughl
 Decided by the user on 2026-12-26, the third of the three character-voice slices (after D-044 and D-045). Directed relationship notes in cast.mjs (RELATIONSHIP_NOTES) record how each speaker feels about specific others: the sworn brothers 冴島/真島, 真島's delight in needling 桐生, 錦山's rivalry toward 桐生, 峯's loyalty to 大吾, 春日's trust in 難波, and the rest of the approved pairs. When a reply touches one of those people (mentioned in the question, or the speaker's top suspect), the note travels in context.relationshipNotes through the validator allowlist and the provider's safe input, and fixed instruction rule 9 lets the feeling colour the wording while forbidding any change to stance, conclusion, or vote target.
 
 Words and heat only: suspicion scores, vote choice, and balance are untouched. The effect is judged from playtest logs.
+
+## D-047: Fake seer follow-up publication every morning
+
+Decided by the user on 2026-12-26 after a playtest where the fake seer published a Day 2 black and then nothing on Day 3, because the genuine seer was already dead. A fake claimant's follow-up choice used to arrive only when the genuine seer published that morning, so silence alone exposed the fake — a shape no human fake seer would produce.
+
+Now, on a morning where the genuine seer publishes nothing but a seer claim is already public, existing fake claimants (werewolf and madman) still get the follow-up publication choice. First claims are unchanged: no new claimant appears from this path. The fabricated result keeps the D-031 night budget (published results never exceed day - 1) and avoids repeating an already-published target while alternatives remain.

@@ -1445,6 +1445,14 @@ export class WerewolfGame {
         await this.resolveMadmanSeerDecision(triggeringClaim);
       } else if (!this.hasPublicSeerClaim()) {
         await this.resolveWerewolfSeerDecision(null);
+      } else {
+        // D-047: the genuine seer published nothing this morning (often
+        // dead), but an existing fake claimant still gets the choice to
+        // publish a follow-up result, like a human fake seer would.
+        // Without this, silence alone exposed the fake (playtest
+        // 2026-12-26).
+        await this.resolveWerewolfSeerDecision(null, { followUpOnly: true });
+        await this.resolveMadmanSeerDecision(null, { followUpOnly: true });
       }
       if (attackResult?.prevented && !this.hasPublicKnightClaim()) {
         const fakeClaim = await this.resolveWerewolfKnightDecision(null, "gj_morning_first_claim");
@@ -1475,12 +1483,13 @@ export class WerewolfGame {
     return this.state.players.some((player) => player.publicClaims.some((claim) => claim.role === ROLES.MEDIUM));
   }
 
-  async resolveWerewolfSeerDecision(triggeringClaim, { allowFollowUp = true } = {}) {
+  async resolveWerewolfSeerDecision(triggeringClaim, { allowFollowUp = true, followUpOnly = false } = {}) {
     if (this.state.config.scenario !== "village9") return null;
     const werewolves = this.state.players.filter((player) => player.role === ROLES.WEREWOLF);
     const claimant = werewolves.find((player) => player.publicClaims.some((claim) => claim.role === ROLES.SEER));
     if (claimant && !claimant.alive) return null;
-    if (claimant && !triggeringClaim) return null;
+    if (followUpOnly && !claimant) return null;
+    if (claimant && !triggeringClaim && !followUpOnly) return null;
     if (claimant && !allowFollowUp) return null;
     const werewolf = claimant ?? werewolves.find((player) => player.alive && player.publicClaims.length === 0);
     if (!werewolf) return null;
@@ -1582,10 +1591,11 @@ export class WerewolfGame {
     this.addDeveloperLog("public_claim_registered", claim); this.addDeveloperLog("fabricated_knight_claim", { werewolfId: claimant.id, results }); this.applyClaimToSuspicion(claim); return claim;
   }
 
-  async resolveMadmanSeerDecision(triggeringClaim) {
+  async resolveMadmanSeerDecision(triggeringClaim, { followUpOnly = false } = {}) {
     const madman = this.state.players.find((player) => player.role === ROLES.MADMAN && player.alive);
     if (!madman) return null;
     const hasClaim = madman.publicClaims.some((claim) => claim.role === ROLES.SEER);
+    if (followUpOnly && !hasClaim) return null;
     if (!hasClaim && madman.publicClaims.length > 0) return null;
     const decisionPoint = hasClaim ? "follow_up_publication" : "first_counter_claim";
     const candidates = seerClaimCandidates(decisionPoint, isSelfBlackedClaim(triggeringClaim, madman));
@@ -1606,7 +1616,7 @@ export class WerewolfGame {
       model: result?.model ?? null, reason: typeof result?.reason === "string" ? result.reason : null
     });
     if (choiceId === "stay_silent") return null;
-    return this.registerFabricatedSeerClaim(madman, triggeringClaim, hasClaim, { claimShape: claimShapeForChoice(choiceId) });
+    return this.registerFabricatedSeerClaim(madman, triggeringClaim, hasClaim, { uncontested: !triggeringClaim, claimShape: claimShapeForChoice(choiceId) });
   }
 
   async resolveWerewolfMediumDecision(triggeringClaim, forcedDecisionPoint = null) {
@@ -1709,8 +1719,10 @@ export class WerewolfGame {
     let newestTarget;
     let newestResult;
     if (options.uncontested) {
-      newestTarget = aliveOthers.filter((player) => player.role !== ROLES.WEREWOLF)
-        .sort((a, b) => (claimant.suspicionScores[b.id] ?? 0) - (claimant.suspicionScores[a.id] ?? 0) || compareNames(a.name, b.name))[0];
+      newestTarget = aliveOthers.filter((player) => player.role !== ROLES.WEREWOLF && !priorTargets.has(player.id))
+        .sort((a, b) => (claimant.suspicionScores[b.id] ?? 0) - (claimant.suspicionScores[a.id] ?? 0) || compareNames(a.name, b.name))[0]
+        ?? aliveOthers.filter((player) => player.role !== ROLES.WEREWOLF)
+          .sort((a, b) => (claimant.suspicionScores[b.id] ?? 0) - (claimant.suspicionScores[a.id] ?? 0) || compareNames(a.name, b.name))[0];
       newestResult = newestTarget ? "werewolf" : null;
     } else if (!newest) {
       return null;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Fake seer follow-up publication (D-047)
+
+- Existing fake seer claimants now get a follow-up publication choice every morning, even when the genuine seer published nothing. Silence alone no longer exposes the fake.
+- Validation: npm test 1078/1078 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Question-pressure direction fix
 
 - 「Xに疑われているよ」 no longer raises suspicion of X: the suspector does not take question pressure, the addressee of an individual question does, and a broadcast suspector mention pressures nobody.
