@@ -10,14 +10,28 @@ function village9(seed) {
   return WerewolfGame.create({ seed, scenario: "village9", shuffleRoles: false, responseProvider: new PseudoResponseProvider() });
 }
 
-test("a claimant who published black today speaks first", async () => {
+test("a player blacked today speaks first", async () => {
   for (let seed = 1; seed <= 20; seed += 1) {
     const game = village9(seed);
     game.state.day = 2;
     const seer = game.getPlayer("npc3");
     seer.publicClaims.push({ day: 2, actorId: "npc3", actorName: seer.name, role: "seer", results: [{ targetId: "npc1", result: "werewolf" }] });
     const result = await game.handleBroadcastQuestion("みんなの意見を聞かせて");
-    assert.equal(result.responses[0].npcId, "npc3", `seed ${seed}`);
+    assert.equal(result.responses[0].npcId, "npc1", `seed ${seed}`);
+  }
+});
+
+test("the declared target answers next", async () => {
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const game = village9(seed);
+    for (const npc of game.state.players) npc.suspicionScores = {};
+    game.getPlayer("npc1").suspicionScores = { npc5: 9 };
+    const result = await game.handleBroadcastQuestion("みんなの意見を聞かせて");
+    const order = result.responses.map((r) => r.npcId);
+    const declarer = result.responses.findIndex((r) => r.npcId === "npc1" && r.declaredVoteTargetId === "npc5");
+    if (declarer >= 0 && declarer + 1 < order.length && !order.slice(0, declarer).includes("npc5")) {
+      assert.equal(order[declarer + 1], "npc5", `seed ${seed}: ${order}`);
+    }
   }
 });
 

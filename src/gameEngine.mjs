@@ -999,16 +999,21 @@ export class WerewolfGame {
       throw new TypeError("Player input is required");
     }
 
-    // D-049: broadcast speaking order is shuffled within priority
-    // tiers judged from public information only — claimants who
-    // published a black result today speak first, other claimants
-    // next, everyone else after. Hidden information (an unpublished
-    // black, a knight's guard record) must not move the order, or the
-    // order itself would leak it.
+    // D-049: broadcast speaking order follows the conversation. The
+    // first speaker comes from priority tiers judged from public
+    // information only — a player blacked today speaks first (their
+    // reaction is the natural trigger), then claimants, then everyone
+    // else, shuffled within a tier. After each speech, the player the
+    // speaker declared against speaks next when they have not spoken
+    // yet, so suspicion is answered in turn instead of everyone
+    // speaking at once. Hidden information (an unpublished black, a
+    // knight's guard record) must not move the order, or the order
+    // itself would leak it.
+    const blackedTodayIds = new Set(this.state.players.flatMap((player) => player.publicClaims
+      .filter((claim) => claim.day === this.state.day)
+      .flatMap((claim) => (claim.results ?? []).filter((result) => result.result === "werewolf").map((result) => result.targetId))));
     const speechTier = (player) => {
-      const publishedBlackToday = player.publicClaims.some((claim) => claim.day === this.state.day
-        && (claim.results ?? []).some((result) => result.result === "werewolf"));
-      if (publishedBlackToday) return 0;
+      if (blackedTodayIds.has(player.id)) return 0;
       if (player.publicClaims.length > 0) return 1;
       return 2;
     };
@@ -1026,9 +1031,13 @@ export class WerewolfGame {
     });
 
     const responses = [];
-    for (const npc of targets) {
+    const remaining = [...targets];
+    while (remaining.length > 0) {
+      const npc = remaining.shift();
       const result = await this.handlePlayerQuestion(npc.id, questionText, { skipPlayerSide: true });
       responses.push({ npcId: npc.id, npcName: npc.name, ...result });
+      const declaredIndex = remaining.findIndex((player) => player.id === result.declaredVoteTargetId);
+      if (declaredIndex > 0) remaining.unshift(remaining.splice(declaredIndex, 1)[0]);
     }
     await this.applyDeclarationWaves(responses);
 

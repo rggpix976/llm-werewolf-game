@@ -2,7 +2,7 @@
 
 ## Broadcast speaking order (D-049, 2026-12-26)
 
-In review. Shuffled within public-information tiers: today's black publishers first, other claimants next, then everyone else.
+In review. First speaker from public-information tiers (blacked today, claimants, everyone else; shuffled within a tier), then each declared target answers next. Provider reacts to the preceding speech.
 
 ## Genuine seer morning silence (D-048, 2026-12-26)
 

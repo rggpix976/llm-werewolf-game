@@ -285,7 +285,8 @@ export class OpenAIResponseProvider {
       "7. ADDRESS: 他の参加者への呼びかけや言及には 'npc.addressForms'（参加者IDがキー）の呼称を使ってください。baseTextやtopSuspectの中に名前が出てくる場合も、その名前をそのまま使わず、addressFormsの呼称に置き換えて話してください。",
       "8. ROSTER: 'context.roster' の dead にいる参加者はすでに死亡しています。疑いの対象や投票先として言及しないでください（その人の過去の発言や公開した結果への言及はかまいません）。",
       "9. RELATIONSHIP: 'context.relationshipNotes' は、このNPCが相手に対して抱いている感情です。その相手に触れる時は、言葉の熱や言い回しにその感情をにじませてください。ただし立場・結論・投票先は変えてはいけません。",
-      "10. OUTPUT FORMAT: NPC本人のセリフ（短い1〜3文程度）のみを返してください。Markdown、JSON、解説文、前置き、カッコ書きなどは一切禁止です。"
+      "10. CONVERSATION FLOW: 'context.publicEvidence' の最後の方にある直前の発言は、ついさっき他の参加者が言ったことです。自分の立場を変えない範囲で、その発言に反応してから自分の意見を言ってください（例：疑われたら「え、俺か？」と受けてから反論する）。直前の発言と無関係に、最初から用意していた文を読み上げてはいけません。",
+      "11. OUTPUT FORMAT: NPC本人のセリフ（短い1〜3文程度）のみを返してください。Markdown、JSON、解説文、前置き、カッコ書きなどは一切禁止です。"
     ].join("\n");
   }
 

@@ -2,8 +2,8 @@
 
 ## 2026-12-26 — Broadcast speaking order (D-049)
 
-- Broadcast responses are shuffled within public-information priority tiers: today's black publishers first, other claimants next, then everyone else. Hidden information never moves the order.
-- Validation: npm test 1084/1084 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+- Broadcast speaking order follows the conversation: first speaker from public-information tiers (blacked today, claimants, everyone else; shuffled within a tier), then each declared target answers next, reacting to the preceding speech. Hidden information never moves the order.
+- Validation: npm test 1085/1085 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
 
 ## 2026-12-26 — Genuine seer morning silence (D-048)
 
