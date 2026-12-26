@@ -182,17 +182,44 @@ export function normalizeAddressForms(speaker, players, text) {
       replacements.set(base, canonical);
     }
   }
-  if (!replacements.size) return text;
+  if (!replacements.size) return normalizeSelfReference(speakerMember, text);
   const variants = [...replacements.keys()].sort((a, b) => b.length - a.length);
   const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(
     `(${variants.map(escape).join("|")})(${ADDRESS_HONORIFICS.join("|")})?(?![一-龯ァ-ヶー])`,
     "g"
   );
-  return text.replace(pattern, (match, base) => {
+  const normalized = text.replace(pattern, (match, base, honorific, offset, whole) => {
     const canonical = replacements.get(base);
-    return match === canonical ? match : canonical;
+    if (match === canonical) return match;
+    // 「真島の兄弟」 (provider meaning the sworn brother) must not become
+    // 「兄弟の兄弟」: a variant glued to the canonical form with の is a
+    // possessive phrase, not an address (playtest 2026-12-26).
+    if (whole.startsWith(`の${canonical}`, offset + match.length)) return match;
+    if (offset >= canonical.length + 1
+      && whole.slice(offset - canonical.length - 1, offset) === `${canonical}の`) return match;
+    return canonical;
   });
+  return normalizeSelfReference(speakerMember, normalized);
+}
+
+// First person per cast member for self-reference repair; default 俺.
+const FIRST_PERSON = Object.freeze({ npc8: "私", npc10: "私" });
+
+// The provider sometimes echoes the player's phrasing and refers to the
+// speaker by name (「桐生を吊る話に乗る気はねえ」, playtest 2026-12-26).
+// Rewrite the speaker's own name to their first person when a particle
+// follows; a name followed by だ (「俺は桐生だ」) is left alone.
+function normalizeSelfReference(speakerMember, text) {
+  const firstPerson = FIRST_PERSON[speakerMember.id] ?? "俺";
+  const bases = [...new Set([speakerMember.name, speakerMember.callName, ...(speakerMember.aliases ?? [])])]
+    .sort((a, b) => b.length - a.length);
+  const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(
+    `(${bases.map(escape).join("|")})(${ADDRESS_HONORIFICS.join("|")})?(?=[をはがにのへとも、])`,
+    "g"
+  );
+  return text.replace(pattern, firstPerson);
 }
 
 export function selectCast({ scenario, castIds, pinnedIds, rng = Math.random } = {}) {

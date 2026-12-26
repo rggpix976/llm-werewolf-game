@@ -136,7 +136,11 @@ test("neutral and opposing leans agree when their adjusted target is on the prop
 });
 
 test("strategy vocabulary is explicit and ambiguous or contextless input falls through", () => {
-  for (const input of ["グレー", "グレーを詰める", "グレーを詰めたい", "CO者はほっとく", "占い師は放置"]) assert.equal(strategyProposalFor(input), "gray");
+  for (const input of ["グレー吊りする？", "グレーから詰めようか", "グレーを詰める", "グレーを詰めたい", "CO者はほっとく", "占い師は放置"]) assert.equal(strategyProposalFor(input), "gray");
+  // Passing mentions are not proposals (playtest 2026-12-26).
+  for (const input of ["グレー護りならでなくてよかったんだけどな", "真島さんはグレーではないけど私も吊るのは賛成だ"]) {
+    assert.equal(strategyProposalFor(input), null);
+  }
   for (const input of ["ローラー", "両方吊る", "両方を吊る", "CO者から吊る"]) assert.equal(strategyProposalFor(input), "roller");
   const { game, npc } = setup();
   for (const input of ["詰めたい", "放置", "ほっとく", "グレーかローラーか", "こんにちは"]) {

@@ -78,8 +78,12 @@ export function chooseTopSuspect(npc, gameState) {
 
 export function strategyProposalFor(input) {
   const roller = /ローラー|両方(?:を)?吊る|CO者から吊る/i.test(input);
-  const gray = /グレー/.test(input)
+  // Only a gray-execution proposal counts; a passing mention
+  // (「グレーではないけど」「グレー護り」) is not a proposal
+  // (playtest 2026-12-26).
+  const gray = /グレー(?:吊り|処刑|から|詰め)|グレーで(?:い|行|進|詰|吊)|グレーを/.test(input)
     || (/(?:CO者|占い師|霊媒師|騎士)/i.test(input) && /ほっとく|放置/.test(input));
+  if (roller && /グレー/.test(input)) return null;
   return roller === gray ? null : roller ? "roller" : "gray";
 }
 

@@ -73,3 +73,30 @@ test("address normalization: provider speech on the ask path is normalized", asy
   assert.equal(response.result.text, "ほんま、気になっとるのは足立や。桐生ちゃんも見とるで。");
   assert.ok(game.state.playerLog.some((entry) => entry.message.includes("気になっとるのは足立や")));
 });
+
+test("address normalization: possessive glued to canonical form is not rewritten (playtest 2026-12-26)", () => {
+  // Provider wrote 「真島の兄弟は」 meaning the sworn brother; rewriting
+  // 真島 to the canonical 兄弟 produced 「兄弟の兄弟は」.
+  assert.equal(
+    norm("npc3", "ふっ...真島の兄弟は、俺も少し引っかかっとる。"),
+    "ふっ...真島の兄弟は、俺も少し引っかかっとる。"
+  );
+  assert.equal(
+    norm("npc3", "兄弟の真島は引っかかる。"),
+    "兄弟の真島は引っかかる。"
+  );
+  // Plain mentions still normalize.
+  assert.equal(norm("npc3", "真島は引っかかる。"), "兄弟は引っかかる。");
+});
+
+test("self-reference by name is rewritten to the first person (playtest 2026-12-26)", () => {
+  assert.equal(
+    norm("npc1", "だが今日は趙を見てる。桐生を吊る話に乗る気はねえ。"),
+    "だが今日は趙を見てる。俺を吊る話に乗る気はねえ。"
+  );
+  assert.equal(norm("npc8", "紗栄子は反対よ。"), "私は反対よ。");
+  // Self-introduction shape stays.
+  assert.equal(norm("npc1", "俺は桐生一馬だ。"), "俺は桐生一馬だ。");
+  // Another speaker naming Kiryu is untouched by the self rule.
+  assert.equal(norm("npc5", "桐生さんを吊りたい。"), "桐生さんを吊りたい。");
+});
