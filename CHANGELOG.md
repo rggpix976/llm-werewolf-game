@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — Speech polish fixes
+
+- Address normalization no longer rewrites a variant glued to the canonical form with の （真島の兄弟 no longer becomes 兄弟の兄弟）.
+- A passing mention of グレー （グレーではないけど, グレー護り) no longer triggers a strategy reply; only proposal shapes count.
+- Self-reference by name is rewritten to the first person （桐生を吊る話 → 俺を吊る話）.
+- Validation: npm test 1071/1071 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Relationship reactions (D-046)
 
 - Directed relationship notes (sworn brothers, rivalries, loyalties, trusts) now colour an NPC's wording when the reply touches that person, via context.relationshipNotes and fixed instruction rule 9. Stance, scores, and votes are untouched.

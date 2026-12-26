@@ -44,7 +44,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | 9-player village is the default scenario | merged | 2026-12-26 | PR #123; DEVELOPMENT_STATUS.md |
 | Final words on execution and night death (D-044) | merged | 2026-12-26 | PR #124; DEVELOPMENT_STATUS.md |
 | Catchphrase and ending strengthening (D-045) | merged | 2026-12-26 | PR #125; DEVELOPMENT_STATUS.md |
-| Relationship reactions (D-046) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
+| Relationship reactions (D-046) | merged | 2026-12-26 | PR #126; DEVELOPMENT_STATUS.md |
+| Speech polish fixes (possessive, gray mention, self-reference) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").
