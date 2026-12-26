@@ -47,7 +47,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Relationship reactions (D-046) | merged | 2026-12-26 | PR #126; DEVELOPMENT_STATUS.md |
 | Speech polish fixes (possessive, gray mention, self-reference) | merged | 2026-12-26 | PR #127; DEVELOPMENT_STATUS.md |
 | Question-pressure direction fix | merged | 2026-12-26 | PR #128; DEVELOPMENT_STATUS.md |
-| Fake seer follow-up publication (D-047) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
+| Fake seer follow-up publication (D-047) | merged | 2026-12-26 | PR #129; DEVELOPMENT_STATUS.md |
+| Genuine seer morning silence (D-048) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").

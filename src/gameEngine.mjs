@@ -1984,6 +1984,22 @@ export class WerewolfGame {
       return null;
     }
 
+    // D-048: the genuine seer occasionally withholds a morning result
+    // (user choice 2026-12-26), judged from the board rather than a
+    // flat rate: never with a black result in hand (there is someone
+    // to execute), never while a rival seer claimant is public
+    // (credibility must be defended), and only with 5% probability on
+    // a white-only morning. A silent morning is then suspicious but
+    // no longer proof of a fake. Unpublished results accumulate and
+    // are announced together the next morning.
+    const hasBlack = claim.publicClaim.results.some((result) => result.result === "werewolf");
+    const rivalClaimant = this.state.players.some((player) => player.id !== seer.id
+      && player.publicClaims.some((publicClaim) => publicClaim.role === ROLES.SEER));
+    if (!hasBlack && !rivalClaimant && this.state.rng.next() < 0.05) {
+      this.addDeveloperLog("genuine_seer_silence", { seerId: seer.id, day: this.state.day });
+      return null;
+    }
+
     this.addPlayerLog(`${seer.name}: ${claim.text}`);
     this.addPublicInfo({
       type: "npc_response",

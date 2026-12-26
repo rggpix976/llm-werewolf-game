@@ -1,8 +1,12 @@
 # Development Status
 
+## Genuine seer morning silence (D-048, 2026-12-26)
+
+In review. The genuine seer withholds a morning result only with no black in hand, no rival claimant public, and a 5% roll. Results accumulate to the next morning.
+
 ## Fake seer follow-up publication (D-047, 2026-12-26)
 
-In review. Existing fake seer claimants get a follow-up publication choice every morning, even when the genuine seer published nothing. First claims unchanged; D-031 night budget kept.
+Merged in PR #129 and deployed the same evening. Existing fake seer claimants get a follow-up publication choice every morning, even when the genuine seer published nothing. First claims unchanged; D-031 night budget kept.
 
 ## Question-pressure direction fix (2026-12-26 playtest)
 
