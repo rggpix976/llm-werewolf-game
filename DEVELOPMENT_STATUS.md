@@ -1,8 +1,12 @@
 # Development Status
 
+## Chained reaction after individual questions (D-050, 2026-12-26)
+
+In review. A living player named in an individual answer speaks once in reaction. One step only; broadcast unchanged.
+
 ## Broadcast speaking order (D-049, 2026-12-26)
 
-In review. First speaker from public-information tiers (blacked today, claimants, everyone else; shuffled within a tier), then each declared target answers next. Provider reacts to the preceding speech.
+Merged in PR #131 and deployed the same evening. First speaker from public-information tiers (blacked today, claimants, everyone else; shuffled within a tier), then each declared target answers next. Provider reacts to the preceding speech.
 
 ## Genuine seer morning silence (D-048, 2026-12-26)
 
