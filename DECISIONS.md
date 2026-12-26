@@ -304,3 +304,9 @@ In `chooseTopSuspect` — the shared selector behind both the vote and the spoke
 Decided by the user on 2026-12-26, the first of three character-voice slices she chose (final words, catchphrase/endings, relationship reactions). A dying NPC now speaks one set line in character: before the execution notice when voted out, and after the morning discovery when killed at night. Each cast member carries two execution variants (rotated by day and cast number, without consuming the rng), one attack line, and one claimed variant used when the dying NPC holds a public claim.
 
 Lines are chosen from cast data only, never from the hidden role, so the wording cannot leak whether the dead NPC was a genuine claimant, a fake, or a werewolf; a fake claimant and a genuine one use the same claimed variant. The texts were drafted from the source material's speech patterns and approved line by line by the user (Majima's first person is unified to 俺 in this game; Zhao's is 俺). No provider call, no suspicion or vote effect.
+
+## D-045: Catchphrase, ending, and pronoun strengthening
+
+Decided by the user on 2026-12-26, the second of the three character-voice slices (after D-044). Each cast member's voiceProfile now carries the concrete speech traits read from the source material's voice lists and approved by the user: laughter （真島 ヒヒッ/イヒヒヒ, 冴島 and 峯 ふっ…, 春日 ヘヘヘ), endings and calls （春日 〜ぜ/おめえら, 紗栄子 〜わ, 桐生 〜じゃねえ with no exclamation marks), signature words （冴島 ごっつい/ええかんじや, 錦山 ケジメ and rivalry toward 桐生, ハン occasional remarks on beauty, 大吾 すまん), and first-person unification （真島 and 趙 both 俺 in this game).
+
+The fixed provider instruction now also caps catchphrases and laughter to roughly one reply in several, so the strengthening does not turn into impersonation. No engine, suspicion, or vote changes; the effect is judged from playtest logs.
