@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Vote results and controls side by side
+
+- Desktop layout tuning under D-042: the vote-results panel and the question/vote controls now share one row at the same height below the bulletin board (2fr:3fr, controls wider), instead of stacking; the board gains the reclaimed height. Narrow screens still stack. CSS only.
+- Validation: npm test 1061/1061 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-18 — Seer results outrank the score table (D-043)
 
 - Playtest 36: the genuine seer published a black, then argued and voted for his night-1 white, because claim charges and contradiction penalties had accumulated on her until she tied the black target in his own score table. In `chooseTopSuspect` (vote and spoken stance), a genuine seer now always tops a living divined-black player and never chooses a living divined-white player while anyone else remains. Scores unchanged; fake claimants unaffected.

@@ -38,7 +38,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Later claims doubted more: arriving claim charged per public rival (D-040) | merged | 2026-12-16 | PR #117; DECISIONS.md D-040; DEVELOPMENT_STATUS.md |
 | Claim-order points once; dead-target seer results published (D-041) | merged | 2026-12-18 | PR #118; DECISIONS.md D-041; DEVELOPMENT_STATUS.md |
 | Japanese bulletin board and character roster (D-042) | merged | 2026-12-18 | PR #119; DECISIONS.md D-042; DEVELOPMENT_STATUS.md |
-| Seer results outrank the score table in suspect selection (D-043) | in review | 2026-12-18 | DECISIONS.md D-043; DEVELOPMENT_STATUS.md |
+| Seer results outrank the score table in suspect selection (D-043) | merged | 2026-12-18 | PR #120; DECISIONS.md D-043; DEVELOPMENT_STATUS.md |
+| Vote results and controls side by side (D-042 tuning) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").
