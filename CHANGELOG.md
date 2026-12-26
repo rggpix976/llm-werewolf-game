@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — 9-player village is the default scenario
+
+- The scenario selector now defaults to 9人村； reloading the page no longer resets to the 5-player village. The 5-player option remains selectable.
+- Validation: npm test 1061/1061 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Controls left, vote results right
 
 - Follow-up to the side-by-side layout, directed while looking at the screen: the question/vote controls move to the left (nearer the centre, since they are operated) and the read-only vote results to the right; widths swap with them (3fr:2fr). CSS only.
