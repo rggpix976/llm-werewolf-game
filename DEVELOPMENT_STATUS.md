@@ -1,8 +1,12 @@
 # Development Status
 
+## Final words (D-044, 2026-12-26)
+
+In review. A dying NPC speaks one deterministic set line in character: before the execution notice, and after the morning discovery of a night kill. Two execution variants rotate by day and cast number; a public claimant uses the claimed variant. Lines come from cast data only, never the hidden role, so nothing leaks. First of three character-voice slices the user chose; catchphrase/endings and relationship reactions follow.
+
 ## Vote results and controls side by side (2026-12-26)
 
-Merged in PR #121, the follow-up swap in PR #122, both deployed the same evening. The scenario selector now defaults to 9人村 (in review), since reloads kept resetting to the 5-player village she no longer plays. Desktop layout tuning under D-042, directed while looking at the screen: the question/vote controls and the vote-results panel sit side by side at the same height below the board, controls on the left nearer the centre (they are operated; results are only read) and wider (3fr:2fr), giving the board the reclaimed vertical space. Narrow screens still stack. CSS only; no element-id or engine changes.
+Merged in PR #121, the follow-up swap in PR #122, both deployed the same evening. The scenario selector now defaults to 9人村 (PR #123), since reloads kept resetting to the 5-player village she no longer plays. Desktop layout tuning under D-042, directed while looking at the screen: the question/vote controls and the vote-results panel sit side by side at the same height below the board, controls on the left nearer the centre (they are operated; results are only read) and wider (3fr:2fr), giving the board the reclaimed vertical space. Narrow screens still stack. CSS only; no element-id or engine changes.
 
 ## Seer results outrank the score table (D-043, 2026-12-18)
 

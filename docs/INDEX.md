@@ -41,7 +41,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Seer results outrank the score table in suspect selection (D-043) | merged | 2026-12-18 | PR #120; DECISIONS.md D-043; DEVELOPMENT_STATUS.md |
 | Vote results and controls side by side (D-042 tuning) | merged | 2026-12-26 | PR #121; DEVELOPMENT_STATUS.md |
 | Controls left, vote results right (D-042 tuning) | merged | 2026-12-26 | PR #122; DEVELOPMENT_STATUS.md |
-| 9-player village is the default scenario | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
+| 9-player village is the default scenario | merged | 2026-12-26 | PR #123; DEVELOPMENT_STATUS.md |
+| Final words on execution and night death (D-044) | in review | 2026-12-26 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").

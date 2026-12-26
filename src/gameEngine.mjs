@@ -1282,8 +1282,9 @@ export class WerewolfGame {
     });
 
     this.setPhase("execution");
-    this.killPlayer(result.executedId, "execution");
     const executed = this.getPlayer(result.executedId);
+    this.emitFinalWords(executed, "execution");
+    this.killPlayer(result.executedId, "execution");
     this.addPlayerLog(`${executed.name}が処刑されました。`);
     this.addPublicInfo({
       type: "execution",
@@ -2250,6 +2251,7 @@ export class WerewolfGame {
       targetName: target.name,
       text: `${target.name}が夜に死亡した。`
     });
+    this.emitFinalWords(target, "werewolf_attack");
     this.addDeveloperLog("werewolf_attack", {
       werewolfId: werewolf.id,
       werewolfName: werewolf.name,
@@ -2263,6 +2265,36 @@ export class WerewolfGame {
       werewolfId: werewolf.id,
       targetId: target.id
     };
+  }
+
+  // D-044: deterministic per-character final words. The line is chosen from
+  // cast data only (never from the hidden role), so it cannot leak whether
+  // the dying NPC was a genuine claimant, a fake, or a wolf. A public
+  // claimant uses the claimed variant; everyone else rotates through the
+  // execution variants by day and cast number, without consuming the rng.
+  emitFinalWords(player, cause) {
+    const words = player.finalWords;
+    if (!words) return null;
+    let line;
+    let variant;
+    if (cause === "werewolf_attack") {
+      line = words.attack;
+      variant = "attack";
+    } else if (player.publicClaims.length > 0) {
+      line = words.claimed;
+      variant = "claimed";
+    } else {
+      const castNumber = Number(player.id.replace("npc", "")) || 0;
+      const index = (this.state.day + castNumber) % words.execution.length;
+      line = words.execution[index];
+      variant = `execution_${index + 1}`;
+    }
+    if (!line) return null;
+    const text = `${player.name}: ${line}`;
+    this.addPlayerLog(text);
+    this.addPublicInfo({ type: "final_words", actorId: player.id, actorName: player.name, deathCause: cause, text });
+    this.addDeveloperLog("final_words", { playerId: player.id, playerName: player.name, deathCause: cause, variant, text: line });
+    return line;
   }
 
   killPlayer(playerId, cause) {
