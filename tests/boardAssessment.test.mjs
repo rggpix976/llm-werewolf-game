@@ -81,7 +81,7 @@ test("white choice and stale assessment use ordinary replies", async () => {
 test("broadcast covers all living observers, excludes group members, and caps by day", async () => {
   const { game, captured } = setup();
   await ask(game, null);
-  assert.deepEqual(requests(captured).map((r) => r.npc.id), ["npc1", "npc4", "npc6", "npc7", "npc8", "npc9"]);
+  assert.deepEqual(requests(captured).map((r) => r.npc.id).sort(), ["npc1", "npc4", "npc6", "npc7", "npc8", "npc9"]); // D-049: order is shuffled
   await ask(game, null);
   assert.equal(requests(captured).length, 6);
   game.state.day++;

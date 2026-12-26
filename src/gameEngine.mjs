@@ -999,7 +999,21 @@ export class WerewolfGame {
       throw new TypeError("Player input is required");
     }
 
-    const targets = this.state.players.filter((player) => player.alive);
+    // D-049: broadcast speaking order is shuffled within priority
+    // tiers judged from public information only — claimants who
+    // published a black result today speak first, other claimants
+    // next, everyone else after. Hidden information (an unpublished
+    // black, a knight's guard record) must not move the order, or the
+    // order itself would leak it.
+    const speechTier = (player) => {
+      const publishedBlackToday = player.publicClaims.some((claim) => claim.day === this.state.day
+        && (claim.results ?? []).some((result) => result.result === "werewolf"));
+      if (publishedBlackToday) return 0;
+      if (player.publicClaims.length > 0) return 1;
+      return 2;
+    };
+    const targets = this.state.rng.shuffle(this.state.players.filter((player) => player.alive))
+      .sort((a, b) => speechTier(a) - speechTier(b));
     this.setPhase("player_question");
     this.addPlayerLog(`あなた -> 全員: ${questionText}`);
     this.addPublicInfo({ type: "player_question", actorId: "player", targetId: "all", text: `プレイヤーが全員に質問: ${questionText}` });

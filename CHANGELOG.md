@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Broadcast speaking order (D-049)
+
+- Broadcast responses are shuffled within public-information priority tiers: today's black publishers first, other claimants next, then everyone else. Hidden information never moves the order.
+- Validation: npm test 1084/1084 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Genuine seer morning silence (D-048)
 
 - The genuine seer occasionally withholds a morning result, judged from the board: never with a black result in hand, never while a rival claimant is public, 5% on a white-only morning. A silent morning is suspicious but no longer proof of a fake.

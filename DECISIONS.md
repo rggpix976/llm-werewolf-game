@@ -328,3 +328,9 @@ Now, on a morning where the genuine seer publishes nothing but a seer claim is a
 Decided by the user on 2026-12-26, following D-047. Once fake claimants could choose silence, a silent morning still proved a fake, because the genuine seer published every morning without exception (D-013). The user asked for the genuine seer to also stay silent occasionally, judged from the board rather than a flat rate.
 
 The genuine seer withholds a morning publication only when all of these hold: no black result among the unpublished results (with a black in hand there is someone to execute), no rival seer claimant is public (credibility must be defended), and a 5% roll succeeds. Unpublished results accumulate and are announced together the next morning. A silent morning is now suspicious but not proof of a fake.
+
+## D-049: Broadcast speaking order with public-information priority
+
+Decided by the user on 2026-12-26 after noticing the speaking order was always the same. Broadcast responses used to follow cast order every time.
+
+Now the order is shuffled within priority tiers judged from public information only: claimants who published a black result today speak first, other claimants next, everyone else after. The user suggested a seer holding a black or a knight with a guard success speaking first; hidden information must not move the order, or the order itself would leak it, so only published claims count.
