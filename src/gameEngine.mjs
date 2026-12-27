@@ -983,12 +983,16 @@ export class WerewolfGame {
       provider: result.provider
     });
 
-    // D-050: on an individual question, a living player named in the
-    // answer (or declared against) speaks once in reaction, so the
-    // conversation continues without the player having to prompt
-    // every turn. One step only; broadcast already chains by order.
-    if (this.state.config.scenario === "village9" && !options.skipPlayerSide && !options.chainedReaction && !this.state.winner) {
-      const mentioned = this.state.players.find((player) => player.alive && player.id !== npc.id
+    // D-050/D-051: on an individual question, a living player named
+    // in the answer (or declared against) speaks in reaction, and the
+    // chain continues while new names keep appearing, up to four
+    // chained speakers. A player who already spoke in this chain is
+    // not pulled in again, so the conversation cannot loop between
+    // the same people. Broadcast already chains by order and does
+    // not start a reaction chain.
+    const chainSpokenIds = options.chainSpokenIds ?? (!options.skipPlayerSide ? [npc.id] : null);
+    if (this.state.config.scenario === "village9" && chainSpokenIds && chainSpokenIds.length <= 4 && !this.state.winner) {
+      const mentioned = this.state.players.find((player) => player.alive && !chainSpokenIds.includes(player.id)
         && (player.id === result.declaredVoteTargetId
           || [player.name, player.callName, ...(player.aliases ?? [])]
             .filter((label) => typeof label === "string" && label.length >= 2)
@@ -997,7 +1001,7 @@ export class WerewolfGame {
         const reaction = await this.handlePlayerQuestion(
           mentioned.id,
           `${npc.name}の今の発言についてどう思う？`,
-          { skipPlayerSide: true, chainedReaction: true }
+          { skipPlayerSide: true, chainSpokenIds: [...chainSpokenIds, mentioned.id] }
         );
         result.chainedReaction = { npcId: mentioned.id, npcName: mentioned.name, ...reaction };
       }

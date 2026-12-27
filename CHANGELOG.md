@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 — Reaction chain up to four speakers (D-051)
+
+- The individual-question reaction chain continues while new names appear, up to four chained speakers, never repeating a speaker.
+- Validation: npm test 1088/1088 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-26 — Chained reaction after individual questions (D-050)
 
 - On an individual question, a living player named in the answer speaks once in reaction, so the conversation continues without prompting every turn.

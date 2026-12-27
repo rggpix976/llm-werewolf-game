@@ -342,3 +342,9 @@ Now the first speaker comes from priority tiers judged from public information o
 Decided by the user on 2026-12-26, following D-049. In her playtest, Kiryu answered an individual question by naming Saeko as slightly concerning, and Saeko stayed silent until prompted. The conversation trigger should not always be the player.
 
 On an individual question in village9, a living player named in the answer (or declared against) now speaks once in reaction, seeing the preceding speech in the public log. One step only — the reaction does not chain further, and broadcast keeps its D-049 ordering without double-chaining.
+
+## D-051: Reaction chain continues while new names appear
+
+Decided by the user on 2026-12-27, following D-050. In her playtest the chain ran Kiryu to Kasuga, Kasuga named Majima, and then stopped at the one-step cap. She asked whether the chain could keep going.
+
+The chain now continues while each speech names a living player who has not spoken in this chain yet, up to four chained speakers. A player who already spoke is not pulled in again, so the conversation cannot loop between the same people, and the cap bounds the extra provider calls per question.
