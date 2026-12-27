@@ -1,8 +1,12 @@
 # Development Status
 
+## Endgame vote survival (D-052, 2026-12-27)
+
+In review. With four or fewer living NPCs, a voter who would be executed switches to a saving target when one exists.
+
 ## Reaction chain up to four speakers (D-051, 2026-12-27)
 
-In review. The D-050 chain continues while new names appear, capped at four chained speakers, never repeating a speaker.
+Merged in PR #133 and deployed the same day. The D-050 chain continues while new names appear, capped at four chained speakers, never repeating a speaker.
 
 ## Chained reaction after individual questions (D-050, 2026-12-26)
 
