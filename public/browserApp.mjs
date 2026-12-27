@@ -194,6 +194,8 @@ function startNewGame() {
   npcPublicationDomBookkeeping.clear();
   playerPublicationDomBookkeeping.clear();
   currentGameId = nextGameId;
+  typewriterQueue.length = 0;
+  typewriterSeenPositions.clear();
 
   // Always use HttpResponseProvider, delegate selection to server
   const responseProvider = new HttpResponseProvider({
@@ -966,18 +968,25 @@ function renderLogs() {
 // model is untouched. Skipped when the page is not visible (which
 // also keeps the fake-DOM test harness synchronous).
 const typewriterQueue = [];
+const typewriterSeenPositions = new Set();
 let typewriterRunning = false;
 
 function queueTypewriterCards(nodes) {
   if (typeof document === "undefined" || document.visibilityState !== "visible") return;
-  for (const node of nodes) {
-    if (!node.className?.includes("speech") || node.dataset.twQueued) continue;
+  for (const [position, node] of nodes.entries()) {
+    // Card nodes are recreated on re-render, so "already typed" is
+    // tracked by position in the append-only log, not on the node.
+    if (!node.className?.includes("speech") || typewriterSeenPositions.has(position)) continue;
+    typewriterSeenPositions.add(position);
     const messageNode = node.querySelector?.(".log-message");
     if (!messageNode) continue;
     node.dataset.twQueued = "1";
     node.dataset.twFull = messageNode.textContent;
     node.dataset.twShown = "0";
     messageNode.textContent = "";
+    // Hide the whole card until its turn, so the next speaker in a
+    // chain is not spoiled by an empty card appearing early.
+    node.style.display = "none";
     typewriterQueue.push(node);
   }
   if (!typewriterRunning && typewriterQueue.length) {
@@ -989,6 +998,8 @@ function queueTypewriterCards(nodes) {
 async function runTypewriterQueue() {
   while (typewriterQueue.length) {
     const node = typewriterQueue.shift();
+    node.style.display = "";
+    elements.logList.scrollTop = elements.logList.scrollHeight;
     const fullText = node.dataset.twFull ?? "";
     for (let shown = 1; shown <= fullText.length; shown += 1) {
       node.dataset.twShown = String(shown);
