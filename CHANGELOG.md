@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 — Hide queued typewriter cards until their turn
+
+- Chained speech cards no longer appear empty ahead of time, which spoiled who speaks next; each card appears when its typing starts.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-27 — Typewriter speech presentation (D-042 tuning)
 
 - New speech cards reveal one character at a time (25 ms per character) with a 1.2 s pause before the next speaker, so chained reactions feel like a live conversation.

@@ -194,6 +194,7 @@ function startNewGame() {
   npcPublicationDomBookkeeping.clear();
   playerPublicationDomBookkeeping.clear();
   currentGameId = nextGameId;
+  typewriterQueue.length = 0;
 
   // Always use HttpResponseProvider, delegate selection to server
   const responseProvider = new HttpResponseProvider({
@@ -978,6 +979,9 @@ function queueTypewriterCards(nodes) {
     node.dataset.twFull = messageNode.textContent;
     node.dataset.twShown = "0";
     messageNode.textContent = "";
+    // Hide the whole card until its turn, so the next speaker in a
+    // chain is not spoiled by an empty card appearing early.
+    node.style.display = "none";
     typewriterQueue.push(node);
   }
   if (!typewriterRunning && typewriterQueue.length) {
@@ -989,6 +993,8 @@ function queueTypewriterCards(nodes) {
 async function runTypewriterQueue() {
   while (typewriterQueue.length) {
     const node = typewriterQueue.shift();
+    node.style.display = "";
+    elements.logList.scrollTop = elements.logList.scrollHeight;
     const fullText = node.dataset.twFull ?? "";
     for (let shown = 1; shown <= fullText.length; shown += 1) {
       node.dataset.twShown = String(shown);
