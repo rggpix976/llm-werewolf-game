@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — Typewriter speech presentation (D-042 tuning)
+
+- New speech cards reveal one character at a time (25 ms per character) with a 1.2 s pause before the next speaker, so chained reactions feel like a live conversation.
+- Presentation only; skipped when the page is not visible.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-27 — Endgame vote survival (D-052)
 
 - With four or fewer living NPCs, a voter who would be executed reads the votes and switches to a saving target when one exists.

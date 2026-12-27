@@ -849,7 +849,11 @@ function populateCard(node, speaker, message, kind, day, phase) {
   if (speaker) meta.append(createAvatar(speaker), textElement("strong", speaker, "speaker"));
   meta.append(textElement("span", `${day}日目・${formatPhase(phase)}`));
   node.className = `log-entry ${kind}`;
-  node.replaceChildren(meta, textElement("div", message.replace(/\bnpc\d+\b/g, nameFor), "log-message"));
+  const fullText = message.replace(/\bnpc\d+\b/g, nameFor);
+  const shownText = node.dataset.twFull === fullText && node.dataset.twShown !== undefined
+    ? fullText.slice(0, Number(node.dataset.twShown))
+    : fullText;
+  node.replaceChildren(meta, textElement("div", shownText, "log-message"));
 }
 
 function formatLogCard(node, entry) {
@@ -952,7 +956,56 @@ function renderLogs() {
     const identity = stored.identity, node = identity && nodesByPublication.get(identity.publicationId); if (!node) continue;
     node.dataset.gameSessionId = identity.gameSessionId; node.dataset.consumerId = identity.consumerId; node.dataset.consumerGeneration = String(identity.consumerGeneration); node.dataset.deliveryAttemptId = identity.deliveryAttemptId; node.dataset.sinkType = identity.sinkType; node.dataset.deliveryMode = identity.deliveryMode; node.dataset.receiptId = identity.receiptId; stored.value = node;
   }
+  queueTypewriterCards(merged);
 }
+
+// Typewriter presentation (2026-12-27, user request): new speech
+// cards reveal one character at a time, with a pause before the
+// next speaker, so chained reactions feel like a live conversation
+// instead of appearing all at once. Presentation only; the log
+// model is untouched. Skipped when the page is not visible (which
+// also keeps the fake-DOM test harness synchronous).
+const typewriterQueue = [];
+let typewriterRunning = false;
+
+function queueTypewriterCards(nodes) {
+  if (typeof document === "undefined" || document.visibilityState !== "visible") return;
+  for (const node of nodes) {
+    if (!node.className?.includes("speech") || node.dataset.twQueued) continue;
+    const messageNode = node.querySelector?.(".log-message");
+    if (!messageNode) continue;
+    node.dataset.twQueued = "1";
+    node.dataset.twFull = messageNode.textContent;
+    node.dataset.twShown = "0";
+    messageNode.textContent = "";
+    typewriterQueue.push(node);
+  }
+  if (!typewriterRunning && typewriterQueue.length) {
+    typewriterRunning = true;
+    runTypewriterQueue();
+  }
+}
+
+async function runTypewriterQueue() {
+  while (typewriterQueue.length) {
+    const node = typewriterQueue.shift();
+    const fullText = node.dataset.twFull ?? "";
+    for (let shown = 1; shown <= fullText.length; shown += 1) {
+      node.dataset.twShown = String(shown);
+      const messageNode = node.querySelector?.(".log-message");
+      if (messageNode) messageNode.textContent = fullText.slice(0, shown);
+      elements.logList.scrollTop = elements.logList.scrollHeight;
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+    delete node.dataset.twShown;
+    delete node.dataset.twFull;
+    if (typewriterQueue.length) {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+    }
+  }
+  typewriterRunning = false;
+}
+
 
 function captureNpcPublicationNodes() {
   for (const node of elements.logList.querySelectorAll("[data-npc-publication-id]")) {
