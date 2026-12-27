@@ -870,7 +870,7 @@ function formatLogCard(node, entry) {
     const claim = snapshot.publicInfo.some((info, index, all) =>
       info.type === "public_claim" && info.actorId === speaker.id && info.day === entry.day &&
       all[index - 1]?.text === message);
-    populateCard(node, speaker.name, message.slice(speaker.name.length + 2), claim ? "notice" : "speech", entry.day, entry.phase);
+    populateCard(node, speaker.name, message.slice(speaker.name.length + 2), claim ? "notice claim" : "speech", entry.day, entry.phase);
   } else {
     populateCard(node, null, message.replace("人のNPC", "人の登場人物"), "notice", entry.day, entry.phase);
   }
@@ -976,7 +976,11 @@ function queueTypewriterCards(nodes) {
   for (const [position, node] of nodes.entries()) {
     // Card nodes are recreated on re-render, so "already typed" is
     // tracked by position in the append-only log, not on the node.
-    if (!node.className?.includes("speech") || typewriterSeenPositions.has(position)) continue;
+    // Every utterance types out: NPC speech, claim announcements
+    // (CO), and the player's own questions. System notices such as
+    // vote results and day changes stay instant.
+    const isUtterance = ["speech", "claim", "question"].some((kind) => node.className?.includes(kind));
+    if (!isUtterance || typewriterSeenPositions.has(position)) continue;
     typewriterSeenPositions.add(position);
     const messageNode = node.querySelector?.(".log-message");
     if (!messageNode) continue;
