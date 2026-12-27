@@ -1256,7 +1256,41 @@ export class WerewolfGame {
         votes.push(this.buildPlayerVoteEntry(target.id));
       }
     }
+    this.applyVoteSurvival(votes);
     return votes;
+  }
+
+  // D-052: in the endgame (four or fewer living NPCs), a voter who
+  // would be executed reads the votes and switches to another target
+  // when that saves them, preferring the most suspected saving
+  // target. A human in that seat does exactly this; without it, a
+  // wolf who could tie the vote by aligning with the player simply
+  // voted their top suspect and died (playtest 2026-12-27).
+  applyVoteSurvival(votes) {
+    const alive = this.getAlivePlayers();
+    if (alive.length > 4) return;
+    for (const vote of votes) {
+      if (vote.voterId === "player") continue;
+      if (this.resolveVote(votes).executedId !== vote.voterId) continue;
+      const voter = this.getPlayer(vote.voterId);
+      const saving = alive
+        .filter((player) => player.id !== vote.voterId && player.id !== vote.targetId)
+        .filter((player) => {
+          const trial = votes.map((entry) => entry === vote
+            ? { ...entry, targetId: player.id, targetName: player.name }
+            : entry);
+          return this.resolveVote(trial).executedId !== vote.voterId;
+        })
+        .sort((a, b) => (voter.suspicionScores[b.id] ?? 0) - (voter.suspicionScores[a.id] ?? 0)
+          || compareNames(a.name, b.name))[0];
+      if (saving) {
+        vote.targetId = saving.id;
+        vote.targetName = saving.name;
+        vote.reasonPublic = "生き残るための投票";
+        vote.reasonDeveloper = "vote survival (D-052)";
+        this.addDeveloperLog("vote_survival_switch", { voterId: vote.voterId, targetId: saving.id });
+      }
+    }
   }
 
   async runVote(playerTargetIdOrName) {

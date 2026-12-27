@@ -348,3 +348,9 @@ On an individual question in village9, a living player named in the answer (or d
 Decided by the user on 2026-12-27, following D-050. In her playtest the chain ran Kiryu to Kasuga, Kasuga named Majima, and then stopped at the one-step cap. She asked whether the chain could keep going.
 
 The chain now continues while each speech names a living player who has not spoken in this chain yet, up to four chained speakers. A player who already spoke is not pulled in again, so the conversation cannot loop between the same people, and the cap bounds the extra provider calls per question.
+
+## D-052: Endgame vote survival
+
+Decided by the user on 2026-12-27 after a playtest where the last wolf, in a three-NPC endgame, voted her top suspect instead of aligning with the player's declared target to tie the vote, and was executed. NPC votes were purely top-suspicion, with no vote reading.
+
+Now, with four or fewer living NPCs, a voter who would be executed switches to another target when that saves them, preferring the most suspected saving target. The switch is evaluated against the actual vote resolution, tie-break included, so it only fires when it truly changes the outcome.
