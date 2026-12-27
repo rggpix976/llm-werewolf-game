@@ -1,8 +1,12 @@
 # Development Status
 
+## Reaction chain up to four speakers (D-051, 2026-12-27)
+
+In review. The D-050 chain continues while new names appear, capped at four chained speakers, never repeating a speaker.
+
 ## Chained reaction after individual questions (D-050, 2026-12-26)
 
-In review. A living player named in an individual answer speaks once in reaction. One step only; broadcast unchanged.
+Merged in PR #132 and deployed the same evening. A living player named in an individual answer speaks once in reaction. One step only; broadcast unchanged.
 
 ## Broadcast speaking order (D-049, 2026-12-26)
 
