@@ -233,8 +233,11 @@ details.dev-details summary {
 }
 
 .portrait-panel { display: flex; background: #20242a; }
-.portrait-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; }
-.portrait-silhouette { flex: 1; min-height: 0; max-width: 80%; fill: #4a5568; transition: fill .4s; }
-.portrait-name { color: #f6f7f4; font-weight: bold; margin-top: .4rem; min-height: 1.5em; }
-.portrait-subtitle { color: #f6f7f4; background: rgba(0,0,0,.45); border-radius: 6px; padding: .45rem .7rem; margin: .35rem 0 .2rem; width: 100%; min-height: 3.2em; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* The portrait keeps a fixed scale; name and subtitle overlay its
+   lower part and cover more of it as the line grows. */
+.portrait-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.portrait-silhouette { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 92%; max-width: 90%; fill: #4a5568; transition: fill .4s; }
+.portrait-caption { position: absolute; left: 0; right: 0; bottom: .2rem; }
+.portrait-name { text-align: center; color: #f6f7f4; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,.8); min-height: 1.5em; }
+.portrait-subtitle { color: #f6f7f4; background: rgba(0,0,0,.55); border-radius: 6px; padding: .45rem .7rem; min-height: 3.2em; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 780px) { .portrait-panel { height: 38vh; } }

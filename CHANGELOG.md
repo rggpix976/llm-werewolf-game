@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Subtitle overlays the portrait
+
+- The portrait keeps a fixed scale; the name and subtitle overlay its lower part, covering more of it as the line grows instead of shrinking it.
+- Validation: npm test 1090/1090 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-31 — Portrait stage with subtitle
 
 - A portrait panel sits right of the board at the vote panel's width: the current speaker stands there (silhouette placeholder, tinted per speaker) with their line as a subtitle synced to the typewriter reveal. The board keeps the full scrollable log. Expression artwork can replace the silhouette later.
