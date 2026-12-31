@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Random village members (D-053)
+
+- Each new game draws its members at random from the twelve-member roster; no selection screen.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-27 — Typewriter for every utterance
 
 - Claim announcements (CO) and the player's own questions now type out too, not only NPC speech, so the board feels like everyone is writing live. System notices such as vote results stay instant.

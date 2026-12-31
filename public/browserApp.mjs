@@ -9,6 +9,7 @@ import { createProductionNpcStructuredDeliveryIntegration } from "../src/npcProd
 import { createNpcProductionObservationLedger, formatNpcProductionObservationRecord } from "../src/npcProductionObservationLedger.mjs";
 import { PseudoInterpreterProvider, createLocalInterpreterHttpProvider } from "../src/interpreterTransport.mjs";
 import { buildGameLogExport, buildGameLogFilename } from "./logExport.mjs";
+import { CAST_ROSTER } from "../src/cast.mjs";
 
 const elements = {
   statusLine: document.querySelector("#statusLine"),
@@ -205,8 +206,16 @@ function startNewGame() {
   shadowObservations = [];
 
   const capturedGameId = currentGameId;
+  // The village members are whoever wandered in: a random draw
+  // from the twelve, every game (2026-12-31, user decision; no
+  // selection screen, so a game starts immediately).
+  const castSize = elements.scenarioSelect?.value === "village9" ? 9 : 5;
+  const castIds = typeof document !== "undefined" && document.visibilityState === "visible"
+    ? [...CAST_ROSTER].sort(() => Math.random() - 0.5).slice(0, castSize).map((member) => member.id)
+    : undefined;
   game = WerewolfGame.create({
     scenario: elements.scenarioSelect?.value ?? "default",
+    castIds,
     seed: Date.now(),
     shuffleRoles: true,
     responseProvider,
