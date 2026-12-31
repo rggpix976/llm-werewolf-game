@@ -28,7 +28,10 @@ const elements = {
   logList: document.querySelector("#logList"),
   voteList: document.querySelector("#voteList"),
   devModeToggle: document.querySelector("#devModeToggle"),
-  developerPanel: document.querySelector("#developerPanel")
+  developerPanel: document.querySelector("#developerPanel"),
+  portraitStage: document.querySelector("#portraitStage"),
+  portraitName: document.querySelector("#portraitName"),
+  portraitSubtitle: document.querySelector("#portraitSubtitle")
 };
 
 let game;
@@ -197,6 +200,8 @@ function startNewGame() {
   currentGameId = nextGameId;
   typewriterQueue.length = 0;
   typewriterSeenPositions.clear();
+  if (elements.portraitName) elements.portraitName.textContent = "";
+  if (elements.portraitSubtitle) elements.portraitSubtitle.textContent = "";
 
   // Always use HttpResponseProvider, delegate selection to server
   const responseProvider = new HttpResponseProvider({
@@ -1008,16 +1013,36 @@ function queueTypewriterCards(nodes) {
   }
 }
 
+
+// Portrait stage: the current speaker stands on the right with
+// their line as a subtitle, synced with the typewriter reveal.
+// Silhouette placeholder until expression artwork exists; the
+// silhouette tint varies by speaker so speakers are tellable apart.
+function updatePortraitStage(node, subtitleText) {
+  if (!elements.portraitName || !elements.portraitSubtitle) return;
+  const speaker = node.querySelector?.(".speaker")?.textContent ?? "";
+  elements.portraitName.textContent = speaker;
+  elements.portraitSubtitle.textContent = subtitleText;
+  const silhouette = elements.portraitStage?.querySelector?.(".portrait-silhouette");
+  if (silhouette && speaker) {
+    let hash = 0;
+    for (const char of speaker) hash = (hash * 31 + char.codePointAt(0)) % 360;
+    silhouette.style.fill = `hsl(${hash} 35% 45%)`;
+  }
+}
+
 async function runTypewriterQueue() {
   while (typewriterQueue.length) {
     const node = typewriterQueue.shift();
     node.style.display = "";
+    updatePortraitStage(node, "");
     elements.logList.scrollTop = elements.logList.scrollHeight;
     const fullText = node.dataset.twFull ?? "";
     for (let shown = 1; shown <= fullText.length; shown += 1) {
       node.dataset.twShown = String(shown);
       const messageNode = node.querySelector?.(".log-message");
       if (messageNode) messageNode.textContent = fullText.slice(0, shown);
+      updatePortraitStage(node, fullText.slice(0, shown));
       elements.logList.scrollTop = elements.logList.scrollHeight;
       await new Promise((resolve) => setTimeout(resolve, 25));
     }
