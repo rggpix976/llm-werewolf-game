@@ -186,7 +186,7 @@ export class WerewolfGame {
         ? "公開情報: 9人村。内訳は人狼2、占い師1、霊媒師1、騎士1、狂人1、市民3。役職欠けなし。"
         : "公開情報: 5人村。内訳は人狼1、占い師1、市民3。役職欠けなし。"
     });
-    game.addPlayerLog(`1日目の昼。${players.length}人のNPCが議論を始めました。`);
+    game.addPlayerLog(`なぜかこの村に迷い込んだ${players.length}人。村はずれでは、夜な夜な狼の声を聴いたという噂が立っている。あなたは村長として、この村を率いていかなければならない。1日目の昼、議論が始まった。`);
     game.addDeveloperLog("initial_roles", {
       roles: players.map((player) => ({
         id: player.id,
