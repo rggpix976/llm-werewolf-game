@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+<path d="M40 480 A160 160 0 0 1 360 480 Z" fill="hsl(297 35% 45%)"/>
+<circle cx="200" cy="150" r="90" fill="hsl(297 35% 45%)"/>
+<ellipse cx="200" cy="155" rx="70" ry="70" fill="#f0dcb3"/>
+<circle cx="165" cy="140" r="7" fill="#141419"/><path d="M223 140 L247 140" stroke="#141419" stroke-width="6" stroke-linecap="round"/><path d="M150 118 L182 108 M250 108 L218 118" stroke="#141419" stroke-width="6" stroke-linecap="round"/><polyline points="172,201 179,189 186,201 193,189 200,201 207,189 214,201 221,189 228,201" fill="none" stroke="#141419" stroke-width="6" stroke-linecap="round"/>
+<text x="200" y="425" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff" stroke="#141419" stroke-width="4" paint-order="stroke">足立宏一</text>
+<text x="200" y="458" text-anchor="middle" font-size="24" font-weight="bold" fill="#ffdc78" stroke="#141419" stroke-width="4" paint-order="stroke">困惑</text>
+</svg>
