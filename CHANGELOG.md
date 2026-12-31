@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — AI-chosen portrait expression (D-054)
+
+- Ordinary NPC speech carries an AI-chosen expression (normal/smile/anger/confused/surprised) via a marker line stripped before display; final words keep scene-fixed expressions; keyword cues are the fallback.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-31 — Placeholder expression artwork
 
 - Procedural placeholder faces for all twelve cast members x seven expressions, so expression switching can be checked visually before real artwork exists.

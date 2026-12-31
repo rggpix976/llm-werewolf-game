@@ -950,7 +950,8 @@ export class WerewolfGame {
       type: "npc_response",
       actorId: npc.id,
       actorName: npc.name,
-      text: `${npc.name}: ${result.text}`
+      text: `${npc.name}: ${result.text}`,
+      expression: providerResult.expression ?? null
     });
     npc.privateMemory.push({
       day: this.state.day,
