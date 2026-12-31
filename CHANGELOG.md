@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Placeholder expression artwork
+
+- Procedural placeholder faces for all twelve cast members x seven expressions, so expression switching can be checked visually before real artwork exists.
+- Validation: npm test 1090/1090 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-31 — Expression variants for the portrait stage
 
 - Seven expressions: normal, smile, anger, confused, surprised, executed, attacked. The scene picks the variant (execution/attack final words, claims, laughter, anger, surprise, confusion) and a label on the stage shows the choice.
