@@ -360,3 +360,9 @@ Now, with four or fewer living NPCs, a voter who would be executed switches to a
 Decided by the user on 2026-12-31. Manual cast selection was considered and dropped: a random draw has the story of whoever happened to wander into the village, and picking nine members by hand every game is friction when the player just wants to play.
 
 Each new game draws the scenario size (9 or 5) at random from the twelve-member roster in the browser and passes castIds to the engine. No selection UI.
+
+## D-054: The AI picks the portrait expression
+
+Decided by the user on 2026-12-31. Keyword-based expression selection rarely produced anger and could mismatch the feeling of a line, so ordinary NPC speech now carries an AI-chosen expression.
+
+The provider appends an expression marker line (normal / smile / anger / confused / surprised); the marker is stripped from the speech and carried through validation into the public npc_response info. Execution and attack final words keep their scene-fixed expressions, and keyword cues remain the fallback when no marker arrives.

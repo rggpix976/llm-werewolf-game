@@ -890,6 +890,9 @@ function formatLogCard(node, entry) {
       info.type === "public_claim" && info.actorId === speaker.id && info.day === entry.day &&
       all[index - 1]?.text === message);
     populateCard(node, speaker.name, message.slice(speaker.name.length + 2), claim ? "notice claim" : "speech", entry.day, entry.phase);
+    const responseInfo = snapshot.publicInfo.find((info) =>
+      info.type === "npc_response" && info.actorId === speaker.id && info.text === message);
+    node.dataset.expression = responseInfo?.expression ?? "";
   } else {
     populateCard(node, null, message.replace("人のNPC", "人の登場人物"), "notice", entry.day, entry.phase);
   }
@@ -1038,6 +1041,9 @@ function expressionForCard(node, fullText) {
   const kind = node.dataset.cardKind ?? "";
   if (phase === "execution") return "executed";
   if (phase === "werewolf_attack" || phase === "night") return "attacked";
+  // The AI picks the expression for ordinary speech (2026-12-31);
+  // keyword cues below are only the fallback when it did not.
+  if (node.dataset.expression) return node.dataset.expression;
   if (kind.includes("claim")) return "smile";
   if (/ヒヒッ|イヒヒ|ヘヘヘ|ふっ…|ははっ|笑/.test(fullText)) return "smile";
   if (/なんで|ふざけ|吊られな|許さ|怒/.test(fullText) || (fullText.match(/！/g) ?? []).length >= 2) return "anger";

@@ -66,8 +66,10 @@ export function validateProviderResponse(value, fallbackProviderName = "unknown"
 
   const text = structure.ok ? structure.normalizedText : value.text.trim();
 
+  const EXPRESSIONS = ["normal", "smile", "anger", "confused", "surprised"];
   return {
     text,
+    expression: EXPRESSIONS.includes(value.expression) ? value.expression : null,
     providerName: normalizeOptionalString(value.providerName) ?? fallbackProviderName,
     model: normalizeOptionalString(value.model),
     usage: isPlainObject(value.usage) ? structuredClone(value.usage) : null,

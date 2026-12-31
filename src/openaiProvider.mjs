@@ -286,7 +286,8 @@ export class OpenAIResponseProvider {
       "8. ROSTER: 'context.roster' の dead にいる参加者はすでに死亡しています。疑いの対象や投票先として言及しないでください（その人の過去の発言や公開した結果への言及はかまいません）。",
       "9. RELATIONSHIP: 'context.relationshipNotes' は、このNPCが相手に対して抱いている感情です。その相手に触れる時は、言葉の熱や言い回しにその感情をにじませてください。ただし立場・結論・投票先は変えてはいけません。",
       "10. CONVERSATION FLOW: 'context.publicEvidence' の最後の方にある直前の発言は、ついさっき他の参加者が言ったことです。自分の立場を変えない範囲で、その発言に反応してから自分の意見を言ってください（例：疑われたら「え、俺か？」と受けてから反論する）。直前の発言と無関係に、最初から用意していた文を読み上げてはいけません。",
-      "11. OUTPUT FORMAT: NPC本人のセリフ（短い1〜3文程度）のみを返してください。Markdown、JSON、解説文、前置き、カッコ書きなどは一切禁止です。"
+      "11. OUTPUT FORMAT: NPC本人のセリフ（短い1〜3文程度）のみを返してください。Markdown、JSON、解説文、前置き、カッコ書きなどは一切禁止です。",
+      "12. EXPRESSION: セリフの次の行に、その発言の時の表情を [表情:normal] の形式で1つだけ付けてください。選べるのは normal（通常）/ smile（笑い・余裕）/ anger（怒り・責める）/ confused（困惑・迷い）/ surprised（驚き）の5つです。セリフの気持ちと合うものを選んでください。表情の行はセリフには含まれません。"
     ].join("\n");
   }
 
@@ -349,7 +350,17 @@ export class OpenAIResponseProvider {
       }
     }
 
-    const text = textParts.join("").trim();
+    let text = textParts.join("").trim();
+    // The model appends an expression marker line (rule 12); strip it
+    // from the speech and carry it as a separate field. A missing or
+    // unknown marker leaves expression null and the display falls
+    // back to scene-based selection.
+    let expression = null;
+    const marker = /\n?\[表情:(normal|smile|anger|confused|surprised)\]\s*$/.exec(text);
+    if (marker) {
+      expression = marker[1];
+      text = text.slice(0, marker.index).trim();
+    }
 
     if (refusal) {
        throw this._createError(ERROR_TYPES.INVALID_PROVIDER_RESPONSE, "Provider refused to answer", { requestId, responseId, status: httpStatus, providerStatus });
@@ -378,6 +389,7 @@ export class OpenAIResponseProvider {
 
     return validateProviderResponse({
       text,
+      expression,
       providerName: this.name,
       model: this.model,
       usage: {

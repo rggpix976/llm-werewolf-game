@@ -53,7 +53,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Chained reaction after individual questions (D-050) | merged | 2026-12-26 | PR #132; DEVELOPMENT_STATUS.md |
 | Reaction chain up to four speakers (D-051) | merged | 2026-12-27 | PR #133; DEVELOPMENT_STATUS.md |
 | Endgame vote survival (D-052) | merged | 2026-12-27 | PR #134; DEVELOPMENT_STATUS.md |
-| Random village members (D-053) | in review | 2026-12-31 | DEVELOPMENT_STATUS.md |
+| Random village members (D-053) | merged | 2026-12-31 | PR #138; DEVELOPMENT_STATUS.md |
+| AI-chosen portrait expression (D-054) | in review | 2026-12-31 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").
