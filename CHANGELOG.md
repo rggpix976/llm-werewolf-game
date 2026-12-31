@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 — Expression variants for the portrait stage
+
+- Seven expressions: normal, smile, anger, confused, surprised, executed, attacked. The scene picks the variant (execution/attack final words, claims, laughter, anger, surprise, confusion) and a label on the stage shows the choice.
+- Artwork convention: public/portraits/<castId>/<expression>.png (see public/portraits/README.md); missing files fall back to the silhouette.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-31 — Subtitle overlays the portrait
 
 - The portrait keeps a fixed scale; the name and subtitle overlay its lower part, covering more of it as the line grows instead of shrinking it.
