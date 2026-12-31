@@ -39,6 +39,16 @@
           <h2>掲示板</h2>
           <div class="log-list" id="logList" role="region" tabindex="0" aria-label="掲示板の投稿"></div>
         </section>
+        <section class="portrait-panel" aria-label="話者の立ち絵">
+          <div class="portrait-stage" id="portraitStage">
+            <svg class="portrait-silhouette" viewBox="0 0 200 240" role="img" aria-label="話者のシルエット">
+              <circle cx="100" cy="70" r="42"></circle>
+              <path d="M20 240 C20 165 55 135 100 135 C145 135 180 165 180 240 Z"></path>
+            </svg>
+            <div class="portrait-name" id="portraitName"></div>
+            <div class="portrait-subtitle" id="portraitSubtitle"></div>
+          </div>
+        </section>
         <section class="votes-panel">
           <h2>投票結果</h2>
           <div class="vote-list" id="voteList"></div>

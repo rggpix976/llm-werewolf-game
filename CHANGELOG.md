@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Portrait stage with subtitle
+
+- A portrait panel sits right of the board at the vote panel's width: the current speaker stands there (silhouette placeholder, tinted per speaker) with their line as a subtitle synced to the typewriter reveal. The board keeps the full scrollable log. Expression artwork can replace the silhouette later.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-31 — Opening narration
 
 - The opening line now sets the scene: nine people who wandered into the village, rumors of wolves at its edge, and the player as the village chief who must lead it.

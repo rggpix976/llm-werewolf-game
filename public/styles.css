@@ -58,7 +58,7 @@ h1 { font: bold 1.7rem "Yu Mincho", serif; }
 h2 { font-size: 1.05rem; margin-bottom: .5rem; }
 .status-line, .player-meta, .empty-state, .log-meta, .vote-meta { color: #516361; }
 .game-table { display: grid; gap: 12px; min-height: 0; }
-.players-panel, .board-panel, .votes-panel, .ask-form {
+.players-panel, .board-panel, .votes-panel, .ask-form, .portrait-panel {
   min-width: 0;
   min-height: 0;
   padding: 14px;
@@ -109,7 +109,8 @@ button:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 0 0 1px
     grid-template-rows: minmax(150px, 1fr) minmax(190px, 26vh);
   }
   .players-panel { grid-row: 1 / 3; }
-  .board-panel { grid-column: 2 / 4; }
+  .board-panel { grid-column: 2; grid-row: 1; }
+  .portrait-panel { grid-column: 3; grid-row: 1; }
   .ask-form { grid-column: 2; grid-row: 2; }
   .votes-panel { grid-column: 3; grid-row: 2; }
   .app-shell:has(.developer-panel:not([hidden])) { height: auto; }
@@ -230,3 +231,10 @@ details.dev-details summary {
   border-radius: 4px;
   overflow-x: auto;
 }
+
+.portrait-panel { display: flex; background: #20242a; }
+.portrait-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; }
+.portrait-silhouette { flex: 1; min-height: 0; max-width: 80%; fill: #4a5568; transition: fill .4s; }
+.portrait-name { color: #f6f7f4; font-weight: bold; margin-top: .4rem; min-height: 1.5em; }
+.portrait-subtitle { color: #f6f7f4; background: rgba(0,0,0,.45); border-radius: 6px; padding: .45rem .7rem; margin: .35rem 0 .2rem; width: 100%; min-height: 3.2em; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 780px) { .portrait-panel { height: 38vh; } }
