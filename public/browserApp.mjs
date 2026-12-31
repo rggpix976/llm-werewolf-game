@@ -31,7 +31,9 @@ const elements = {
   developerPanel: document.querySelector("#developerPanel"),
   portraitStage: document.querySelector("#portraitStage"),
   portraitName: document.querySelector("#portraitName"),
-  portraitSubtitle: document.querySelector("#portraitSubtitle")
+  portraitSubtitle: document.querySelector("#portraitSubtitle"),
+  portraitImage: document.querySelector("#portraitImage"),
+  portraitExpression: document.querySelector("#portraitExpression")
 };
 
 let game;
@@ -865,6 +867,9 @@ function populateCard(node, speaker, message, kind, day, phase) {
   if (speaker) meta.append(createAvatar(speaker), textElement("strong", speaker, "speaker"));
   meta.append(textElement("span", `${day}日目・${formatPhase(phase)}`));
   node.className = `log-entry ${kind}`;
+  node.dataset.speakerName = speaker ?? "";
+  node.dataset.cardKind = kind;
+  node.dataset.cardPhase = phase;
   const fullText = message.replace(/\bnpc\d+\b/g, nameFor);
   const shownText = node.dataset.twFull === fullText && node.dataset.twShown !== undefined
     ? fullText.slice(0, Number(node.dataset.twShown))
@@ -1018,11 +1023,52 @@ function queueTypewriterCards(nodes) {
 // their line as a subtitle, synced with the typewriter reveal.
 // Silhouette placeholder until expression artwork exists; the
 // silhouette tint varies by speaker so speakers are tellable apart.
-function updatePortraitStage(node, subtitleText) {
+// Expression variants (2026-12-31): normal, smile, anger, confused,
+// surprised, executed, attacked. Artwork lives at
+// public/portraits/<castId>/<expression>.png; until a file exists
+// the silhouette stands in and the expression label shows which
+// variant the scene chose.
+const EXPRESSION_LABELS = {
+  normal: "通常", smile: "笑い", anger: "怒り", confused: "困惑",
+  surprised: "驚き", executed: "吊られたとき", attacked: "噛まれたとき"
+};
+
+function expressionForCard(node, fullText) {
+  const phase = node.dataset.cardPhase ?? "";
+  const kind = node.dataset.cardKind ?? "";
+  if (phase === "execution") return "executed";
+  if (phase === "werewolf_attack" || phase === "night") return "attacked";
+  if (kind.includes("claim")) return "smile";
+  if (/ヒヒッ|イヒヒ|ヘヘヘ|ふっ…|ははっ|笑/.test(fullText)) return "smile";
+  if (/なんで|ふざけ|吊られな|許さ|怒/.test(fullText) || (fullText.match(/！/g) ?? []).length >= 2) return "anger";
+  if (/えっ|まさか|なんだと|！？/.test(fullText)) return "surprised";
+  if (/わから|迷|どうす|判断.*つか|？$/.test(fullText.trim())) return "confused";
+  return "normal";
+}
+
+function updatePortraitStage(node, subtitleText, fullText = subtitleText) {
   if (!elements.portraitName || !elements.portraitSubtitle) return;
   const speaker = node.querySelector?.(".speaker")?.textContent ?? "";
   elements.portraitName.textContent = speaker;
   elements.portraitSubtitle.textContent = subtitleText;
+  const expression = expressionForCard(node, fullText);
+  if (elements.portraitExpression) {
+    elements.portraitExpression.textContent = speaker ? EXPRESSION_LABELS[expression] : "";
+  }
+  const member = CAST_ROSTER.find(({ name }) => name === speaker);
+  if (elements.portraitImage && member) {
+    const src = `portraits/${member.id}/${expression}.png`;
+    if (elements.portraitImage.dataset.src !== src) {
+      elements.portraitImage.dataset.src = src;
+      elements.portraitImage.hidden = true;
+      elements.portraitImage.onload = () => { elements.portraitImage.hidden = false; };
+      elements.portraitImage.onerror = () => { elements.portraitImage.hidden = true; };
+      elements.portraitImage.src = src;
+    }
+  } else if (elements.portraitImage) {
+    elements.portraitImage.hidden = true;
+    elements.portraitImage.dataset.src = "";
+  }
   const silhouette = elements.portraitStage?.querySelector?.(".portrait-silhouette");
   if (silhouette && speaker) {
     let hash = 0;
@@ -1035,14 +1081,14 @@ async function runTypewriterQueue() {
   while (typewriterQueue.length) {
     const node = typewriterQueue.shift();
     node.style.display = "";
-    updatePortraitStage(node, "");
+    updatePortraitStage(node, "", node.querySelector?.(".log-message")?.textContent ?? "");
     elements.logList.scrollTop = elements.logList.scrollHeight;
     const fullText = node.dataset.twFull ?? "";
     for (let shown = 1; shown <= fullText.length; shown += 1) {
       node.dataset.twShown = String(shown);
       const messageNode = node.querySelector?.(".log-message");
       if (messageNode) messageNode.textContent = fullText.slice(0, shown);
-      updatePortraitStage(node, fullText.slice(0, shown));
+      updatePortraitStage(node, fullText.slice(0, shown), fullText);
       elements.logList.scrollTop = elements.logList.scrollHeight;
       await new Promise((resolve) => setTimeout(resolve, 25));
     }
