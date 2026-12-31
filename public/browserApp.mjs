@@ -1025,7 +1025,7 @@ function queueTypewriterCards(nodes) {
 // silhouette tint varies by speaker so speakers are tellable apart.
 // Expression variants (2026-12-31): normal, smile, anger, confused,
 // surprised, executed, attacked. Artwork lives at
-// public/portraits/<castId>/<expression>.png; until a file exists
+// public/portraits/<castId>/<expression>.svg (or .png); until a file exists
 // the silhouette stands in and the expression label shows which
 // variant the scene chose.
 const EXPRESSION_LABELS = {
@@ -1057,7 +1057,7 @@ function updatePortraitStage(node, subtitleText, fullText = subtitleText) {
   }
   const member = CAST_ROSTER.find(({ name }) => name === speaker);
   if (elements.portraitImage && member) {
-    const src = `portraits/${member.id}/${expression}.png`;
+    const src = `portraits/${member.id}/${expression}.svg`;
     if (elements.portraitImage.dataset.src !== src) {
       elements.portraitImage.dataset.src = src;
       elements.portraitImage.hidden = true;

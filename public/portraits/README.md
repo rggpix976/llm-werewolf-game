@@ -2,7 +2,7 @@
 
 Place expression artwork here, one folder per cast member:
 
-    public/portraits/<castId>/<expression>.png
+    public/portraits/<castId>/<expression>.svg
 
 castId: npc1..npc12 (see src/cast.mjs).
 expression: normal, smile, anger, confused, surprised, executed, attacked.

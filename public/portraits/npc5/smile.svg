@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+<path d="M40 480 A160 160 0 0 1 360 480 Z" fill="hsl(290 35% 45%)"/>
+<circle cx="200" cy="150" r="90" fill="hsl(290 35% 45%)"/>
+<ellipse cx="200" cy="155" rx="70" ry="70" fill="#f0dcb3"/>
+<path d="M151 146 A14 14 0 0 1 179 146" fill="none" stroke="#141419" stroke-width="6" stroke-linecap="round"/><path d="M221 146 A14 14 0 0 1 249 146" fill="none" stroke="#141419" stroke-width="6" stroke-linecap="round"/><path d="M172 190 A28 22 0 0 0 228 190" fill="none" stroke="#141419" stroke-width="7" stroke-linecap="round"/>
+<text x="200" y="425" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff" stroke="#141419" stroke-width="4" paint-order="stroke">春日一番</text>
+<text x="200" y="458" text-anchor="middle" font-size="24" font-weight="bold" fill="#ffdc78" stroke="#141419" stroke-width="4" paint-order="stroke">笑い</text>
+</svg>
