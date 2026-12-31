@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31 — Opening narration
+
+- The opening line now sets the scene: nine people who wandered into the village, rumors of wolves at its edge, and the player as the village chief who must lead it.
+- Validation: npm test 1090/1090 PASS; npm run sample audit 6/6 PASS; git diff --check clean. No live LLM API calls.
+
 ## 2026-12-31 — Random village members (D-053)
 
 - Each new game draws its members at random from the twelve-member roster; no selection screen.
