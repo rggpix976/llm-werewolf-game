@@ -1,8 +1,12 @@
 # Development Status
 
+## Random village members (D-053, 2026-12-31)
+
+In review. Each new game draws its members at random from the twelve; no selection screen.
+
 ## Endgame vote survival (D-052, 2026-12-27)
 
-In review. With four or fewer living NPCs, a voter who would be executed switches to a saving target when one exists.
+Merged in PR #134 and deployed the same day. With four or fewer living NPCs, a voter who would be executed switches to a saving target when one exists.
 
 ## Reaction chain up to four speakers (D-051, 2026-12-27)
 

@@ -354,3 +354,9 @@ The chain now continues while each speech names a living player who has not spok
 Decided by the user on 2026-12-27 after a playtest where the last wolf, in a three-NPC endgame, voted her top suspect instead of aligning with the player's declared target to tie the vote, and was executed. NPC votes were purely top-suspicion, with no vote reading.
 
 Now, with four or fewer living NPCs, a voter who would be executed switches to another target when that saves them, preferring the most suspected saving target. The switch is evaluated against the actual vote resolution, tie-break included, so it only fires when it truly changes the outcome.
+
+## D-053: Random village members, no selection screen
+
+Decided by the user on 2026-12-31. Manual cast selection was considered and dropped: a random draw has the story of whoever happened to wander into the village, and picking nine members by hand every game is friction when the player just wants to play.
+
+Each new game draws the scenario size (9 or 5) at random from the twelve-member roster in the browser and passes castIds to the engine. No selection UI.
