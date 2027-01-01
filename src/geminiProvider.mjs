@@ -51,7 +51,7 @@ export class GeminiResponseProvider extends OpenAIResponseProvider {
     const { data, status } = await this._geminiCall({
       systemInstruction: { parts: [{ text: this._getFixedInstructions() }] },
       contents: [{ role: "user", parts: [{ text: JSON.stringify(this._extractSafeInput(request)) }] }],
-      generationConfig: { maxOutputTokens: this.maxOutputTokens + 512, thinkingConfig: { thinkingBudget: 0 } }
+      generationConfig: { maxOutputTokens: this.maxOutputTokens + 512 }
     }, externalSignal);
     let text = this._geminiText(data);
     let expression = null;
@@ -83,7 +83,6 @@ export class GeminiResponseProvider extends OpenAIResponseProvider {
       contents: [{ role: "user", parts: [{ text: JSON.stringify(request) }] }],
       generationConfig: {
         maxOutputTokens: this.maxOutputTokens + 512,
-        thinkingConfig: { thinkingBudget: 0 },
         responseMimeType: "application/json",
         responseSchema: {
           type: "OBJECT",
