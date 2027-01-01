@@ -102,11 +102,11 @@ function seerClaimCandidates(decisionPoint, selfBlacked) {
       ? [
           { id: "publish_more_accuse", description: "結果を追加で公開し、自分に黒を出した相手を人狼だと主張する" },
           { id: "publish_more_deny", description: "結果を追加で公開し、自分への判定には触れず白い結果だけを出す" },
-          { id: "stay_silent", description: "何も公開しない" }
+          { id: "stay_silent", description: "白を引いたが、自分の白が噛まれるのを防ぐために結果を伏せる" }
         ]
       : [
           { id: "publish_more", description: "最新の夜について偽の占い結果を一件公開する" },
-          { id: "stay_silent", description: "何も公開しない" }
+          { id: "stay_silent", description: "白を引いたが、自分の白が噛まれるのを防ぐために結果を伏せる" }
         ];
   }
   return selfBlacked
