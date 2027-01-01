@@ -287,7 +287,8 @@ export class OpenAIResponseProvider {
       "9. RELATIONSHIP: 'context.relationshipNotes' は、このNPCが相手に対して抱いている感情です。その相手に触れる時は、言葉の熱や言い回しにその感情をにじませてください。ただし立場・結論・投票先は変えてはいけません。",
       "10. CONVERSATION FLOW: 'context.publicEvidence' の最後の方にある直前の発言は、ついさっき他の参加者が言ったことです。自分の立場を変えない範囲で、その発言に反応してから自分の意見を言ってください（例：疑われたら「え、俺か？」と受けてから反論する）。直前の発言と無関係に、最初から用意していた文を読み上げてはいけません。",
       "11. OUTPUT FORMAT: NPC本人のセリフ（短い1〜3文程度）のみを返してください。Markdown、JSON、解説文、前置き、カッコ書きなどは一切禁止です。",
-      "12. EXPRESSION: セリフの次の行に、その発言の時の表情を [表情:normal] の形式で1つだけ付けてください。選べるのは normal（通常）/ smile（笑い・余裕）/ anger（怒り・責める）/ confused（困惑・迷い）/ surprised（驚き）の5つです。セリフの気持ちと合うものを選んでください。表情の行はセリフには含まれません。"
+      "12. CLARIFY ONCE: プレイヤーの言葉が曖昧で、意味の取り方で返答が逆になる場合は、勝手に決めつけず、自分の解釈を添えて1回だけ聞き返してください（例：「真島さんを吊るってことか？」）。直前の自分の発言が既に聞き返しだった場合は、もう聞き返さず、自分の解釈を言葉にしてそのまま進んでください。曖昧でない場合は聞き返してはいけません。",
+      "13. EXPRESSION: セリフの次の行に、その発言の時の表情を [表情:normal] の形式で1つだけ付けてください。選べるのは normal（通常）/ smile（笑い・余裕）/ anger（怒り・責める）/ confused（困惑・迷い）/ surprised（驚き）の5つです。セリフの気持ちと合うものを選んでください。表情の行はセリフには含まれません。"
     ].join("\n");
   }
 
@@ -351,7 +352,7 @@ export class OpenAIResponseProvider {
     }
 
     let text = textParts.join("").trim();
-    // The model appends an expression marker line (rule 12); strip it
+    // The model appends an expression marker line (rule 13); strip it
     // from the speech and carry it as a separate field. A missing or
     // unknown marker leaves expression null and the display falls
     // back to scene-based selection.
