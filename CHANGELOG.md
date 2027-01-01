@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Fake dead-target results, suspected reactions, visible silence (D-056)
+
+- Fabricated seer filler results may name dead players; suspected NPCs react in character; withholding claimants announce the silence without suspicion points.
+
 ## 2027-01-01 — Clarify ambiguous proposals once (D-055)
 
 - Provider instruction: when the player's wording is ambiguous enough to flip the reply, ask once with the interpretation attached; after that, state the interpretation and proceed.
