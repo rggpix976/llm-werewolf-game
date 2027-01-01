@@ -83,7 +83,6 @@ export class GeminiResponseProvider extends OpenAIResponseProvider {
       contents: [{ role: "user", parts: [{ text: JSON.stringify(request) }] }],
       generationConfig: {
         maxOutputTokens: this.maxOutputTokens + 512,
-        thinkingConfig: { thinkingBudget: 0 },
         responseMimeType: "application/json",
         responseSchema: {
           type: "OBJECT",
