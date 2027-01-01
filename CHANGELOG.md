@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Gemini provider for development (D-057)
+
+- LLM_PROVIDER=gemini (GEMINI_API_KEY, default gemini-2.5-flash) for free-tier development playtests; shared instructions/fallback with OpenAI.
+
 ## 2027-01-01 — Fake dead-target results, suspected reactions, visible silence (D-056)
 
 - Fabricated seer filler results may name dead players; suspected NPCs react in character; withholding claimants announce the silence without suspicion points.

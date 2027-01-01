@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseConfig, getRuntimeConfig } from "./config.mjs";
 import { OpenAIResponseProvider } from "./openaiProvider.mjs";
+import { GeminiResponseProvider } from "./geminiProvider.mjs";
 import { PseudoResponseProvider, getProviderName } from "./responseProvider.mjs";
 import { validateNpcResponseRequest } from "./validator.mjs";
 import { validateInterpreterHttpResponse, validateInterpreterRequest } from "./conversation/contracts.mjs";
@@ -387,6 +388,9 @@ function createHttpError(status, message) {
 function createProvider(config) {
   if (config.provider === "openai") {
     return new OpenAIResponseProvider(config.openai);
+  }
+  if (config.provider === "gemini") {
+    return new GeminiResponseProvider(config.gemini);
   }
   return new PseudoResponseProvider();
 }
