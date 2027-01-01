@@ -374,3 +374,7 @@ Decided by the user on 2027-01-01, after 「真島さんに合わせよう」 (v
 ## D-056: Fake dead-target results, suspected reactions, visible silence
 
 Decided by the user on 2027-01-01. Fabricated seer filler results may name dead players (white), removing the genuine-only dead-target shape. Provider rule: react in character when suspected by a specific person. A public seer claimant who withholds a morning result says so (「白を引いたが、結果は伏せる。自分の白が噛まれるのを防ぎたい。」) with no suspicion points; unclaimed genuine seers stay silent invisibly. Vote-time lines and chapter staging were rejected for tempo.
+
+## D-057: Gemini provider for development playtests
+
+Decided by the user on 2027-01-01 after the OpenAI credit balance ran out mid-playtest: development playtests should call Gemini's free tier. LLM_PROVIDER=gemini with GEMINI_API_KEY (default model gemini-2.5-flash); instructions, safe input, retry and pseudo fallback are shared with the OpenAI provider. OpenAI remains available by switching the env var back.
