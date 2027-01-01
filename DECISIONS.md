@@ -366,3 +366,7 @@ Each new game draws the scenario size (9 or 5) at random from the twelve-member 
 Decided by the user on 2026-12-31. Keyword-based expression selection rarely produced anger and could mismatch the feeling of a line, so ordinary NPC speech now carries an AI-chosen expression.
 
 The provider appends an expression marker line (normal / smile / anger / confused / surprised); the marker is stripped from the speech and carried through validation into the public npc_response info. Execution and attack final words keep their scene-fixed expressions, and keyword cues remain the fallback when no marker arrives.
+
+## D-055: Clarify an ambiguous player proposal once
+
+Decided by the user on 2027-01-01, after 「真島さんに合わせよう」 (vote for Majima together) was read as aligning with Majima's opinion and the reply inverted. Ambiguous player wording whose reading flips the reply gets one clarifying question with the NPC's interpretation attached; after that the NPC states its interpretation and proceeds, so clarification cannot loop.
