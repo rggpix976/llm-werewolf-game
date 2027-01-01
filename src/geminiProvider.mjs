@@ -7,7 +7,7 @@ import { validateProviderResponse } from "./responseProvider.mjs";
 // the transport differs.
 export class GeminiResponseProvider extends OpenAIResponseProvider {
   constructor(options = {}) {
-    super({ ...options, model: options.model || "gemini-2.5-flash" });
+    super({ ...options, model: options.model || "gemini-3.5-flash-lite" });
     this.name = "gemini";
   }
 

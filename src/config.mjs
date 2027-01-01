@@ -49,7 +49,7 @@ export function parseConfig(env = process.env) {
     }
     config.gemini = {
       apiKey,
-      model: env.GEMINI_MODEL || "gemini-2.5-flash",
+      model: env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       timeoutMs: parseStrictInt(env.GEMINI_TIMEOUT_MS, 15000, "GEMINI_TIMEOUT_MS", 1, 60000),
       maxRetries: parseStrictInt(env.GEMINI_MAX_RETRIES, 1, "GEMINI_MAX_RETRIES", 0, 5),
       maxOutputTokens: parseStrictInt(env.GEMINI_MAX_OUTPUT_TOKENS, 220, "GEMINI_MAX_OUTPUT_TOKENS", 1, 4096),
