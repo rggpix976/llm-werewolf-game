@@ -371,6 +371,7 @@ export class WerewolfGame {
     if (action.type === "cast_player_vote") return this.castPlayerVote(action.targetId ?? action.target);
     if (action.type === "advance_vote") return this.runVote(action.playerTargetId ?? action.playerTarget ?? action.targetId);
     if (action.type === "run_night") return this.runNight();
+    if (action.type === "dev_force_silence") return this.devForceSilenceLine();
     throw new Error(`Unknown player action type: ${action.type}`);
   }
 
@@ -637,7 +638,7 @@ export class WerewolfGame {
   }
 
   _validateCommand(action) {
-    if (!["ask_npc", "ask_all", "cast_player_vote", "advance_vote", "run_night", "get_state"].includes(action.type)) throw new Error(`Unknown player action type: ${action.type}`);
+    if (!["ask_npc", "ask_all", "cast_player_vote", "advance_vote", "run_night", "get_state", "dev_force_silence"].includes(action.type)) throw new Error(`Unknown player action type: ${action.type}`);
     if (this.state.winner) {
       if (action.type === "ask_npc") return returnCommandDecision({ responded: false, reason: "game_already_finished" });
       if (action.type === "ask_all") return returnCommandDecision({ responded: false, reason: "game_already_finished" });
@@ -2054,6 +2055,14 @@ export class WerewolfGame {
       }
       this.addDeveloperLog("claim_contradiction", { targetId, claimants: entries, chargedClaimantIds: charged });
     }
+  }
+
+  devForceSilenceLine() {
+    const claimant = this.state.players.find((player) => player.alive && player.publicClaims.some((claim) => claim.role === ROLES.SEER))
+      ?? this.state.players.find((player) => player.alive && player.role === ROLES.SEER);
+    if (!claimant) return { forced: false };
+    this.emitClaimSilenceLine(claimant);
+    return { forced: true, actorId: claimant.id };
   }
 
   emitClaimSilenceLine(player) {
