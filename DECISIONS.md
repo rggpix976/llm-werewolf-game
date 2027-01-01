@@ -370,3 +370,7 @@ The provider appends an expression marker line (normal / smile / anger / confuse
 ## D-055: Clarify an ambiguous player proposal once
 
 Decided by the user on 2027-01-01, after 「真島さんに合わせよう」 (vote for Majima together) was read as aligning with Majima's opinion and the reply inverted. Ambiguous player wording whose reading flips the reply gets one clarifying question with the NPC's interpretation attached; after that the NPC states its interpretation and proceeds, so clarification cannot loop.
+
+## D-056: Fake dead-target results, suspected reactions, visible silence
+
+Decided by the user on 2027-01-01. Fabricated seer filler results may name dead players (white), removing the genuine-only dead-target shape. Provider rule: react in character when suspected by a specific person. A public seer claimant who withholds a morning result says so (「白を引いたが、結果は伏せる。自分の白が噛まれるのを防ぎたい。」) with no suspicion points; unclaimed genuine seers stay silent invisibly. Vote-time lines and chapter staging were rejected for tempo.

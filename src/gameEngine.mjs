@@ -1602,6 +1602,7 @@ export class WerewolfGame {
         fallbackReason = "fabrication_impossible";
       }
     }
+    if (choiceId === "stay_silent" && hasClaim) this.emitClaimSilenceLine(werewolf);
     this.addDeveloperLog("werewolf_seer_decision", {
       werewolfId: werewolf.id, decisionPoint, candidates: candidates.map(({ id }) => id), choiceId,
       fallbackReason, providerName: result?.providerName ?? getProviderName(this.responseProvider),
@@ -1697,7 +1698,7 @@ export class WerewolfGame {
       fallbackReason, providerName: result?.providerName ?? getProviderName(this.responseProvider),
       model: result?.model ?? null, reason: typeof result?.reason === "string" ? result.reason : null
     });
-    if (choiceId === "stay_silent") return null;
+    if (choiceId === "stay_silent") { if (hasClaim) this.emitClaimSilenceLine(madman); return null; }
     return this.registerFabricatedSeerClaim(madman, triggeringClaim, hasClaim, { uncontested: !triggeringClaim, claimShape: claimShapeForChoice(choiceId) });
   }
 
@@ -1842,7 +1843,7 @@ export class WerewolfGame {
     if (!isFollowUp) {
       const needed = Math.max(0, this.state.day - 1 - results.length);
       const used = new Set(results.map(({ targetId }) => targetId));
-      results.unshift(...aliveOthers.filter((player) => !used.has(player.id) && !fillerExcludedIds.has(player.id)).sort((a, b) => compareNames(a.name, b.name)).slice(0, needed)
+      results.unshift(...this.state.players.filter((player) => player.id !== claimant.id && !used.has(player.id) && !fillerExcludedIds.has(player.id)).sort((a, b) => compareNames(a.name, b.name)).slice(0, needed)
         .map((player) => ({ targetId: player.id, result: "not_werewolf" })));
     }
     if (results.length === 0) return null;
@@ -2055,6 +2056,12 @@ export class WerewolfGame {
     }
   }
 
+  emitClaimSilenceLine(player) {
+    const text = "白を引いたが、結果は伏せる。自分の白が噛まれるのを防ぎたい。";
+    this.addPlayerLog(`${player.name}: ${text}`);
+    this.addPublicInfo({ type: "npc_response", actorId: player.id, actorName: player.name, text: `${player.name}: ${text}` });
+  }
+
   emitProactiveSeerClaim() {
     const seer = this.state.players.find((player) => player.role === ROLES.SEER && player.alive);
     if (!seer) {
@@ -2079,6 +2086,7 @@ export class WerewolfGame {
       && player.publicClaims.some((publicClaim) => publicClaim.role === ROLES.SEER));
     if (!hasBlack && !rivalClaimant && this.state.rng.next() < 0.05) {
       this.addDeveloperLog("genuine_seer_silence", { seerId: seer.id, day: this.state.day });
+      if (seer.publicClaims.some((c) => c.role === ROLES.SEER)) this.emitClaimSilenceLine(seer);
       return null;
     }
 

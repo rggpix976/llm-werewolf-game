@@ -55,7 +55,8 @@ States: `planned` / `in progress` / `in review` / `merged` / `on hold`
 | Endgame vote survival (D-052) | merged | 2026-12-27 | PR #134; DEVELOPMENT_STATUS.md |
 | Random village members (D-053) | merged | 2026-12-31 | PR #138; DEVELOPMENT_STATUS.md |
 | AI-chosen portrait expression (D-054) | merged | 2026-12-31 | PR #144; DEVELOPMENT_STATUS.md |
-| Clarify ambiguous proposals once (D-055) | in review | 2027-01-01 | DEVELOPMENT_STATUS.md |
+| Clarify ambiguous proposals once (D-055) | merged | 2027-01-01 | PR #145; DEVELOPMENT_STATUS.md |
+| Fake dead-target results, suspected reactions, visible silence (D-056) | in review | 2027-01-01 | DEVELOPMENT_STATUS.md |
 
 Maintenance: update a row in the same pull request that starts, changes, or
 merges the slice (see AGENTS.md, "Project Memory and Recording").
