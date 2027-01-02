@@ -2058,11 +2058,8 @@ export class WerewolfGame {
   }
 
   devForceSilenceLine() {
-    const claimant = this.state.players.find((player) => player.alive && player.publicClaims.some((claim) => claim.role === ROLES.SEER))
-      ?? this.state.players.find((player) => player.alive && player.role === ROLES.SEER);
-    if (!claimant) return { forced: false };
-    this.emitClaimSilenceLine(claimant);
-    return { forced: true, actorId: claimant.id };
+    this.state.devForceSilenceNextMorning = true;
+    return { armed: true };
   }
 
   emitClaimSilenceLine(player) {
@@ -2072,6 +2069,13 @@ export class WerewolfGame {
   }
 
   emitProactiveSeerClaim() {
+    if (this.state.devForceSilenceNextMorning) {
+      this.state.devForceSilenceNextMorning = false;
+      const claimant = this.state.players.find((player) => player.alive && player.publicClaims.some((claim) => claim.role === ROLES.SEER))
+        ?? this.state.players.find((player) => player.alive && player.role === ROLES.SEER);
+      if (claimant) this.emitClaimSilenceLine(claimant);
+      return null;
+    }
     const seer = this.state.players.find((player) => player.role === ROLES.SEER && player.alive);
     if (!seer) {
       return null;
