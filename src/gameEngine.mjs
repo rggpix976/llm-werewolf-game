@@ -2066,6 +2066,13 @@ export class WerewolfGame {
     const text = "白を引いたが、結果は伏せる。自分の白が噛まれるのを防ぎたい。";
     this.addPlayerLog(`${player.name}: ${text}`);
     this.addPublicInfo({ type: "npc_response", actorId: player.id, actorName: player.name, text: `${player.name}: ${text}` });
+    if (!player.publicClaims.some((claim) => claim.role === ROLES.SEER)) {
+      const claim = { day: this.state.day, actorId: player.id, actorName: player.name, role: ROLES.SEER, results: [] };
+      player.publicClaims.push(claim);
+      this.addPublicInfo({ type: "public_claim", actorId: player.id, actorName: player.name, text: `${player.name}が${publicRoleName(ROLES.SEER)}COをした。`, claim });
+      this.addDeveloperLog("public_claim_registered", claim);
+      this.applyClaimToSuspicion(claim);
+    }
   }
 
   emitProactiveSeerClaim() {
