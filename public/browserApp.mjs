@@ -486,7 +486,7 @@ function renderDevSummary(devSnapshot) {
 
   const forceButton = document.createElement("button");
   forceButton.type = "button";
-  forceButton.textContent = "白隠しを強制表示（検証用）";
+  forceButton.textContent = "翌朝、白隠しを強制表示（検証用）";
   forceButton.addEventListener("click", () => { dispatch({ type: "dev_force_silence" }); });
   section.append(title, grid, forceButton);
   return section;
